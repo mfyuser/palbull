@@ -1,7 +1,14 @@
 {
- "gecikme": {
-  "aylikFaizYuzde": 3.7,
-  "kdvYuzde": 20
+"gecikme": {
+ "kdvYuzde": 20,
+ "ayGunu": 30,
+ "oranlar": [
+   { "baslangic": "2023-11-14", "bitis": "2024-05-20", "aylikYuzde": 3.5 },
+   { "baslangic": "2024-05-21", "bitis": "2025-11-12", "aylikYuzde": 4.5 },
+   { "baslangic": "2025-11-13", "bitis": "2026-11-26", "aylikYuzde": 3.7 },
+   { "baslangic": "2026-11-27", "bitis": null, "aylikYuzde": 3.2 }
+ ]
+}
  },
  "kademe": {
   "katsayi": 10.64,
