@@ -1,43 +1,71 @@
+/* Gecikme zammı: faiz oranı dönemleri data/config.json -> gecikme.oranlar içinden okunur.
+   Her gecikme günü, o günün geçerli olduğu dönemin oranıyla hesaplanır. */
 PB.pages.gecikme = {
   mount(el) {
     const { $, num } = PB;
-    const { aylikFaizYuzde, kdvYuzde } = PB.data.config.gecikme;
-    el.innerHTML =
-      `<div class="split">
-        <section class="panel"><h2>Bilgiler</h2>
-          <div class="fields" style="grid-template-columns:1fr">
-            <div class="field"><label>Borç Tutarı (TL)</label><input type="number" id="borc" step="0.01" min="0"></div>
-            <div class="field"><label>Son Ödeme Tarihi</label><input type="date" id="sonOdeme"></div>
-            <div class="field"><label>Tahsilat Tarihi</label><input type="date" id="tahsilat"></div>
-          </div>
-          <div class="btns"><button class="btn pri" id="go">Hesapla</button><button class="btn" id="reset">Sıfırla</button></div>
-          <div id="msg"></div>
-        </section>
-        <section class="panel"><h2>Sonuç</h2>
-          <div class="stats">
-            <div class="stat"><span>Toplam Gecikme Günü</span><b id="gun">0 gün</b></div>
-            <div class="stat"><span>Faiz Tutarı</span><b id="faiz">0,00 TL</b></div>
-            <div class="stat"><span>KDV Dahil Toplam Gecikme Faizi</span><b id="toplam">0,00 TL</b></div>
-          </div>
-          <p class="hint" style="margin-top:12px">Aylık faiz %${aylikFaizYuzde} (günlük ${aylikFaizYuzde}/30) · KDV %${kdvYuzde}</p>
-        </section>
-      </div>`;
-
+    const C = PB.data.config.gecikme;
+    const donemler = C.oranlar.map(o => ({ b: PB.parseDate(o.baslangic), s: o.bitis ? PB.parseDate(o.bitis) : null, oran: o.aylikYuzde }));
+    const gunFark = (a, b) => Math.round((b - a) / 864e5);
+    const tarih = d => d.toLocaleDateString('tr-TR');
     const tl = v => num(v) + ' TL';
-    const show = (g, f, t) => { $('#gun').textContent = g + ' gün'; $('#faiz').textContent = tl(f); $('#toplam').textContent = tl(t); };
+    const bugun = new Date(); bugun.setHours(0, 0, 0, 0);
+    const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-    $('#go').onclick = () => {
-      const borc = parseFloat($('#borc').value);
-      const son = PB.parseDate($('#sonOdeme').value), tah = PB.parseDate($('#tahsilat').value);
-      if (!borc || !son || !tah) return PB.alert($('#msg'), 'Lütfen tüm alanları doldurunuz.');
-      PB.alert($('#msg'), '');
-      const gun = Math.max(0, Math.floor((tah - son) / 86400000));
-      const faiz = borc * (aylikFaizYuzde / 100 / 30) * gun;
-      show(gun, faiz, faiz * (1 + kdvYuzde / 100));
+    el.innerHTML =
+      `<div class="gz"><section class="panel gz-in"><h2>Bilgiler</h2>
+          <div class="field"><label>Fatura Tutarı (TL)</label><input id="borc" class="gz-big" type="number" step="0.01" min="0" placeholder="0,00"></div>
+          <div class="field"><label>Son Ödeme Tarihi</label><input id="son" type="date"></div>
+          <div class="field"><label>Ödeme Tarihi</label><input id="ode" type="date"></div>
+          <div class="btns"><button class="btn" id="bugun">Ödeme tarihi: bugün</button><button class="btn" id="reset">Sıfırla</button></div>
+          <div id="msg"></div></section>
+        <div class="stack" id="out"></div></div>
+       <section class="panel" style="margin-top:20px"><div class="panel-h"><h2>Gecikme zammı oranları</h2><span>Aylık oran · günlük oran = aylık ÷ ${C.ayGunu} · KDV %${C.kdvYuzde}</span></div>
+         ${donemler.map(d => `<div class="rate ${bugun >= d.b && (!d.s || bugun <= d.s) ? 'now' : ''}"><div class="d">${tarih(d.b)} – ${d.s ? tarih(d.s) : 've sonrası'}<span>${bugun >= d.b && (!d.s || bugun <= d.s) ? 'Güncel dönem' : 'Uygulama dönemi'}</span></div>
+           <div class="o">%${num(d.oran)}</div><div class="g">günlük %${num(d.oran / C.ayGunu, 4)}</div></div>`).join('')}
+       </section>`;
+
+    const bos = () => {
+      $('#out').innerHTML = `<section class="panel k3-empty"><div class="ic">${PB.icon('clock', 36, 1.6)}</div><b>Fatura tutarını ve tarihleri girin</b><span>Gecikme zammı dönem oranlarına göre otomatik hesaplanır.</span></section>`;
     };
-    $('#reset').onclick = () => {
-      ['borc', 'sonOdeme', 'tahsilat'].forEach(i => $('#' + i).value = '');
-      PB.alert($('#msg'), ''); show(0, 0, 0);
-    };
+
+    function hesapla() {
+      const borc = parseFloat($('#borc').value), son = PB.parseDate($('#son').value), ode = PB.parseDate($('#ode').value);
+      if (!(borc > 0) || !son || !ode) { PB.alert($('#msg'), ''); return bos(); }
+      const bas = new Date(son); bas.setDate(bas.getDate() + 1);          // ilk gecikme günü
+      const gun = Math.max(0, gunFark(son, ode));
+      const rows = donemler.map((d, i) => {
+        const a = d.b > bas ? d.b : bas, z = !d.s || d.s > ode ? ode : d.s;
+        const g = Math.max(0, gunFark(a, z) + 1);
+        return { i, d, g, faiz: borc * d.oran / 100 / C.ayGunu * g };
+      }).filter(r => r.g > 0);
+      const faiz = rows.reduce((t, r) => t + r.faiz, 0), kdv = faiz * C.kdvYuzde / 100, zam = faiz + kdv;
+      const eksik = gun - rows.reduce((t, r) => t + r.g, 0);
+      PB.alert($('#msg'), eksik > 0 ? `${eksik} gün için tanımlı faiz oranı yok (data/config.json). Bu günler hesaba katılmadı.` : '', 'warn');
+
+      const hero =
+        `<section class="panel hero"><div><span class="lb">KDV dahil gecikme zammı</span>
+          <div class="tot">${num(zam)}<small>TL</small></div>
+          <div class="sub">${tarih(son)} son ödeme · ${tarih(ode)} ödeme</div>
+          <div class="pills">${gun ? `<span class="pill t2"><i></i>${gun} gün gecikme</span>` : '<span class="pill t1"><i></i>Gecikme yok</span>'}${rows.length > 1 ? `<span class="pill"><i></i>${rows.length} farklı oran dönemi</span>` : ''}</div></div>
+          <div class="mini">
+            <div><span>Gecikme faizi</span><b>${tl(faiz)}</b></div>
+            <div><span>KDV (%${C.kdvYuzde})</span><b>${tl(kdv)}</b></div>
+            <div><span>Fatura tutarı</span><b>${tl(borc)}</b></div>
+            <div><span>Toplam ödenecek</span><b>${tl(borc + zam)}</b></div>
+          </div></section>`;
+      const dagilim = rows.length
+        ? `<section class="panel"><div class="panel-h"><h2>Dönem dağılımı</h2><span>Her gün kendi dönemindeki oranla hesaplanır</span></div>
+            <div class="ptl">${rows.map(r => `<div class="c${r.i % 4}" style="flex:${r.g}" title="${tarih(r.d.b)}">%${num(r.d.oran)}<b>${r.g} gün</b></div>`).join('')}</div>
+            <div class="scroll"><table class="tbl"><thead><tr><th class="l">Dönem</th><th>Gün</th><th>Aylık oran</th><th>Günlük oran</th><th>Faiz</th></tr></thead><tbody>
+              ${rows.map(r => `<tr><td class="l">${tarih(r.d.b > bas ? r.d.b : bas)} – ${tarih(!r.d.s || r.d.s > ode ? ode : r.d.s)}</td><td>${r.g}</td><td>%${num(r.d.oran)}</td><td>%${num(r.d.oran / C.ayGunu, 4)}</td><td><b>${tl(r.faiz)}</b></td></tr>`).join('')}
+            </tbody><tfoot><tr><td class="l">Toplam</td><td>${gun - Math.max(eksik, 0)}</td><td></td><td></td><td>${tl(faiz)}</td></tr></tfoot></table></div></section>`
+        : '';
+      $('#out').innerHTML = hero + dagilim;
+    }
+
+    ['borc', 'son', 'ode'].forEach(id => $('#' + id).oninput = hesapla);
+    $('#bugun').onclick = () => { $('#ode').value = iso(bugun); hesapla(); };
+    $('#reset').onclick = () => { ['borc', 'son', 'ode'].forEach(i => $('#' + i).value = ''); hesapla(); };
+    bos();
   }
 };
