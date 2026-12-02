@@ -1,6 +1,11 @@
 /* Uygulama kabuğu: menü, yönlendirme (#/sayfa), tema, arama, kur servisi, açılış ekranı */
 (function () {
   const { $, $$, icon } = PB;
+  /* Başlık etiketi: config.json'da "etiket": "Yeni" yazılır. Eski "test": true hâlâ "Test" gösterir. */
+  PB.tag = m => {
+    const t = m.etiket || (m.test ? 'Test' : '');
+    return t ? `<span class="tag ${t.toLocaleLowerCase('tr') === 'yeni' ? 'yeni' : ''}">${t}</span>` : '';
+  };
   const HOME = { id: 'home', title: 'Gösterge Paneli', desc: '' };
   const metaOf = id => id === 'home' ? HOME : PB.data.config.modules.find(m => m.id === id);
   const mobile = () => innerWidth <= 1000;
@@ -24,7 +29,7 @@
 
     document.title = (id === 'home' ? '' : meta.title + ' · ') + 'PALBull';
     $('#view').innerHTML =
-      `<div class="head"><div><h1>${meta.title}${meta.test ? '<span class="tag">Test</span>' : ''}</h1><p id="pdesc">${meta.desc || ''}</p></div><div class="actions" id="pact"></div></div><div id="pbody"></div>`;
+      `<div class="head"><div><h1>${meta.title}${PB.tag(meta)}</h1><p id="pdesc">${meta.desc || ''}</p></div><div class="actions" id="pact"></div></div><div id="pbody"></div>`;
     try { page.mount($('#pbody'), id); }
     catch (e) { console.error(e); $('#pbody').innerHTML = `<div class="alert">Sayfa yüklenemedi: ${e.message}</div>`; }
 
