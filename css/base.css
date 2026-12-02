@@ -78,6 +78,7 @@ body.collapsed .main{margin-left:0}
 .head p{color:var(--mut);font-size:13px;margin-top:6px}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .tag{font-size:10px;font-weight:600;background:var(--warnbg);color:var(--warn);border-radius:99px;padding:2px 8px;font-family:Inter,sans-serif}
+.tag.yeni{background:var(--okbg);color:var(--ok)}
 
 /* Açılış ekranı */
 .intro{position:fixed;inset:0;z-index:100;background:#fff;overflow:hidden;transition:opacity .7s ease,visibility .7s}
