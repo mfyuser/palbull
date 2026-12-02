@@ -15,7 +15,7 @@ PB.pages.home = {
       <div class="sec-h"><h2>Modüller</h2><span>${mods.length} araç</span></div>
       <section class="grid">${mods.map(m =>
         `<a class="card" href="#/${m.id}"><span class="tile">${icon(m.icon, 24)}</span>
-          <div><h3>${m.title}${m.test ? '<span class="tag">Test</span>' : ''}</h3><p>${m.desc}</p></div>
+          <div><h3>${m.title}${PB.tag(m)}</h3><p>${m.desc}</p></div>
           <span class="go">Aracı aç ${icon('arrow', 14, 2.4)}</span></a>`).join('')}</section>
       <p class="foot">Kur verileri: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a></p>`;
 
