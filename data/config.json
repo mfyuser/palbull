@@ -35,12 +35,12 @@
    "title": "Kademeli Tarife Hesaplama YENİ",
    "desc": "Yeni.",
    "icon": "gauge"
-   "etiket": "Yenilendi"
+   "etiket": "Yeni"
   },
   {
    "id": "payolcer",
    "title": "Kademeli Tarife Hesaplama + Pay Ölçer",
-   "desc": "Hizmet için kullanıma uygun değildir.",
+   "desc": "Hizmet Dışı.",
    "icon": "lock",
    "test": true
   },
