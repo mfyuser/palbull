@@ -32,7 +32,7 @@
   },
   {
    "id": "kademe3",
-   "title": "Kademeli Tarife Hesaplama YENİ",
+   "title": "Kademeli Tarife Hesaplama",
    "desc": "Yeni.",
    "icon": "gauge"
   },
@@ -45,8 +45,8 @@
   },
   {
    "id": "limit",
-   "title": "Kademe Limit Tablosu",
-   "desc": "İl ve yıla göre aylık ve günlük kademe limitleri.",
+   "title": "Fiyat ve Kademe Tablosu",
+   "desc": "x.",
    "icon": "flame"
   },
   {
