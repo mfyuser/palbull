@@ -22,7 +22,7 @@
    "id": "gecikme",
    "title": "Gecikme Bedeli Hesaplama",
    "desc": "Güncel Oran 3.2.",
-   "icon": "clock"
+   "icon": "coins"
   },
   {
    "id": "kademe2",
@@ -34,20 +34,20 @@
    "id": "kademe3",
    "title": "Kademeli Tarife Hesaplama YENİ",
    "desc": "Yeni.",
-   "icon": "new"
+   "icon": "gauge"
   },
   {
    "id": "payolcer",
    "title": "Kademeli Tarife Hesaplama + Pay Ölçer",
    "desc": "Hizmet için kullanıma uygun değildir.",
-   "icon": "steps2",
+   "icon": "lock",
    "test": true
   },
   {
    "id": "limit",
    "title": "Kademe Limit Tablosu",
    "desc": "İl ve yıla göre aylık ve günlük kademe limitleri.",
-   "icon": "table"
+   "icon": "flame"
   },
   {
    "id": "zam",
