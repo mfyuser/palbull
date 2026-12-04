@@ -1,0 +1,595 @@
+{
+ "kaynak": "TCMB FAST sistem katılımcıları listesi (tcmb.gov.tr), 04.12.2026 tarihinde alındı. 'ek' işaretli kayıtlar bu listede yok, ayrıca eklendi; doğrulayın.",
+ "bankalar": {
+  "00001": {
+   "ad": "T.C. MERKEZ BANKASI",
+   "kisa": "Merkez Bankası",
+   "tur": "Kamu kuruluşu",
+   "ek": true
+  },
+  "00004": {
+   "ad": "İLLER BANKASI A.Ş.",
+   "kisa": "İLBANK",
+   "tur": "Kalkınma ve yatırım bankası",
+   "ek": true
+  },
+  "00010": {
+   "ad": "T.C. ZİRAAT BANKASI A.Ş.",
+   "kisa": "Ziraat Bankası",
+   "tur": "Kamu sermayeli"
+  },
+  "00012": {
+   "ad": "T. HALK BANKASI A.Ş.",
+   "kisa": "Halkbank",
+   "tur": "Kamu sermayeli"
+  },
+  "00014": {
+   "ad": "T. SINAİ KALKINMA BANKASI A.Ş.",
+   "kisa": "TSKB",
+   "tur": "Kalkınma ve yatırım bankası",
+   "ek": true
+  },
+  "00015": {
+   "ad": "T. VAKIFLAR BANKASI T.A.O.",
+   "kisa": "VakıfBank",
+   "tur": "Kamu sermayeli"
+  },
+  "00016": {
+   "ad": "T. EXİMBANK",
+   "kisa": "Türk Eximbank",
+   "tur": "Kalkınma ve yatırım bankası",
+   "ek": true
+  },
+  "00017": {
+   "ad": "T. KALKINMA VE YATIRIM BANKASI A.Ş.",
+   "kisa": "Kalkınma ve Yatırım Bankası",
+   "tur": "Kalkınma ve yatırım bankası",
+   "ek": true
+  },
+  "00032": {
+   "ad": "T. EKONOMİ BANKASI A.Ş.",
+   "kisa": "TEB",
+   "tur": "Mevduat bankası"
+  },
+  "00046": {
+   "ad": "AKBANK T.A.Ş.",
+   "kisa": "Akbank",
+   "tur": "Mevduat bankası"
+  },
+  "00059": {
+   "ad": "ŞEKERBANK T.A.Ş.",
+   "kisa": "Şekerbank",
+   "tur": "Mevduat bankası"
+  },
+  "00060": {
+   "ad": "TÜRK TİCARET BANKASI A.Ş.",
+   "kisa": "Türk Ticaret Bankası",
+   "tur": "Mevduat bankası"
+  },
+  "00062": {
+   "ad": "T. GARANTİ BANKASI A.Ş.",
+   "kisa": "Garanti BBVA",
+   "tur": "Mevduat bankası"
+  },
+  "00064": {
+   "ad": "T. İŞ BANKASI A.Ş.",
+   "kisa": "İş Bankası",
+   "tur": "Mevduat bankası"
+  },
+  "00067": {
+   "ad": "YAPI VE KREDİ BANKASI A.Ş.",
+   "kisa": "Yapı Kredi",
+   "tur": "Mevduat bankası"
+  },
+  "00099": {
+   "ad": "ING BANK A.Ş.",
+   "kisa": "ING",
+   "tur": "Mevduat bankası"
+  },
+  "00103": {
+   "ad": "FİBABANKA A.Ş.",
+   "kisa": "Fibabanka",
+   "tur": "Mevduat bankası"
+  },
+  "00109": {
+   "ad": "ICBC TURKEY BANK A.Ş.",
+   "kisa": "ICBC Turkey",
+   "tur": "Mevduat bankası"
+  },
+  "00111": {
+   "ad": "QNB BANK A.Ş.",
+   "kisa": "QNB",
+   "tur": "Mevduat bankası"
+  },
+  "00123": {
+   "ad": "HSBC BANK A.Ş.",
+   "kisa": "HSBC",
+   "tur": "Mevduat bankası"
+  },
+  "00124": {
+   "ad": "ALTERNATİFBANK A.Ş.",
+   "kisa": "Alternatif Bank",
+   "tur": "Mevduat bankası"
+  },
+  "00125": {
+   "ad": "BURGAN BANK A.Ş.",
+   "kisa": "Burgan Bank",
+   "tur": "Mevduat bankası"
+  },
+  "00134": {
+   "ad": "DENİZBANK A.Ş.",
+   "kisa": "Denizbank",
+   "tur": "Mevduat bankası"
+  },
+  "00135": {
+   "ad": "ANADOLUBANK A.Ş.",
+   "kisa": "Anadolubank",
+   "tur": "Mevduat bankası"
+  },
+  "00143": {
+   "ad": "AKTİF YATIRIM BANKASI A.Ş.",
+   "kisa": "Aktif Bank",
+   "tur": "Yatırım bankası"
+  },
+  "00146": {
+   "ad": "ODEA BANK A.Ş.",
+   "kisa": "Odeabank",
+   "tur": "Mevduat bankası"
+  },
+  "00152": {
+   "ad": "DESTEK YATIRIM BANKASI A.Ş.",
+   "kisa": "Destek Yatırım Bankası",
+   "tur": "Yatırım bankası"
+  },
+  "00153": {
+   "ad": "MİSYON YATIRIM BANKASI A.Ş.",
+   "kisa": "Misyon Yatırım Bankası",
+   "tur": "Yatırım bankası"
+  },
+  "00154": {
+   "ad": "TERA YATIRIM BANKASI A.Ş.",
+   "kisa": "Tera Yatırım Bankası",
+   "tur": "Yatırım bankası"
+  },
+  "00157": {
+   "ad": "ENPARA BANK A.Ş.",
+   "kisa": "Enpara",
+   "tur": "Dijital banka"
+  },
+  "00158": {
+   "ad": "COLENDİ BANK A.Ş.",
+   "kisa": "Colendi Bank",
+   "tur": "Dijital banka"
+  },
+  "00159": {
+   "ad": "FUPS BANK A.Ş.",
+   "kisa": "Fups Bank",
+   "tur": "Dijital banka"
+  },
+  "00160": {
+   "ad": "ZİRAAT DİNAMİK BANKA A.Ş.",
+   "kisa": "Ziraat Dinamik",
+   "tur": "Dijital banka"
+  },
+  "00161": {
+   "ad": "AYTEMİZ YATIRIM BANKASI A.Ş.",
+   "kisa": "Aytemiz Yatırım Bankası",
+   "tur": "Yatırım bankası"
+  },
+  "00203": {
+   "ad": "ALBARAKA TÜRK KATILIM BANKASI A.Ş.",
+   "kisa": "Albaraka Türk",
+   "tur": "Katılım bankası"
+  },
+  "00205": {
+   "ad": "KUVEYT TÜRK KATILIM BANKASI A.Ş.",
+   "kisa": "Kuveyt Türk",
+   "tur": "Katılım bankası"
+  },
+  "00206": {
+   "ad": "TÜRKİYE FİNANS KATILIM BANKASI A.Ş.",
+   "kisa": "Türkiye Finans",
+   "tur": "Katılım bankası"
+  },
+  "00209": {
+   "ad": "ZİRAAT KATILIM BANKASI A.Ş.",
+   "kisa": "Ziraat Katılım",
+   "tur": "Katılım bankası"
+  },
+  "00210": {
+   "ad": "VAKIF KATILIM BANKASI A.Ş.",
+   "kisa": "Vakıf Katılım",
+   "tur": "Katılım bankası"
+  },
+  "00211": {
+   "ad": "TÜRKİYE EMLAK KATILIM BANKASI A.Ş.",
+   "kisa": "Emlak Katılım",
+   "tur": "Katılım bankası"
+  },
+  "00212": {
+   "ad": "HAYAT FİNANS KATILIM BANKASI A.Ş.",
+   "kisa": "Hayat Finans",
+   "tur": "Katılım bankası"
+  },
+  "00213": {
+   "ad": "T.O.M. KATILIM BANKASI A.Ş.",
+   "kisa": "T.O.M. Katılım",
+   "tur": "Katılım bankası"
+  },
+  "00214": {
+   "ad": "DÜNYA KATILIM BANKASI A.Ş.",
+   "kisa": "Dünya Katılım",
+   "tur": "Katılım bankası"
+  },
+  "00807": {
+   "ad": "POSTA VE TELGRAF TEŞKİLATI A.Ş.",
+   "kisa": "PTT",
+   "tur": "Kamu kuruluşu"
+  },
+  "00825": {
+   "ad": "MOKA UNITED ÖDEME HİZMETLERİ VE ELEKTRONİK PARA KURULUŞU A.Ş.",
+   "kisa": "Moka United",
+   "tur": "Ödeme / e-para kuruluşu"
+  },
+  "00827": {
+   "ad": "TURK ELEKTRONİK PARA A.Ş.",
+   "kisa": "Türk Elektronik Para",
+   "tur": "Ödeme / e-para kuruluşu"
+  },
+  "00828": {
+   "ad": "BELBİM ELEKTRONİK PARA VE ÖDEME HİZMETLERİ A.Ş.",
+   "kisa": "Belbim",
+   "tur": "Ödeme / e-para kuruluşu"
+  },
+  "00829": {
+   "ad": "PAPARA ELEKTRONİK PARA A.Ş.",
+   "kisa": "Papara",
+   "tur": "Ödeme / e-para kuruluşu"
+  },
+  "00838": {
+   "ad": "SİPAY ELEKTRONİK PARA VE ÖDEME HİZMETLERİ A.Ş.",
+   "kisa": "Sipay",
+   "tur": "Ödeme / e-para kuruluşu"
+  },
+  "00850": {
+   "ad": "BPN ÖDEME VE ELEKTRONİK PARA HİZMETLERİ A.Ş.",
+   "kisa": "BPN",
+   "tur": "Ödeme / e-para kuruluşu"
+  },
+  "00864": {
+   "ad": "İYZİ ÖDEME VE ELEKTRONİK PARA HİZMETLERİ A.Ş.",
+   "kisa": "iyzico",
+   "tur": "Ödeme / e-para kuruluşu"
+  },
+  "00869": {
+   "ad": "TURKCELL ÖDEME VE ELEKTRONİK PARA HİZMETLERİ A.Ş.",
+   "kisa": "Turkcell Ödeme",
+   "tur": "Ödeme / e-para kuruluşu"
+  },
+  "00890": {
+   "ad": "LYDIANS ELEKTRONİK PARA VE ÖDEME HİZMETLERİ A.Ş.",
+   "kisa": "Lydians",
+   "tur": "Ödeme / e-para kuruluşu"
+  },
+  "00894": {
+   "ad": "AHLATCI ÖDEME VE ELEKTRONİK PARA HİZMETLERİ A.Ş.",
+   "kisa": "Ahlatcı Ödeme",
+   "tur": "Ödeme / e-para kuruluşu"
+  },
+  "00911": {
+   "ad": "AS ÖDEME HİZMETLERİ VE ELEKTRONİK PARA A.Ş.",
+   "kisa": "AS Ödeme",
+   "tur": "Ödeme / e-para kuruluşu"
+  }
+ },
+ "ulkeler": {
+  "AD": {
+   "ad": "Andorra",
+   "uzunluk": 24
+  },
+  "AE": {
+   "ad": "Birleşik Arap Emirlikleri",
+   "uzunluk": 23
+  },
+  "AL": {
+   "ad": "Arnavutluk",
+   "uzunluk": 28
+  },
+  "AT": {
+   "ad": "Avusturya",
+   "uzunluk": 20
+  },
+  "AZ": {
+   "ad": "Azerbaycan",
+   "uzunluk": 28
+  },
+  "BA": {
+   "ad": "Bosna-Hersek",
+   "uzunluk": 20
+  },
+  "BE": {
+   "ad": "Belçika",
+   "uzunluk": 16
+  },
+  "BG": {
+   "ad": "Bulgaristan",
+   "uzunluk": 22
+  },
+  "BH": {
+   "ad": "Bahreyn",
+   "uzunluk": 22
+  },
+  "BR": {
+   "ad": "Brezilya",
+   "uzunluk": 29
+  },
+  "BY": {
+   "ad": "Belarus",
+   "uzunluk": 28
+  },
+  "CH": {
+   "ad": "İsviçre",
+   "uzunluk": 21
+  },
+  "CR": {
+   "ad": "Kosta Rika",
+   "uzunluk": 22
+  },
+  "CY": {
+   "ad": "Kıbrıs (GKRY)",
+   "uzunluk": 28
+  },
+  "CZ": {
+   "ad": "Çekya",
+   "uzunluk": 24
+  },
+  "DE": {
+   "ad": "Almanya",
+   "uzunluk": 22
+  },
+  "DK": {
+   "ad": "Danimarka",
+   "uzunluk": 18
+  },
+  "DO": {
+   "ad": "Dominik Cumhuriyeti",
+   "uzunluk": 28
+  },
+  "EE": {
+   "ad": "Estonya",
+   "uzunluk": 20
+  },
+  "EG": {
+   "ad": "Mısır",
+   "uzunluk": 29
+  },
+  "ES": {
+   "ad": "İspanya",
+   "uzunluk": 24
+  },
+  "FI": {
+   "ad": "Finlandiya",
+   "uzunluk": 18
+  },
+  "FO": {
+   "ad": "Faroe Adaları",
+   "uzunluk": 18
+  },
+  "FR": {
+   "ad": "Fransa",
+   "uzunluk": 27
+  },
+  "GB": {
+   "ad": "Birleşik Krallık",
+   "uzunluk": 22
+  },
+  "GE": {
+   "ad": "Gürcistan",
+   "uzunluk": 22
+  },
+  "GI": {
+   "ad": "Cebelitarık",
+   "uzunluk": 23
+  },
+  "GL": {
+   "ad": "Grönland",
+   "uzunluk": 18
+  },
+  "GR": {
+   "ad": "Yunanistan",
+   "uzunluk": 27
+  },
+  "GT": {
+   "ad": "Guatemala",
+   "uzunluk": 28
+  },
+  "HR": {
+   "ad": "Hırvatistan",
+   "uzunluk": 21
+  },
+  "HU": {
+   "ad": "Macaristan",
+   "uzunluk": 28
+  },
+  "IE": {
+   "ad": "İrlanda",
+   "uzunluk": 22
+  },
+  "IL": {
+   "ad": "İsrail",
+   "uzunluk": 23
+  },
+  "IQ": {
+   "ad": "Irak",
+   "uzunluk": 23
+  },
+  "IS": {
+   "ad": "İzlanda",
+   "uzunluk": 26
+  },
+  "IT": {
+   "ad": "İtalya",
+   "uzunluk": 27
+  },
+  "JO": {
+   "ad": "Ürdün",
+   "uzunluk": 30
+  },
+  "KW": {
+   "ad": "Kuveyt",
+   "uzunluk": 30
+  },
+  "KZ": {
+   "ad": "Kazakistan",
+   "uzunluk": 20
+  },
+  "LB": {
+   "ad": "Lübnan",
+   "uzunluk": 28
+  },
+  "LC": {
+   "ad": "Saint Lucia",
+   "uzunluk": 32
+  },
+  "LI": {
+   "ad": "Lihtenştayn",
+   "uzunluk": 21
+  },
+  "LT": {
+   "ad": "Litvanya",
+   "uzunluk": 20
+  },
+  "LU": {
+   "ad": "Lüksemburg",
+   "uzunluk": 20
+  },
+  "LV": {
+   "ad": "Letonya",
+   "uzunluk": 21
+  },
+  "MC": {
+   "ad": "Monako",
+   "uzunluk": 27
+  },
+  "MD": {
+   "ad": "Moldova",
+   "uzunluk": 24
+  },
+  "ME": {
+   "ad": "Karadağ",
+   "uzunluk": 22
+  },
+  "MK": {
+   "ad": "Kuzey Makedonya",
+   "uzunluk": 19
+  },
+  "MR": {
+   "ad": "Moritanya",
+   "uzunluk": 27
+  },
+  "MT": {
+   "ad": "Malta",
+   "uzunluk": 31
+  },
+  "MU": {
+   "ad": "Mauritius",
+   "uzunluk": 30
+  },
+  "NL": {
+   "ad": "Hollanda",
+   "uzunluk": 18
+  },
+  "NO": {
+   "ad": "Norveç",
+   "uzunluk": 15
+  },
+  "PK": {
+   "ad": "Pakistan",
+   "uzunluk": 24
+  },
+  "PL": {
+   "ad": "Polonya",
+   "uzunluk": 28
+  },
+  "PS": {
+   "ad": "Filistin",
+   "uzunluk": 29
+  },
+  "PT": {
+   "ad": "Portekiz",
+   "uzunluk": 25
+  },
+  "QA": {
+   "ad": "Katar",
+   "uzunluk": 29
+  },
+  "RO": {
+   "ad": "Romanya",
+   "uzunluk": 24
+  },
+  "RS": {
+   "ad": "Sırbistan",
+   "uzunluk": 22
+  },
+  "SA": {
+   "ad": "Suudi Arabistan",
+   "uzunluk": 24
+  },
+  "SC": {
+   "ad": "Seyşeller",
+   "uzunluk": 31
+  },
+  "SE": {
+   "ad": "İsveç",
+   "uzunluk": 24
+  },
+  "SI": {
+   "ad": "Slovenya",
+   "uzunluk": 19
+  },
+  "SK": {
+   "ad": "Slovakya",
+   "uzunluk": 24
+  },
+  "SM": {
+   "ad": "San Marino",
+   "uzunluk": 27
+  },
+  "ST": {
+   "ad": "São Tomé ve Príncipe",
+   "uzunluk": 25
+  },
+  "SV": {
+   "ad": "El Salvador",
+   "uzunluk": 28
+  },
+  "TL": {
+   "ad": "Doğu Timor",
+   "uzunluk": 23
+  },
+  "TN": {
+   "ad": "Tunus",
+   "uzunluk": 24
+  },
+  "TR": {
+   "ad": "Türkiye",
+   "uzunluk": 26
+  },
+  "UA": {
+   "ad": "Ukrayna",
+   "uzunluk": 29
+  },
+  "VA": {
+   "ad": "Vatikan",
+   "uzunluk": 22
+  },
+  "VG": {
+   "ad": "Britanya Virjin Adaları",
+   "uzunluk": 24
+  },
+  "XK": {
+   "ad": "Kosova",
+   "uzunluk": 20
+  }
+ }
+}
