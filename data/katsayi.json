@@ -1,0 +1,20 @@
+{
+ "_not": "ofid = Ortalama Fiili Isıl Değer (kcal/m3), dk21 / dk300 = K düzeltme katsayısı. Formül: m3 x K x ofid = kcal; kcal / kcalKwh = kWh; kWh / 10,64 = sm3. Arama: il > yıl > ay, yoksa varsayılan. Gazdaş tahakkuk ekranındaki Aralık 2026 değerleri (K 0,95064, OFID 9466,0307) 21 mbar için kullanıldı; 300 mbar değeri Gazdaş web sayfasındandır, tahakkuk ekranındaki karşılığı ile doğrulayın.",
+ "kcalKwh": 860.42,
+ "varsayilan": {
+  "ofid": 9466.0307,
+  "dk21": 0.95064,
+  "dk300": 1.22864
+ },
+ "iller": {
+  "Gaziantep": {
+   "2026": {
+    "12": {
+     "ofid": 9466.0307,
+     "dk21": 0.95064,
+     "dk300": 1.22864
+    }
+   }
+  }
+ }
+}
