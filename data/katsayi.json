@@ -1,0 +1,12 @@
+{
+ "_not": "ofid = Ortalama Fiili Isıl Değer, dk21 / dk300 = Düzeltme Katsayısı (21 mbar / 300 mbar). m3 x dk = sm3; sm3 x ofid = kcal. Arama sırası: il > yıl > ay, yoksa genel varsayılan. Yeni ay eklemek için aynı biçimde satır ekleyin.",
+ "kcalKwh": 860,
+ "varsayilan": { "ofid": 9150, "dk21": 1.0, "dk300": 1.0 },
+ "iller": {
+  "Gaziantep": {
+   "2026": {
+    "12": { "ofid": 1206.43, "dk21": 0.94904, "dk300": 1.22864 }
+   }
+  }
+ }
+}
