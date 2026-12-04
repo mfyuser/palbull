@@ -8,10 +8,7 @@
    "metin": "27.11.2026 ve sonrası için aylık gecikme zammı oranı %3,2 olarak uygulanmaktadır. Hesaplamalar yeni orana göre yapılır.",
    "baslangic": "2026-11-27",
    "bitis": "2027-12-31"
-  }
- ]
-  "aktif": true,
- "duyurular": [
+  },
   {
    "id": "2026-iban",
    "tur": "yeni",
