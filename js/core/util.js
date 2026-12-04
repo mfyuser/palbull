@@ -98,7 +98,9 @@ PB.loadData = async () => {
     }
   };
   const [config, prices, limits] = await Promise.all([get('config.json'), get('prices.json'), get('limits.json')]);
-  Object.assign(PB.data, { config, prices, limits });
+  let katsayi = { varsayilan: { ofid: 9150, dk21: 1, dk300: 1 }, iller: {}, kcalKwh: 860 };
+  try { katsayi = await get('katsayi.json'); } catch (e) { console.warn('katsayi.json okunamadı, varsayılan kullanılacak:', e.message); }
+  Object.assign(PB.data, { config, prices, limits, katsayi });
 };
 
 /* Birim fiyat: prices.json -> il -> yıl -> ay("01".."12") -> {k1,k2}. month0: 0-11 */
@@ -123,3 +125,10 @@ PB.parseDate = v => {
   return m ? new Date(+m[1], m[2] - 1, +m[3]) : null;
 };
 PB.alert = (el, msg, kind = '') => { el.innerHTML = msg ? `<div class="alert ${kind}">${msg}</div>` : ''; };
+
+/* OFID + Düzeltme Katsayısı: katsayi.json -> iller -> il -> yıl -> ay("01".."12") -> {ofid, dk21, dk300}. basinc: '21' | '300'. tanimli=false ise varsayılan kullanıldı */
+PB.katsayi = (il, year, month0, basinc = '21') => {
+  const k = PB.data.katsayi, ay = String(month0 + 1).padStart(2, '0');
+  const v = k.iller?.[il]?.[year]?.[ay], d = v || k.varsayilan;
+  return { ust: +d.ofid, hacim: +d['dk' + basinc], tanimli: !!v };
+};
