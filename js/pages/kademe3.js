@@ -167,6 +167,9 @@ PB.pages.kademe3 = {
       $('#out').innerHTML = hero + aylik + sim + cmp + not;
       $('#nt').value = K.bilgiNotu(r, g.ilkT, g.sonT, tukMetin);
       sayac($('#tot'), per);
+      PB.history && PB.history.note({ page: 'kademe3',
+        summary: `${g.il} · ${tarih(g.ilkT)} – ${tarih(PB.parseDate($('#son').value))} · ${n3(g.toplam)} sm³ · ${tl(per)}`,
+        inputs: { kul: st.kul, daire: st.daire, birim: st.birim, il: g.il, ilk: $('#ilk').value, son: $('#son').value, val: $('#val').value } });
 
       /* simülasyon */
       const sl = $('#sl');
@@ -187,6 +190,12 @@ PB.pages.kademe3 = {
     }
 
     PB.cleanup(() => cancelAnimationFrame(st.raf));
-    bos('Hesaplamak için tarihleri ve tüketimi girin');
+    const rs = PB.takeRestore && PB.takeRestore('kademe3');
+    if (rs) {
+      st.kul = rs.kul; PB.$$('#kul button').forEach(x => x.classList.toggle('on', x.dataset.v === st.kul)); $('#dBox').hidden = st.kul !== 'merkezi';
+      st.daire = +rs.daire || 1; $('#daire').value = st.daire;
+      st.birim = rs.birim; PB.$$('#birim button').forEach(x => x.classList.toggle('on', x.dataset.v === st.birim));
+      $('#il').value = rs.il; $('#ilk').value = rs.ilk; $('#son').value = rs.son; $('#val').value = rs.val; render();
+    } else bos('Hesaplamak için tarihleri ve tüketimi girin');
   }
 };

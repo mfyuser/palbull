@@ -45,7 +45,7 @@ Aylık ve günlük kademe limitlerine ve sm3 satış fiyatlarına web sayfamızd
 İyi günler dileriz.`;
   }
 
-  function mount(el, v) {
+  function mount(el, v, pid) {
     const iller = Object.keys(PB.data.limits);
     const st = { aktif: [], durum: {}, pay: null };
     const katsayi = cfg().katsayi;
@@ -141,11 +141,20 @@ Aylık ve günlük kademe limitlerine ve sm3 satış fiyatlarına web sayfamızd
       $('#nt').value = bilgiNotu(r, ilkT, sonT, tuk);
 
       aylar();
+      PB.history && PB.history.note({ page: pid,
+        summary: `${il} · ${ilkT.toLocaleDateString('tr-TR')} – ${PB.parseDate($('#son').value).toLocaleDateString('tr-TR')} · ${num(toplam, 3)} sm³ · ${num(r.tutar * sc)} TL`,
+        inputs: { kul: $('#kul').value, daire: $('#daire').value, il, ilk: $('#ilk').value, son: $('#son').value, kcal: $('#kcal').value, sm3: v.sm3 ? $('#sm3').value : '' } });
       if (v.pay) { st.pay = merkezi() ? { il, ilkT, sonT, daire, toplam } : null; $('#pay').hidden = !st.pay; }
     };
 
     if (v.pay) payOlcer(el, st, tuketim);
     aylar();
+    const rs = PB.takeRestore && PB.takeRestore(pid);
+    if (rs) {
+      $('#kul').value = rs.kul; $('#kul').onchange(); $('#daire').value = rs.daire; $('#il').value = rs.il;
+      $('#ilk').value = rs.ilk; $('#son').value = rs.son; $('#kcal').value = rs.kcal; if (v.sm3) $('#sm3').value = rs.sm3 || '';
+      aylar(); $('#go').onclick();
+    }
   }
 
   /* ---- Pay ölçer: her daire kendi tüketimiyle ayrı kademelendirilir ---- */
@@ -205,5 +214,5 @@ Aylık ve günlük kademe limitlerine ve sm3 satış fiyatlarına web sayfamızd
   }
 
   PB.kademe = { donem, bilgiNotu, tuketim: (kcal, sm3) => Number(sm3) > 0 ? Number(sm3) : Number(kcal) > 0 ? Number(kcal) / cfg().katsayi : 0, f3, c3 };
-  Object.keys(VARIANTS).forEach(id => PB.pages[id] = { mount: el => mount(el, VARIANTS[id]) });
+  Object.keys(VARIANTS).forEach(id => PB.pages[id] = { mount: el => mount(el, VARIANTS[id], id) });
 })();

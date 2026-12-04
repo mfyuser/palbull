@@ -61,11 +61,14 @@ PB.pages.gecikme = {
             </tbody><tfoot><tr><td class="l">Toplam</td><td>${gun - Math.max(eksik, 0)}</td><td></td><td></td><td>${tl(faiz)}</td></tr></tfoot></table></div></section>`
         : '';
       $('#out').innerHTML = hero + dagilim;
+      PB.history && PB.history.note({ page: 'gecikme', summary: `${num(borc)} TL · ${tarih(son)} → ${tarih(ode)} · ${num(zam)} TL`,
+        inputs: { borc: $('#borc').value, son: $('#son').value, ode: $('#ode').value } });
     }
 
     ['borc', 'son', 'ode'].forEach(id => $('#' + id).oninput = hesapla);
     $('#bugun').onclick = () => { $('#ode').value = iso(bugun); hesapla(); };
     $('#reset').onclick = () => { ['borc', 'son', 'ode'].forEach(i => $('#' + i).value = ''); hesapla(); };
-    bos();
+    const rs = PB.takeRestore && PB.takeRestore('gecikme');
+    if (rs) { $('#borc').value = rs.borc; $('#son').value = rs.son; $('#ode').value = rs.ode; hesapla(); } else bos();
   }
 };
