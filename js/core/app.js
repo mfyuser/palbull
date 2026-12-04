@@ -118,14 +118,16 @@
     try { await PB.loadData(); }
     catch (e) {
       $('#intro')?.remove();
-      $('#view').innerHTML = `<div class="alert">Veri dosyaları okunamadı: ${e.message}<br>Sayfayı bir web sunucusu üzerinden açın (dosyaya çift tıklamak yeterli değildir).</div>`;
+      $('#view').innerHTML = `<div class="alert"><b>Site açılamadı:</b> ${e.message}${e instanceof TypeError ? '<br>Sayfayı bir web sunucusu üzerinden açın (dosyaya çift tıklamak yeterli değildir).' : ''}</div>`;
       return;
     }
     buildNav(); initTheme(); initSearch();
     $('#burger').onclick = () => document.body.classList.toggle('collapsed');
     if (!mobile()) document.body.classList.remove('collapsed');
     addEventListener('hashchange', route);
+    PB.reload = route;
     route(); intro();
+    PB.extras && PB.extras.init();
     PB.fetchRates(); setInterval(PB.fetchRates, PB.data.config.fx.yenilemeMs);
   }
   boot();

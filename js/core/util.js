@@ -86,10 +86,17 @@ PB.icon = (name, size = 22, sw = 1.8) =>
 
 /* Veri: tüm fiyat ve ayarlar data/ klasöründeki dosyalardan gelir */
 PB.loadData = async () => {
-  const get = f => fetch('data/' + f, { cache: 'no-cache' }).then(r => {
-    if (!r.ok) throw new Error(f + ' okunamadı (' + r.status + ')');
-    return r.json();
-  });
+  const get = async f => {
+    const r = await fetch('data/' + f, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`data/${f} bulunamadı (${r.status}). Dosya yüklenmemiş olabilir.`);
+    const t = await r.text();
+    try { return JSON.parse(t); }
+    catch (e) {
+      const m = /line (\d+)/.exec(e.message) || null, p = /position (\d+)/.exec(e.message);
+      const line = m ? m[1] : p ? t.slice(0, +p[1]).split('\n').length : null;
+      throw new Error(`data/${f} dosyasında yazım hatası${line ? ` (yaklaşık ${line}. satır, bir önceki satıra da bakın)` : ''}. Virgül, tırnak ve parantezleri kontrol edin.`);
+    }
+  };
   const [config, prices, limits] = await Promise.all([get('config.json'), get('prices.json'), get('limits.json')]);
   Object.assign(PB.data, { config, prices, limits });
 };
