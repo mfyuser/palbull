@@ -57,7 +57,7 @@
    "title": "Tahmini Fatura Hesaplama",
    "desc": "m³ → sm³ · kWh · kcal dönüşümü, fatura gün sayısı ve kademe dönemleri.",
    "icon": "receipt",
-   "etiket": "Yeni"
+   "test": true
   },
   {
    "id": "payolcer",
@@ -83,6 +83,7 @@
    "title": "İban Çözümleme",
    "desc": "Iban Hangi Bankaya Ait.",
    "icon": "bank"
+   "etiket": "Yeni"
   }
  ]
 }
