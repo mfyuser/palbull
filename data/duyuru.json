@@ -16,6 +16,14 @@
    "metin": "Yeni arayüz kullanım kolaylığı açısından tarafımızca kurgulanmıştır.",
    "baslangic": "2026-11-27",
    "bitis": "2027-12-31"
+  },
+  {
+   "id": "2026-gecmis",
+   "tur": "yeni",
+   "baslik": "Son 10 Hesaplama Tarayıcına Kaydediliyor",
+   "metin": "Sağ üstteki geçmiş butonuna tıklayarak son 10 hesaplamanı görebilirsin Aynı hesaba tekrar dönebilirsin.",
+   "baslangic": "2026-11-27",
+   "bitis": "2027-12-31"
   }
  ]
 }
