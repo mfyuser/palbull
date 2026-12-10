@@ -28,7 +28,7 @@
       `<main class="bk-card" role="status" aria-live="polite">
         <img class="bk-bull" src="${bullUrl}" alt="PALBull">
         <div class="bk-wm wm"><b>PAL</b>Bull</div>
-        <span class="bk-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Planlı bakım</span>
+        <span class="bk-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Bakım Çalışması</span>
         <h1 id="bkT"></h1>
         <p id="bkM"></p>
         <div class="bk-note" id="bkN" hidden></div>
