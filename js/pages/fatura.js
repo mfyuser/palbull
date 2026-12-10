@@ -120,7 +120,7 @@ PB.pages.fatura = {
         <div class="ft-tot"><span class="lb">Tahmini fatura tutarı${d > 1 ? ' · daire başı' : ''}</span>
           <div class="tot"><span id="tot">0,00</span><small>TL</small></div>
           <div class="sub">${g.il} · ${tarih(g.ilkT)} – ${tarih(g.sonT)}</div>
-          <div class="pills">${t1 ? `<span class="pill t1"><i></i>${t1} dönem 1. kademe</span>` : ''}${t2 ? `<span class="pill t2"><i></i>${t2} dönem 2. kademe</span>` : ''}</div></div>
+          <div class="pills">${t1 ? `<span class="pill t1"><i></i>${t1} dönem 1. kademe</span>` : ''}${t2 ? `<span class="pill t2">${PB.k2(t2 + ' dönem 2. KADEME')}</span>` : ''}</div></div>
         <div class="ft-days"><div class="dn">${r.gun}</div><span>Fatura gün sayısı</span><small>${tarih(g.ilkT)} → ${tarih(g.sonRaw)} okuma</small></div>
         <div class="mini">
           <div><span>Günlük ort. (sm³${d > 1 ? ', daire' : ''})</span><b>${n3(r.gDaire)}</b></div>
@@ -139,7 +139,7 @@ PB.pages.fatura = {
         const marj = x.limit - r.gDaire;
         return `<div class="dr ${x.ikinci ? 't2' : 't1'}">
           <div class="dd"><b>${tarih(x.b)} – ${tarih(x.e)}</b><span>${AYLAR[x.ay]} ${x.yil} · ${x.g} gün</span></div>
-          <div class="db"><span class="badge ${x.ikinci ? 't2' : 't1'}">${x.ikinci ? '2. KADEME' : '1. KADEME'}</span>
+          <div class="db">${x.ikinci ? PB.k2() : '<span class="badge t1">1. KADEME</span>'}
             <small>${x.ikinci ? `▲ ${n3(-marj)} sm³/gün limit aşımı` : `▼ ${n3(marj)} sm³/gün limit altı`}</small></div>
           <div class="dl"><span>Günlük limit</span><b>${n3(x.limit)}</b><small>ort. ${n3(r.gDaire)} sm³</small></div>
           <div class="dp"><span>Birim fiyat</span><b>${x.fiyat ? num(x.fiyat, 4) : '—'}</b><small>TL/sm³</small></div>

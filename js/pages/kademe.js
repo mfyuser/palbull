@@ -128,7 +128,7 @@ Aylık ve günlük kademe limitlerine ve sm3 satış fiyatlarına web sayfamızd
         ? `<span><b>Toplam Gün:</b> ${r.gun}</span><span><b>Toplam Tüketim:</b> ${f3(toplam)} sm³</span><span><b>Daire Sayısı:</b> ${daire}</span><span><b>Daire Başı Tüketim:</b> ${f3(daireBasi)} sm³</span><span><b>Günlük Ort. (Daire Başı):</b> ${f3(r.gDaire)} sm³</span>`
         : `<span><b>Toplam Gün:</b> ${r.gun}</span><span><b>Düzeltilmiş Tüketim:</b> ${f3(daireBasi)} sm³</span><span><b>Günlük Ort.:</b> ${f3(r.gDaire)} sm³</span>`;
       const satirlar = r.rows.map(x =>
-        `<tr class="${x.ikinci ? 't2' : 't1'}"><td>${AYLAR[x.ay]}</td><td>${x.g}</td><td>${f3(x.ayTuk * sc)}</td><td>${f3(r.gDaire)}</td><td>${f3(x.limit)}</td><td>${x.ikinci ? '2. KADEME' : '1. KADEME'}</td><td>${num(x.tutar * sc)} TL</td></tr>`).join('');
+        `<tr class="${x.ikinci ? 't2' : 't1'}"><td>${AYLAR[x.ay]}</td><td>${x.g}</td><td>${f3(x.ayTuk * sc)}</td><td>${f3(r.gDaire)}</td><td>${f3(x.limit)}</td><td>${x.ikinci ? PB.k2() : '1. KADEME'}</td><td>${num(x.tutar * sc)} TL</td></tr>`).join('');
       $('#out').innerHTML =
         `<div class="summary">${ozet}</div>
          <div class="scroll"><table class="tbl"><thead><tr><th>Ay</th><th>Gün</th><th>Aylık Kullanım${toplamMod ? ' (Toplam)' : ''}</th><th>Günlük Ort.${toplamMod ? ' (Daire)' : ''}</th><th>Limit</th><th>Kademe</th><th>Fatura</th></tr></thead><tbody>${satirlar}</tbody></table></div>
@@ -204,7 +204,7 @@ Aylık ve günlük kademe limitlerine ve sm3 satış fiyatlarına web sayfamızd
         if (r.rows.some(x => x.ikinci)) ikinciDaire++;
         r.rows.forEach((x, idx) => {
           h += `<tr class="${x.ikinci ? 't2' : 't1'}">${idx === 0 ? `<td class="grp" rowspan="${r.rows.length}"><b>Daire ${d.i}</b><br><span class="hint">${d.tuk.toFixed(3)} sm³</span></td>` : ''}
-            <td>${PB.AYLAR[x.ay]}</td><td>${x.g}</td><td>${x.ayTuk.toFixed(3)}</td><td>${r.gDaire.toFixed(3)}</td><td>${x.limit.toFixed(3)}</td><td>${x.ikinci ? '2. KADEME' : '1. KADEME'}</td><td>${PB.num(x.tutar)} TL</td></tr>`;
+            <td>${PB.AYLAR[x.ay]}</td><td>${x.g}</td><td>${x.ayTuk.toFixed(3)}</td><td>${r.gDaire.toFixed(3)}</td><td>${x.limit.toFixed(3)}</td><td>${x.ikinci ? PB.k2() : '1. KADEME'}</td><td>${PB.num(x.tutar)} TL</td></tr>`;
         });
       });
       $('#pout').innerHTML =

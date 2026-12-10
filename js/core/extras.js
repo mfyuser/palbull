@@ -11,7 +11,7 @@
     hist: svg('<path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/><path d="M12 7.5V12l3 2"/>'),
     bell: svg('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>')
   };
-  const meta = id => PB.data.config.modules.find(m => m.id === id);
+  const meta = id => PB.meta(id);
 
   /* ---------------- Son hesaplar ---------------- */
   let pending = null, timer = 0, drawerOpen = false;

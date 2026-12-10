@@ -102,7 +102,7 @@ PB.pages.kademe3 = {
           <div class="tot"><span id="tot">0,00</span><small>TL</small></div>
           <div class="sub">${g.il} · ${gun} gün · ${tarih(g.ilkT)} – ${tarih(g.sonT)}</div>
           <div class="pills">
-            ${t1 ? `<span class="pill t1"><i></i>${t1} ay 1. kademe</span>` : ''}${t2 ? `<span class="pill t2"><i></i>${t2} ay 2. kademe</span>` : ''}
+            ${t1 ? `<span class="pill t1"><i></i>${t1} ay 1. kademe</span>` : ''}${t2 ? `<span class="pill t2">${PB.k2(t2 + ' ay 2. KADEME')}</span>` : ''}
             ${eksik.length ? `<span class="pill" style="background:var(--warnbg);color:var(--warn)">Fiyat tanımsız: ${eksik.join(', ')}</span>` : ''}
           </div></div>
           <div class="mini">
@@ -118,11 +118,11 @@ PB.pages.kademe3 = {
       const gauges = r.rows.map(x => {
         const sc = Math.max(x.limit, gDaire) * 1.25, pr = x.fiyat;
         const marj = x.limit - gDaire, kul = x.limit ? gDaire / x.limit * 100 : 0;
-        return `<div class="gr">
+        return `<div class="gr ${x.ikinci ? 't2' : ''}">
           <div class="m"><b>${AYLAR[x.ay]}</b><span>${x.g} gün · ${x.yil}</span></div>
           <div class="gauge"><div class="track"><div class="fillb ${x.ikinci ? 't2' : 't1'}" style="width:${gDaire / sc * 100}%"></div><div class="mark" style="left:${x.limit / sc * 100}%"></div></div>
             <div class="gnote"><span>Limit ${n3(x.limit)} · ort. ${n3(gDaire)} sm³/gün · %${num(kul, 0)}</span>
-            ${x.ikinci ? `<span class="no">▲ ${n3(-marj)} m³/gün aşım · 2. kademe</span>` : `<span class="ok">▼ ${n3(marj)} m³/gün marj · 1. kademe</span>`}</div></div>
+            ${x.ikinci ? `<span class="no">${PB.k2()} ▲ ${n3(-marj)} m³/gün aşım</span>` : `<span class="ok">▼ ${n3(marj)} m³/gün marj · 1. kademe</span>`}</div></div>
           <div class="money">${tl(x.tutar / d)}<small>${n3(x.ayTuk / d)} m³ · ${pr ? num(pr, 4) + ' TL/m³' : 'fiyat yok'}</small></div></div>`;
       }).join('');
       const aylik = `<section class="panel"><div class="panel-h"><h2>Ay ay kademe göstergesi</h2><span>Çubuk günlük ortalamanızı, çizgi günlük kademe limitini gösterir</span></div>${tl_}${gauges}</section>`;

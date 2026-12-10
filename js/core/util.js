@@ -79,7 +79,11 @@ const ICONS = {
   star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   settings: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>'
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+  chev: '<path d="m9 6 6 6-6 6"/>'
 };
 PB.icon = (name, size = 22, sw = 1.8) =>
   `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ''}</svg>`;
@@ -132,3 +136,11 @@ PB.katsayi = (il, year, month0, basinc = '21') => {
   const v = k.iller?.[il]?.[year]?.[ay], d = v || k.varsayilan;
   return { ust: +d.ofid, hacim: +d['dk' + basinc], tanimli: !!v };
 };
+
+/* Telifsiz hazır ikonlar: Lucide (ISC lisansı) CDN'den maske olarak yüklenir, rengi yazı rengini alır */
+PB.LUCIDE = 'https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/';
+PB.lu = name => `<i class="lu" style="--u:url(${PB.LUCIDE}${name}.svg)"></i>`;
+/* Bayraklar: flag-icons (MIT lisansı) CDN */
+PB.flag = cc => `https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/1x1/${cc}.svg`;
+/* 2. KADEME uyarı rozeti: PALBull logosu (#mark) ile */
+PB.k2 = (t = '2. KADEME') => `<span class="k2w"><i class="lg"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg></i>${t}</span>`;
