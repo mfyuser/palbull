@@ -24,3 +24,5 @@ body.bakim{display:grid;place-items:center;min-height:100vh;min-height:100dvh;pa
 @keyframes bk-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 @keyframes bk-slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
 @media (prefers-reduced-motion:reduce){.bk-card,.bk-logo,.bk-track span{animation:none}}
+
+.bk-card .bk-logo{font:800 24px/1 Sora,'Plus Jakarta Sans',sans-serif;color:#fff}

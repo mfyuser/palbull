@@ -7,6 +7,7 @@ PB.pages.home = {
     const OZ = 31.1034768, skel = '<span class="skel"></span>';
     const sec = (ic, hc, t, s = '') => `<div class="dsec"><span class="ico-b" style="--hc:${hc}">${PB.lu(ic)}</span><h2>${t}</h2><span class="s">${s}</span></div>`;
 
+    el.classList.add('home');
     el.innerHTML =
       sec('calendar-days', 'var(--h2)', 'Gün bilgisi') +
       `<div class="day"><div class="day-hero"><small>Yerel saat</small><div class="clk" id="clk">--:--:--</div><div class="dt" id="dt"></div><div class="hj" id="hj"></div></div>

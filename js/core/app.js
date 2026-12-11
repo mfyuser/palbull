@@ -56,10 +56,10 @@
   /* ---- Tema: aydınlık / mavi gradyan ---- */
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
-    const [c1, c2] = t === 'blue' ? ['#22d3ee', '#2563eb'] : ['#ff4d6d', '#8b3dff'];
+    const c = t === 'blue' ? '#2563eb' : '#e11d5c';
     $('#fav').href = 'data:image/svg+xml,' + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#g)"/><g fill="#fff" transform="translate(6.4 6.5) scale(.069)">${$('#mark').innerHTML}</g></svg>`);
-    $('#modeT').textContent = t === 'blue' ? 'Mavi Gradyan Tema' : 'Aydınlık Tema';
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="${c}"/><text x="24" y="30" text-anchor="middle" font-family="Arial" font-weight="800" font-size="17" fill="#fff">PAL</text></svg>`);
+    $('#modeT').textContent = t === 'blue' ? 'Mavi Tema' : 'Aydınlık Tema';
     dispatchEvent(new Event('pb-theme'));
   }
   function initTheme() {

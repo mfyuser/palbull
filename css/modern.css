@@ -99,7 +99,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p);box-shad
 /* 2. KADEME uyarısı (PALBull logolu) */
 .k2w{display:inline-flex;align-items:center;gap:7px;padding:3px 12px 3px 3px;border-radius:99px;background:linear-gradient(120deg,#ff7a45,#e11d48 60%,#be123c);color:#fff;font:800 11px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.05em;white-space:nowrap;box-shadow:0 8px 18px -8px #e11d48;animation:k2pulse 1.9s infinite;-webkit-text-fill-color:#fff}
 .k2w .lg{width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#e11d48;animation:k2wob 3.6s ease-in-out infinite}
-.k2w .lg svg{width:16px;height:16px;fill:currentColor}
+.k2w .lg{font-size:8.5px;letter-spacing:0;-webkit-text-fill-color:#e11d48}
 @keyframes k2pulse{0%,100%{box-shadow:0 8px 18px -8px #e11d48,0 0 0 0 rgba(225,29,72,.5)}60%{box-shadow:0 8px 18px -8px #e11d48,0 0 0 9px rgba(225,29,72,0)}}
 @keyframes k2wob{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-14deg)}95%{transform:rotate(12deg)}}
 @keyframes k2glow{50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 28%,transparent)}}
@@ -163,12 +163,42 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p);box-shad
 .tbtn:hover{background:var(--card);border-color:var(--p);color:var(--p)}
 .tbtn .bdg{background:var(--grad);color:#fff}
 
-/* Mavi gradyan tema: cam efektli gradyan kutular */
-:root[data-theme="blue"] .panel,:root[data-theme="blue"] .card,:root[data-theme="blue"] .dcard,:root[data-theme="blue"] .modal,:root[data-theme="blue"] .an,:root[data-theme="blue"] .drawer{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.025) 70%),var(--card)}
-:root[data-theme="blue"] .kpi{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--card)),var(--card) 75%)}
-:root[data-theme="blue"] .head h1{background-image:linear-gradient(100deg,#fff 35%,#8fd0ff)}
-:root[data-theme="blue"] .nav-item:hover{background:rgba(255,255,255,.08)}
-:root[data-theme="blue"] .emb{box-shadow:0 10px 24px -8px #2563eb,0 0 0 1px rgba(255,255,255,.3) inset}
-:root[data-theme="blue"] .total,:root[data-theme="blue"] .btn.pri{box-shadow:0 14px 28px -12px #0ea5e9}
-.emb svg{width:30px;height:30px;fill:#fff}
-:root[data-theme="blue"] .seg button.on,:root[data-theme="blue"] .seg2 button.on,:root[data-theme="blue"] .k3-in .foot-btns .fill,:root[data-theme="blue"] .ft-fb #ornek{color:#1e40af}
+/* Beyaz + mavi tema */
+:root[data-theme="blue"] .head h1{background:none;color:var(--tx)}
+:root[data-theme="blue"] .day-hero{background:#fff;color:var(--tx);border:2px solid var(--p);animation:none;box-shadow:var(--sh)}
+:root[data-theme="blue"] .day-hero::after{display:none}
+:root[data-theme="blue"] .day-hero .clk{color:var(--p)}
+
+/* Gösterge paneli: tek ekrana sığan sıkı yerleşim */
+.main:has(.home){padding-top:14px;padding-bottom:14px}
+.main:has(.home) .head{margin-bottom:10px;align-items:center}
+.main:has(.home) .head h1{font-size:21px}.main:has(.home) .head p{margin-top:0;font-size:12px}
+.main:has(.home) .btn{height:34px}
+.home .dsec{margin:10px 0 6px;gap:8px}.home .dsec:first-child{margin-top:0}
+.home .dsec h2{font-size:14px}.home .dsec .ico-b{width:24px;height:24px;border-radius:8px;font-size:13px}
+.home .day{grid-template-columns:1fr 2fr;gap:8px}
+.home .day-hero{padding:10px 16px;border-radius:14px}
+.home .day-hero small,.home .day-grid small{display:none}
+.home .day-hero .clk{font-size:32px;margin:0 0 2px}
+.home .day-hero .dt{font-size:12px}.home .day-hero .hj{font-size:11px;margin-top:0}
+.home .day-grid{grid-template-columns:repeat(4,1fr);gap:8px}
+.home .dcard{padding:9px 12px;border-radius:12px}
+.home .dcard:hover{transform:translateY(-2px)}
+.home .dk{font-size:10px;letter-spacing:0;text-transform:none}
+.home .dv{font-size:20px;margin:2px 0 0}.home .dv small{font-size:11px}
+.home .ring{width:42px;height:42px;font-size:10px;flex-shrink:0}.home .ring::before{inset:5px}
+.home .fxg{grid-template-columns:repeat(4,1fr);gap:8px}
+.home .fxc{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center}
+.home .fxc .top{grid-column:1/-1;gap:8px}
+.home .fxc .fl{width:24px;height:24px;box-shadow:0 0 0 1px var(--line)}
+.home .fxc .cd{font-size:12px}.home .fxc .cn{font-size:10.5px;line-height:1.2}
+.home .fxc .val{font-size:18px}.home .chgp{font-size:10px;padding:2px 6px}
+.home .gold{grid-template-columns:1fr 2.6fr;gap:8px}
+.home .gold-hero{padding:12px 16px;border-radius:14px}
+.home .gold-hero .gi{display:none}
+.home .gold-hero .gv{font-size:30px;margin:4px 0}.home .gold-hero .go{font-size:11.5px}
+.home .gg{grid-template-columns:repeat(4,1fr);gap:8px}
+.home .gg .gl{font-size:10.5px}.home .gg .gp{font-size:15px;margin-top:3px}
+.home .dnote{margin-top:8px;font-size:10.5px;line-height:1.35}
+@media(max-width:1000px){.home .day,.home .gold{grid-template-columns:1fr}}
+@media(max-width:700px){.home .fxg,.home .gg,.home .day-grid{grid-template-columns:1fr 1fr}.home .fxc .cn{display:none}}

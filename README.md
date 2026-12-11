@@ -1,6 +1,6 @@
 # PALBull
 
-Statik (derleme gerektirmeyen) hesaplama paneli. İki tema: **Aydınlık** ve **Mavi Gradyan**. Kayarak sayfa geçişleri, gradyan tasarım.
+Statik (derleme gerektirmeyen) hesaplama paneli. İki tema: **Aydınlık** ve **Beyaz-Mavi**. Kayarak sayfa geçişleri, gradyan tasarım.
 
 ## GitHub'a yükleme (GitHub Pages)
 1. Bu klasördeki **tüm dosya ve klasörleri** depo köküne yükleyin (`index.html` kökte olmalı).
@@ -9,14 +9,13 @@ Statik (derleme gerektirmeyen) hesaplama paneli. İki tema: **Aydınlık** ve **
 
 ## Yapı
 - `index.html` ana uygulama, `dashboard.html` giriş kapısı.
-- `css/base.css` tema renkleri (aydınlık: `:root`, mavi gradyan: `:root[data-theme="blue"]`) ve iskelet; `css/modern.css` bileşen tasarımları.
+- `css/base.css` tema renkleri (aydınlık: `:root`, beyaz-mavi: `:root[data-theme="blue"]`) ve iskelet; `css/modern.css` bileşen tasarımları.
 - `js/pages/*.js` PALBull modülleri (gösterge paneli, gecikme, kademe, fatura, limit, zam, iban), `data/*.json` fiyat, limit, duyuru ve ayarlar; menü `data/config.json`'dan oluşur.
 - Varsayılan tema aydınlıktır; seçim tarayıcıda saklanır (`pb-theme`: `light` / `blue`).
-- 2. kademe uyarısı: `PB.k2()` (`js/core/util.js`) logolu rozet üretir; kademe tablolarında ilgili satırda görünür.
+- 2. kademe uyarısı: `PB.k2()` (`js/core/util.js`) PAL logolu rozet üretir; kademe tablolarında ilgili satırda görünür.
 - Bakım modu (`js/core/bakim.js`, `css/bakim.css`, `data/bakim.json`) `index.html` ve `dashboard.html`'e bağlıdır; siteyi açık tutmak için `data/bakim.json` içinde `"aktif": false` olmalıdır.
 
 ## Telifsiz kaynaklar
-- **Logo:** "Bull" ikonu — [Game-icons.net](https://game-icons.net), **CC BY 3.0** (kaynak gösterimi gerekir; sol menü altında yer alır, kaldırmayın).
 - İkonlar: [Lucide](https://lucide.dev) — ISC (CDN)
 - Bayraklar: [flag-icons](https://github.com/lipis/flag-icons) — MIT (CDN)
 - Yazı tipleri: Plus Jakarta Sans, Sora — SIL Open Font License (Google Fonts)

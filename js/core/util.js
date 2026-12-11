@@ -142,5 +142,5 @@ PB.LUCIDE = 'https://cdn.jsdelivr.net/npm/lucide-static@0.460.0/icons/';
 PB.lu = name => `<i class="lu" style="--u:url(${PB.LUCIDE}${name}.svg)"></i>`;
 /* Bayraklar: flag-icons (MIT lisansı) CDN */
 PB.flag = cc => `https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/1x1/${cc}.svg`;
-/* 2. KADEME uyarı rozeti: PALBull logosu (#mark) ile */
-PB.k2 = (t = '2. KADEME') => `<span class="k2w"><i class="lg"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg></i>${t}</span>`;
+/* 2. KADEME uyarı rozeti: PAL logo kutusu ile */
+PB.k2 = (t = '2. KADEME') => `<span class="k2w"><i class="lg">PAL</i>${t}</span>`;
