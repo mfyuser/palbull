@@ -1,6 +1,6 @@
 # PALBull
 
-Statik (derleme gerektirmeyen) hesaplama paneli. Aydınlık / karanlık tema, gradyan tasarım, kayarak sayfa geçişleri.
+Statik (derleme gerektirmeyen) hesaplama paneli. İki tema: **Aydınlık** ve **Mavi Gradyan**. Kayarak sayfa geçişleri, gradyan tasarım.
 
 ## GitHub'a yükleme (GitHub Pages)
 1. Bu klasördeki **tüm dosya ve klasörleri** depo köküne yükleyin (`index.html` kökte olmalı).
@@ -9,15 +9,16 @@ Statik (derleme gerektirmeyen) hesaplama paneli. Aydınlık / karanlık tema, gr
 
 ## Yapı
 - `index.html` ana uygulama, `dashboard.html` giriş kapısı.
-- `css/base.css` tema renkleri ve iskelet (renkleri yalnızca buradan değiştirin), `css/modern.css` bileşen tasarımları.
-- `js/hesap/modules.js` **239 hesaplama modülü**; yenisi için `A("id","Kategori","Ad",[[alan,etiket,varsayılan]],function(v){return [[etiket,değer]]})` satırı eklenir. Kategoriler menüde kapalı gelir, tıklanınca açılır.
-- `js/pages/*.js` PALBull modülleri, `data/*.json` fiyat, limit, duyuru ve ayarlar.
-- 2. kademe uyarısı: `PB.k2()` (`js/core/util.js`) PALBull logolu rozet üretir; kademe tablolarında ilgili satırda görünür.
-- Bakım modu dosyaları (`js/core/bakim.js`, `css/bakim.css`) eskisi gibi isteğe bağlıdır; `index.html`'e eklenmediği sürece devrede değildir.
+- `css/base.css` tema renkleri (aydınlık: `:root`, mavi gradyan: `:root[data-theme="blue"]`) ve iskelet; `css/modern.css` bileşen tasarımları.
+- `js/pages/*.js` PALBull modülleri (gösterge paneli, gecikme, kademe, fatura, limit, zam, iban), `data/*.json` fiyat, limit, duyuru ve ayarlar; menü `data/config.json`'dan oluşur.
+- Varsayılan tema aydınlıktır; seçim tarayıcıda saklanır (`pb-theme`: `light` / `blue`).
+- 2. kademe uyarısı: `PB.k2()` (`js/core/util.js`) logolu rozet üretir; kademe tablolarında ilgili satırda görünür.
+- Bakım modu (`js/core/bakim.js`, `css/bakim.css`, `data/bakim.json`) `index.html` ve `dashboard.html`'e bağlıdır; siteyi açık tutmak için `data/bakim.json` içinde `"aktif": false` olmalıdır.
 
-## Telifsiz kaynaklar (CDN'den yüklenir)
-- İkonlar: [Lucide](https://lucide.dev) — ISC lisansı
-- Bayraklar: [flag-icons](https://github.com/lipis/flag-icons) — MIT lisansı
+## Telifsiz kaynaklar
+- **Logo:** "Bull" ikonu — [Game-icons.net](https://game-icons.net), **CC BY 3.0** (kaynak gösterimi gerekir; sol menü altında yer alır, kaldırmayın).
+- İkonlar: [Lucide](https://lucide.dev) — ISC (CDN)
+- Bayraklar: [flag-icons](https://github.com/lipis/flag-icons) — MIT (CDN)
 - Yazı tipleri: Plus Jakarta Sans, Sora — SIL Open Font License (Google Fonts)
 - Kur verisi: ExchangeRate-API; altın: gold-api.com / xaus.com (anahtarsız, ücretsiz)
 

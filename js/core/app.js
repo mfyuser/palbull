@@ -1,4 +1,4 @@
-/* Uygulama kabuğu: menü (kategoriler), yönlendirme (#/sayfa), kayarak sayfa geçişi, tema, arama, kur servisi, açılış ekranı */
+/* Uygulama kabuğu: menü, yönlendirme (#/sayfa), kayarak sayfa geçişi, tema (aydınlık/mavi gradyan), arama, kur servisi */
 (function () {
   const { $, $$, icon } = PB;
   const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -7,37 +7,24 @@
     return t ? `<span class="tag ${t.toLocaleLowerCase('tr') === 'yeni' ? 'yeni' : ''}">${t}</span>` : '';
   };
   const HOME = { id: 'home', title: 'Gösterge Paneli', desc: '', icon: 'dash' };
-  const CAT_ICON = { Kredi: 'landmark', Finans: 'trending-up', Sınav: 'clipboard-check', Eğitim: 'graduation-cap', Sağlık: 'heart-pulse', Matematik: 'sigma', Zaman: 'clock', Muhasebe: 'calculator', Vergi: 'receipt', Ticaret: 'shopping-cart', Hukuk: 'scale', Sigorta: 'shield-check', Seyahat: 'plane', Diğer: 'layout-grid' };
   const mobile = () => innerWidth <= 1000;
 
-  /* Tüm modüller için tek başlık/ikon kaynağı: PALBull modülleri + hesaplama modülleri (#/h/<id>) */
-  PB.meta = id => {
-    if (id === 'home') return HOME;
-    if (id.startsWith('h/')) { const m = window.HESAP.MODULES.find(x => x.id === id.slice(2)); return m && { id, title: m.name, desc: m.grp + ' · Hesaplama modülü', icon: 'calculator', grp: m.grp }; }
-    return PB.data.config.modules.find(m => m.id === id);
-  };
-  const pageOf = id => id.startsWith('h/') ? PB.pages.hesap : PB.pages[id];
+  /* Başlık/ikon kaynağı: gösterge paneli + data/config.json modülleri */
+  PB.meta = id => id === 'home' ? HOME : PB.data.config.modules.find(m => m.id === id);
+  const pageOf = id => PB.pages[id];
   const hue = i => `--hc:var(--h${i % 8 + 1})`;
 
   /* ---- Menü ---- */
   function buildNav() {
-    const mods = PB.data.config.modules, H = window.HESAP;
+    const mods = PB.data.config.modules;
     const dup = t => mods.filter(m => m.title === t).length > 1;
     $('#nav').innerHTML =
       `<div class="nav-sec">MENÜ</div>
        <a class="nav-item" href="#/" data-id="home"><span class="ni" style="${hue(0)}">${icon('dash', 17)}</span><span class="nt">Gösterge Paneli</span></a>
-       <div class="nav-sec">PALBULL MODÜLLERİ</div>
-       ${mods.map((m, i) => `<a class="nav-item" href="#/${m.id}" data-id="${m.id}"><span class="ni" style="${hue(i + 1)}">${icon(m.icon, 17)}</span><span class="nt">${m.title}${dup(m.title) && m.desc ? `<small>${m.desc.length < 24 ? m.desc : ''}</small>` : ''}</span>${PB.tag(m)}</a>`).join('')}
-       <div class="nav-sec">HESAPLAMA MODÜLLERİ</div>
-       ${H.CAT.map((c, i) => { const ms = H.MODULES.filter(m => m.grp === c); return !ms.length ? '' :
-        `<div class="cat" data-c="${c}" style="${hue(i)}"><button class="nav-item cat-btn" aria-expanded="false"><span class="ni">${PB.lu(CAT_ICON[c] || 'calculator')}</span><span class="nt">${c}</span><em class="cnt">${ms.length}</em>${icon('chev', 14, 2.4).replace('class="ico"', 'class="chev"')}</button>
-         <div class="cat-body"><div class="cat-in">${ms.map((m, j) => `<a href="#/h/${m.id}" data-id="h/${m.id}" style="--i:${j}">${m.name}</a>`).join('')}</div></div></div>`; }).join('')}`;
-    $('#nav').onclick = e => {
-      const b = e.target.closest('.cat-btn'); if (!b) return;
-      const c = b.parentElement, o = !c.classList.contains('open'); c.classList.toggle('open', o); b.setAttribute('aria-expanded', o);
-    };
+       <div class="nav-sec">MODÜLLER</div>
+       ${mods.map((m, i) => `<a class="nav-item" href="#/${m.id}" data-id="${m.id}"><span class="ni" style="${hue(i + 1)}">${icon(m.icon, 17)}</span><span class="nt">${m.title}${dup(m.title) && m.desc ? `<small>${m.desc.length < 24 ? m.desc : ''}</small>` : ''}</span>${PB.tag(m)}</a>`).join('')}`;
   }
-  PB.order = () => ['home', ...PB.data.config.modules.map(m => m.id), ...window.HESAP.MODULES.map(m => 'h/' + m.id)];
+  PB.order = () => ['home', ...PB.data.config.modules.map(m => m.id)];
 
   /* ---- Yönlendirme + kayarak geçiş ---- */
   let prev = null, token = 0, outAnim = null;
@@ -55,8 +42,6 @@
       try { page.mount($('#pbody'), id); }
       catch (e) { console.error(e); $('#pbody').innerHTML = `<div class="alert">Sayfa yüklenemedi: ${e.message}</div>`; }
       $$('#nav [data-id]').forEach(a => a.classList.toggle('active', a.dataset.id === id));
-      const cat = id.startsWith('h/') && $(`#nav .cat[data-c="${meta.grp}"]`);
-      if (cat) { cat.classList.add('open'); $('.cat-btn', cat).setAttribute('aria-expanded', true); cat.querySelector('.active')?.scrollIntoView({ block: 'nearest' }); }
       scrollTo(0, 0);
       if (mobile()) document.body.classList.remove('collapsed');
       v.classList.add('enter'); setTimeout(() => v.classList.remove('enter'), 1100);
@@ -68,26 +53,27 @@
     outAnim.finished.then(() => tk === token && enter()).catch(() => {});
   }
 
-  /* ---- Tema: aydınlık / karanlık ---- */
+  /* ---- Tema: aydınlık / mavi gradyan ---- */
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
+    const [c1, c2] = t === 'blue' ? ['#22d3ee', '#2563eb'] : ['#ff4d6d', '#8b3dff'];
     $('#fav').href = 'data:image/svg+xml,' + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ff4d6d"/><stop offset="1" stop-color="#8b3dff"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#g)"/><g fill="#fff" transform="translate(7 7) scale(.708)">${$('#mark').innerHTML}</g></svg>`);
-    $('#modeT').textContent = t === 'dark' ? 'Karanlık Mod' : 'Aydınlık Mod';
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#g)"/><g fill="#fff" transform="translate(6.4 6.5) scale(.069)">${$('#mark').innerHTML}</g></svg>`);
+    $('#modeT').textContent = t === 'blue' ? 'Mavi Gradyan Tema' : 'Aydınlık Tema';
     dispatchEvent(new Event('pb-theme'));
   }
   function initTheme() {
     let t = 'light';
-    try { const s = localStorage.getItem('pb-theme'); t = s === 'dark' || s === 'light' ? s : (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); } catch (e) {}
+    try { const s = localStorage.getItem('pb-theme'); t = s === 'blue' || s === 'dark' ? 'blue' : 'light'; } catch (e) {}
     applyTheme(t);
-    const flip = () => { t = t === 'dark' ? 'light' : 'dark'; applyTheme(t); try { localStorage.setItem('pb-theme', t); } catch (e) {} };
+    const flip = () => { t = t === 'blue' ? 'light' : 'blue'; applyTheme(t); try { localStorage.setItem('pb-theme', t); } catch (e) {} };
     $('#theme').onclick = flip; $('#mode').onclick = flip;
   }
 
-  /* ---- Arama: PALBull + hesaplama modülleri ---- */
+  /* ---- Arama ---- */
   function initSearch() {
     const q = $('#q'), box = $('#results');
-    const items = () => [HOME, ...PB.data.config.modules, ...window.HESAP.MODULES.map(m => ({ id: 'h/' + m.id, title: m.name, sub: m.grp }))];
+    const items = () => [HOME, ...PB.data.config.modules];
     let sel = 0;
     const close = () => box.classList.remove('open');
     const paint = () => $$('a', box).forEach((a, i) => a.classList.toggle('sel', i === sel));
@@ -132,31 +118,11 @@
     dispatchEvent(new Event('pb-fx'));
   };
 
-  /* ---- Açılış ekranı ---- */
-  function intro() {
-    const el = $('#intro'); if (!el) return;
-    try { if (sessionStorage.getItem('pb-intro') || reduced) return el.remove(); } catch (e) {}
-    try { sessionStorage.setItem('pb-intro', '1'); } catch (e) {}
-    let done = false;
-    const finish = () => { if (done) return; done = true; el.classList.add('out'); setTimeout(() => el.remove(), 900); };
-    const t0 = performance.now(), D = 2400;
-    (function step(n) {
-      if (done || !el.isConnected) return;
-      const u = Math.min(1, (n - t0) / D), ready = document.readyState === 'complete' || n - t0 > 7000;
-      let p = (1 - Math.pow(1 - u, 2)) * 100; if (!ready && p > 92) p = 92;
-      $('#lbar').style.width = p + '%'; $('#lpct').textContent = '%' + Math.round(p);
-      if (p >= 100) return void setTimeout(finish, 350);
-      requestAnimationFrame(step);
-    })(t0);
-    $('#skip').onclick = finish; el.addEventListener('click', finish);
-  }
-
   /* ---- Başlat ---- */
   async function boot() {
-    if (window.PB_BAKIM && await window.PB_BAKIM) return;
+    if (window.PB_BAKIM && await window.PB_BAKIM) return;   // bakım modu açıksa uygulama başlatılmaz
     try { await PB.loadData(); }
     catch (e) {
-      $('#intro')?.remove();
       $('#view').innerHTML = `<div class="alert"><b>Site açılamadı:</b> ${e.message}${e instanceof TypeError ? '<br>Sayfayı bir web sunucusu üzerinden açın (dosyaya çift tıklamak yeterli değildir).' : ''}</div>`;
       return;
     }
@@ -166,7 +132,7 @@
     if (mobile()) document.body.classList.remove('collapsed');
     addEventListener('hashchange', route);
     PB.reload = () => { prev = null; route(); };
-    route(); intro();
+    route();
     PB.extras && PB.extras.init();
     PB.fetchRates(); setInterval(PB.fetchRates, PB.data.config.fx.yenilemeMs);
   }

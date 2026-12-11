@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PALBull</title>
-<script>try{var t=localStorage.getItem('pb-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('pb-theme');document.documentElement.dataset.theme=(t==='blue'||t==='dark')?'blue':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Sora:wght@300;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=6">
-<link rel="stylesheet" href="css/bakim.css?v=6">
-<script src="js/core/bakim.js?v=6"></script>
-<link rel="stylesheet" href="css/ui.css?v=6">
-<link rel="stylesheet" href="css/modern.css?v=6">
+<link rel="stylesheet" href="css/base.css?v=7">
+<link rel="stylesheet" href="css/bakim.css?v=7">
+<script src="js/core/bakim.js?v=7"></script>
+<link rel="stylesheet" href="css/ui.css?v=7">
+<link rel="stylesheet" href="css/modern.css?v=7">
 <style>
   body{display:grid;place-items:center;min-height:100vh}
   .gate{display:flex;flex-direction:column;align-items:center;gap:26px;padding:48px 40px;border-radius:34px;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--line);box-shadow:var(--sh);animation:rise .8s cubic-bezier(.22,1,.36,1) both}
@@ -20,14 +20,7 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="mark" viewBox="0 0 48 48">
-    <mask id="cut"><rect width="48" height="48" fill="#fff"/><path d="M15 20c3-1.500 6-2 9-2s6 .5 9 2l-3 15c-.8 3.500-3.200 6-6 6s-5.200-2.500-6-6z" fill="#000" stroke="#000" stroke-width="2.400" stroke-linejoin="round"/><path d="M13 22l-8-1c.5 3 3 5 7 5.500zM35 22l8-1c-.5 3-3 5-7 5.500z" fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="round"/></mask>
-    <path mask="url(#cut)" d="M1.500 4c.5 15 9 26 22.500 26S46 19 46.500 4c-4 9-9 13-14 14.500H15.500C10.500 17 5.500 13 1.500 4z"/>
-    <path d="M13 22l-8-1c.5 3 3 5 7 5.500zM35 22l8-1c-.5 3-3 5-7 5.500z"/>
-    <path fill-rule="evenodd" d="M15 20c3-1.500 6-2 9-2s6 .5 9 2l-3 15c-.8 3.500-3.200 6-6 6s-5.200-2.500-6-6z M17.500 24l4 1.500-.4 1.800-3.800-1.200z M30.500 24l-4 1.500.4 1.800 3.800-1.200z M20.600 36a1 1 0 1 0 2 0a1 1 0 1 0-2 0z M25.400 36a1 1 0 1 0 2 0a1 1 0 1 0-2 0z"/>
-  </symbol>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mark" viewBox="10 14 492 480"><path d="M68.596 28.182c-86.767 50.67-51.027 136.884 123.35 136.884l2.835-70.433c-71.07 14-169.105 15.57-126.184-66.45zm378.455 0c42.92 82.022-55.114 80.45-126.185 66.45l2.836 70.434c174.378 0 210.117-86.213 123.35-136.884zM174.206 220.768c-3.798.104-7.758.785-11.816 2.087c-1.887 29.822 11.63 50.308 48.516 39.88c-.462-26.26-16.194-42.53-36.7-41.967m167.213 0c-20.507-.563-36.24 15.707-36.7 41.966c36.886 10.43 50.404-10.057 48.518-39.88c-4.058-1.3-8.02-1.982-11.818-2.086m-53.123 162.7l-10.793 15.266c15.535 10.978 19.19 32.196 8.21 47.73C274.736 462 253.533 465.64 238 454.663c-15.535-10.978-19.19-32.193-8.21-47.728a34.2 34.2 0 0 1 7.288-7.543l-11.263-14.894a52.9 52.9 0 0 0-11.292 11.645c-16.805 23.784-11.098 56.982 12.685 73.788s56.956 11.098 73.762-12.686s11.11-56.967-12.672-73.773z"/></symbol></defs></svg>
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="gate">
   <span class="emb"><svg viewBox="0 0 48 48"><use href="#mark"/></svg></span>

@@ -106,27 +106,6 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p);box-shad
 .gr.t2{padding:12px 12px;margin:0 -12px;border-radius:16px;background:linear-gradient(90deg,var(--badbg),transparent 75%);border-top-color:transparent}
 .gnote .no{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 
-/* Hesaplama modülü sayfası */
-.hs{display:grid;grid-template-columns:minmax(290px,380px) 1fr;gap:20px;align-items:start}
-.hs-in{padding:22px;position:sticky;top:94px}
-.hs-in h2{font-size:12px;font-weight:800;letter-spacing:.16em;opacity:.85;margin-bottom:16px;display:flex;align-items:center;gap:8px}
-.hs-in .fs{display:grid;gap:13px}
-.hs-in label{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.82;margin-bottom:6px}
-.hs-in .bt{display:flex;gap:8px;margin-top:18px}
-.hs-in .bt button{flex:1;height:40px;border-radius:12px;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;transition:.2s}
-.hs-in .bt button:hover{background:rgba(255,255,255,.28)}.hs-in .bt .w{background:#fff;color:var(--pt)}
-.hs-out{padding:26px}
-.hs-big small{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.hs-big .bv{font:800 clamp(30px,4.6vw,50px)/1.1 Sora,sans-serif;letter-spacing:-.035em;margin:8px 0 4px;word-break:break-word;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
-@keyframes pop{from{opacity:.2;transform:scale(.94)}}
-.hs-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:20px}
-.hs-chip{padding:14px 16px;border-radius:18px;border:1px solid var(--line);position:relative;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--hc) 14%,var(--card2)),var(--card2));animation:rise .5s both;animation-delay:calc(var(--i)*60ms)}
-.hs-chip::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--hc)}
-.hs-chip small{display:block;font-size:11.5px;color:var(--mut);font-weight:600;margin-bottom:4px}
-.hs-chip b{font:700 17px Sora,sans-serif;word-break:break-word}
-.hs-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
-.hs-foot .hint{max-width:46ch}
-
 /* Gösterge paneli */
 .dsec{display:flex;align-items:center;gap:12px;margin:30px 0 14px}
 .dsec:first-child{margin-top:0}
@@ -175,7 +154,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p);box-shad
 .dnote{margin-top:14px;font-size:11.5px;color:var(--mut);display:flex;gap:8px;align-items:flex-start;line-height:1.5}
 .skel{height:1em;border-radius:8px;background:linear-gradient(90deg,var(--card2) 25%,var(--line) 50%,var(--card2) 75%);background-size:200% 100%;animation:sk 1.2s infinite;display:inline-block;min-width:90px}
 @keyframes sk{to{background-position:-200% 0}}
-@media(max-width:1200px){.fxg{grid-template-columns:repeat(2,1fr)}.gold,.day{grid-template-columns:1fr}.gg{grid-template-columns:repeat(2,1fr)}.hs{grid-template-columns:1fr}.hs-in{position:static}}
+@media(max-width:1200px){.fxg{grid-template-columns:repeat(2,1fr)}.gold,.day{grid-template-columns:1fr}.gg{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.fxg,.gg,.day-grid{grid-template-columns:1fr 1fr}.fxc .val{font-size:20px}}
 
 @media print{.shell{margin:0}.bgfx,.scrim{display:none}}
@@ -183,3 +162,13 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p);box-shad
 .tbtn{color:var(--tx);background:var(--card);border:1px solid var(--line)}
 .tbtn:hover{background:var(--card);border-color:var(--p);color:var(--p)}
 .tbtn .bdg{background:var(--grad);color:#fff}
+
+/* Mavi gradyan tema: cam efektli gradyan kutular */
+:root[data-theme="blue"] .panel,:root[data-theme="blue"] .card,:root[data-theme="blue"] .dcard,:root[data-theme="blue"] .modal,:root[data-theme="blue"] .an,:root[data-theme="blue"] .drawer{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.025) 70%),var(--card)}
+:root[data-theme="blue"] .kpi{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--card)),var(--card) 75%)}
+:root[data-theme="blue"] .head h1{background-image:linear-gradient(100deg,#fff 35%,#8fd0ff)}
+:root[data-theme="blue"] .nav-item:hover{background:rgba(255,255,255,.08)}
+:root[data-theme="blue"] .emb{box-shadow:0 10px 24px -8px #2563eb,0 0 0 1px rgba(255,255,255,.3) inset}
+:root[data-theme="blue"] .total,:root[data-theme="blue"] .btn.pri{box-shadow:0 14px 28px -12px #0ea5e9}
+.emb svg{width:30px;height:30px;fill:#fff}
+:root[data-theme="blue"] .seg button.on,:root[data-theme="blue"] .seg2 button.on,:root[data-theme="blue"] .k3-in .foot-btns .fill,:root[data-theme="blue"] .ft-fb #ornek{color:#1e40af}
