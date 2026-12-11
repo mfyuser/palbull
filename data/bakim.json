@@ -1,6 +1,6 @@
 {
- "aktif": false,
+ "aktif": true,
  "baslik": "",
- "mesaj": "Geçici olarak hizmet veremiyoruz. Lütfen daha sonra tekrar deneyin.",
+ "mesaj": "Geçici olarak hizmet veremiyoruz. Daha sonra tekrar deneyin.",
  "not": "Tahmini Devreye Alma ??:00"
 }
