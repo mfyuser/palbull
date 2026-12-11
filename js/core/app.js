@@ -153,6 +153,7 @@
 
   /* ---- Başlat ---- */
   async function boot() {
+    if (window.PB_BAKIM && await window.PB_BAKIM) return;
     try { await PB.loadData(); }
     catch (e) {
       $('#intro')?.remove();
