@@ -25,7 +25,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--p);outline-offse
 .kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
 .kpi .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .kpi .lb{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
-.kpi .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.kpi .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--card))}
 .kpi .num{font-size:28px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .kpi small{display:block;margin-top:6px;font-size:11.5px;color:var(--mut)}
 
@@ -51,7 +51,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--p);outline-offse
 .tbl tr.t1 td{background:var(--okbg);color:var(--ok);font-weight:600}
 .tbl tr.t2 td{background:var(--badbg);color:var(--bad);font-weight:600}
 .tbl tr.sel td{background:var(--pl);font-weight:600}
-.tbl tr.edge td{background:color-mix(in srgb,var(--p) 16%,#fff);color:var(--pt);font-weight:700}
+.tbl tr.edge td{background:color-mix(in srgb,var(--p) 16%,var(--card));color:var(--pt);font-weight:700}
 .tbl tbody tr:hover td{filter:brightness(.97)}
 .tbl tfoot td{font-weight:700;background:var(--bg);border-top:2px solid var(--line)}
 .tbl .grp{background:var(--card)!important;color:var(--tx)!important}

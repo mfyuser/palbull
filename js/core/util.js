@@ -143,4 +143,4 @@ PB.lu = name => `<i class="lu" style="--u:url(${PB.LUCIDE}${name}.svg)"></i>`;
 /* Bayraklar: flag-icons (MIT lisansı) CDN */
 PB.flag = cc => `https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/1x1/${cc}.svg`;
 /* 2. KADEME uyarı rozeti: PAL logolu */
-PB.k2 = (t = '2. KADEME') => `<span class="k2w"><i class="lg">PAL</i>${t}</span>`;
+PB.k2 = (t = '2. KADEME') => `<span class="k2w"><i class="lg">PALBull</i>${t}</span>`;

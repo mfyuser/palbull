@@ -1,4 +1,4 @@
-/* Uygulama kabuğu: menü, yönlendirme (#/sayfa), kayarak sayfa geçişi, tema (aydınlık/mavi gradyan), arama, kur servisi */
+/* Uygulama kabuğu: menü, yönlendirme (#/sayfa), kayarak sayfa geçişi, tema (js/core/tema.js), arama, kur servisi */
 (function () {
   const { $, $$, icon } = PB;
   const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -52,23 +52,6 @@
     if (reduced || prev === null) return enter();
     outAnim = v.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-dir * 50}px) scale(.99)` }], { duration: 200, easing: 'ease-in', fill: 'forwards' });
     outAnim.finished.then(() => tk === token && enter()).catch(() => {});
-  }
-
-  /* ---- Tema: aydınlık / mavi gradyan ---- */
-  function applyTheme(t) {
-    document.documentElement.dataset.theme = t;
-    const [c1, c2] = t === 'blue' ? ['#0ea5e9', '#4f46e5'] : ['#ff4d6d', '#8b3dff'];
-    $('#fav').href = 'data:image/svg+xml,' + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#g)"/><text x="24" y="31" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="800" text-anchor="middle" fill="#fff">PAL</text></svg>`);
-    $('#modeT').textContent = t === 'blue' ? 'Mavi Gradyan Tema' : 'Aydınlık Tema';
-    dispatchEvent(new Event('pb-theme'));
-  }
-  function initTheme() {
-    let t = 'light';
-    try { const s = localStorage.getItem('pb-theme'); t = s === 'blue' || s === 'dark' ? 'blue' : 'light'; } catch (e) {}
-    applyTheme(t);
-    const flip = () => { t = t === 'blue' ? 'light' : 'blue'; applyTheme(t); try { localStorage.setItem('pb-theme', t); } catch (e) {} };
-    $('#theme').onclick = flip; $('#mode').onclick = flip;
   }
 
   /* ---- Arama ---- */
@@ -127,7 +110,7 @@
       $('#view').innerHTML = `<div class="alert"><b>Site açılamadı:</b> ${e.message}${e instanceof TypeError ? '<br>Sayfayı bir web sunucusu üzerinden açın (dosyaya çift tıklamak yeterli değildir).' : ''}</div>`;
       return;
     }
-    buildNav(); initTheme(); initSearch();
+    buildNav(); PB_TEMA.bagla(); initSearch();
     $('#burger').onclick = () => document.body.classList.toggle('collapsed');
     $('#scrim').onclick = () => document.body.classList.remove('collapsed');
     if (mobile()) document.body.classList.remove('collapsed');
