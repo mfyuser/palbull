@@ -1,7 +1,7 @@
 /* PALBull TEMALARI: renklerin tamamı bu dosyada. */
 
 /* ▼▼▼ VARSAYILAN TEMAYI BURADAN DEĞİŞTİRİN ▼▼▼ */
-const PB_VARSAYILAN_TEMA = 'yilbasi';
+const PB_VARSAYILAN_TEMA = 'kis';
 /* Seçenekler: mavi, gold, pembe, koyu, yilbasi, yaz, kis, yesil, orman, cicekli */
 
 (function () {
@@ -20,7 +20,7 @@ const PB_VARSAYILAN_TEMA = 'yilbasi';
     cicekli: { ad: 'Çiçekli',     c: ['#f472b6', '#c0569f', '#7c6ad6'], p: '#b4438c', bg: '#fff7fb', sus: ['🌸', '🌼', '🌷', '🌺'] }
   };
   const root = document.documentElement;
-  const ilk = T[PB_VARSAYILAN_TEMA] ? PB_VARSAYILAN_TEMA : 'mavi';
+  const ilk = T[PB_VARSAYILAN_TEMA] ? PB_VARSAYILAN_TEMA : 'kis';
   let secili = ilk;
   /* Varsayılanı değiştirirseniz herkes yeni temayı görür; sonra isteyen yine kendi temasını seçebilir. */
   try {
