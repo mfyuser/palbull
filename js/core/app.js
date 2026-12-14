@@ -38,6 +38,7 @@
       PB.runCleanups();
       outAnim && outAnim.cancel();
       document.title = (id === 'home' ? '' : meta.title + ' · ') + 'PALBull';
+      v.dataset.page = id;
       v.innerHTML = `<div class="head"><div><h1>${meta.title}${PB.tag(meta)}</h1><p id="pdesc">${meta.desc || ''}</p></div><div class="actions" id="pact"></div></div><div id="pbody"></div>`;
       try { page.mount($('#pbody'), id); }
       catch (e) { console.error(e); $('#pbody').innerHTML = `<div class="alert">Sayfa yüklenemedi: ${e.message}</div>`; }
@@ -56,10 +57,10 @@
   /* ---- Tema: aydınlık / mavi gradyan ---- */
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;
-    const c = t === 'blue' ? '#2563eb' : '#e11d5c';
+    const [c1, c2] = t === 'blue' ? ['#0ea5e9', '#4f46e5'] : ['#ff4d6d', '#8b3dff'];
     $('#fav').href = 'data:image/svg+xml,' + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="${c}"/><text x="24" y="30" text-anchor="middle" font-family="Arial" font-weight="800" font-size="17" fill="#fff">PAL</text></svg>`);
-    $('#modeT').textContent = t === 'blue' ? 'Mavi Tema' : 'Aydınlık Tema';
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#g)"/><text x="24" y="31" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="800" text-anchor="middle" fill="#fff">PAL</text></svg>`);
+    $('#modeT').textContent = t === 'blue' ? 'Mavi Gradyan Tema' : 'Aydınlık Tema';
     dispatchEvent(new Event('pb-theme'));
   }
   function initTheme() {

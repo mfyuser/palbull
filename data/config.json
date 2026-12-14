@@ -1,88 +1,94 @@
 {
- "gecikme": {
-  "kdvYuzde": 20,
-  "ayGunu": 30,
-  "oranlar": [
-   {
-    "baslangic": "2023-11-14",
-    "bitis": "2024-05-20",
-    "aylikYuzde": 3.5
-   },
-   {
-    "baslangic": "2024-05-21",
-    "bitis": "2025-11-12",
-    "aylikYuzde": 4.5
-   },
-   {
-    "baslangic": "2025-11-13",
-    "bitis": "2026-11-26",
-    "aylikYuzde": 3.7
-   },
-   {
-    "baslangic": "2026-11-27",
-    "bitis": null,
-    "aylikYuzde": 3.2
-   }
+  "gecikme": {
+    "kdvYuzde": 20,
+    "ayGunu": 30,
+    "oranlar": [
+      {
+        "baslangic": "2023-11-14",
+        "bitis": "2024-05-20",
+        "aylikYuzde": 3.5
+      },
+      {
+        "baslangic": "2024-05-21",
+        "bitis": "2025-11-12",
+        "aylikYuzde": 4.5
+      },
+      {
+        "baslangic": "2025-11-13",
+        "bitis": "2026-11-26",
+        "aylikYuzde": 3.7
+      },
+      {
+        "baslangic": "2026-11-27",
+        "bitis": null,
+        "aylikYuzde": 3.2
+      }
+    ]
+  },
+  "kademe": {
+    "katsayi": 10.64,
+    "ondalik": 3
+  },
+  "fx": {
+    "url": "https://open.er-api.com/v6/latest/USD",
+    "yenilemeMs": 600000
+  },
+  "modules": [
+    {
+      "id": "gecikme",
+      "title": "Gecikme Bedeli Hesaplama",
+      "desc": "Güncel Oran 3.2.",
+      "icon": "coins"
+    },
+    {
+      "id": "kademe2",
+      "title": "Kademeli Tarife Hesaplama",
+      "desc": "1.2.",
+      "icon": "steps2"
+    },
+    {
+      "id": "kademe3",
+      "title": "Kademeli Tarife Hesaplama",
+      "desc": "Yeni.",
+      "icon": "gauge"
+    },
+    {
+      "id": "fatura",
+      "title": "Tahmini Fatura Hesaplama",
+      "desc": "m³ → sm³ · kWh · kcal dönüşümü, fatura gün sayısı ve kademe dönemleri.",
+      "icon": "receipt",
+      "test": true
+    },
+    {
+      "id": "payolcer",
+      "title": "Kademeli Tarife Hesaplama + Pay Ölçer",
+      "desc": "Hizmet Dışı.",
+      "icon": "lock",
+      "test": true
+    },
+    {
+      "id": "limit",
+      "title": "Fiyat ve Kademe Tablosu",
+      "desc": "x.",
+      "icon": "flame"
+    },
+    {
+      "id": "zam",
+      "title": "Fiyat Oranı Hesaplama",
+      "desc": "Dönemler arası birim fiyat değişimi.",
+      "icon": "trend"
+    },
+    {
+      "id": "iban",
+      "title": "İban Çözümleme",
+      "desc": "Iban Hangi Bankaya Ait.",
+      "icon": "bank"
+    },
+    {
+      "id": "kpr",
+      "title": "KPR",
+      "desc": "Excel dosyasını yükleyin, özet raporu görün.",
+      "icon": "headset"
+    }
   ]
- },
- "kademe": {
-  "katsayi": 10.64,
-  "ondalik": 3
- },
- "fx": {
-  "url": "https://open.er-api.com/v6/latest/USD",
-  "yenilemeMs": 600000
- },
- "modules": [
-  {
-   "id": "gecikme",
-   "title": "Gecikme Bedeli Hesaplama",
-   "desc": "Güncel Oran 3.2.",
-   "icon": "coins"
-  },
-  {
-   "id": "kademe2",
-   "title": "Kademeli Tarife Hesaplama",
-   "desc": "1.2.",
-   "icon": "steps2"
-  },
-  {
-   "id": "kademe3",
-   "title": "Kademeli Tarife Hesaplama",
-   "desc": "Yeni.",
-   "icon": "gauge"
-  },
-  {
-   "id": "fatura",
-   "title": "Tahmini Fatura Hesaplama",
-   "desc": "m³ → sm³ · kWh · kcal dönüşümü, fatura gün sayısı ve kademe dönemleri.",
-   "icon": "receipt",
-   "test": true
-  },
-  {
-   "id": "payolcer",
-   "title": "Kademeli Tarife Hesaplama + Pay Ölçer",
-   "desc": "Hizmet Dışı.",
-   "icon": "lock",
-   "test": true
-  },
-  {
-   "id": "limit",
-   "title": "Fiyat ve Kademe Tablosu",
-   "desc": "x.",
-   "icon": "flame"
-  },
-  {
-   "id": "zam",
-   "title": "Fiyat Oranı Hesaplama",
-   "desc": "Dönemler arası birim fiyat değişimi.",
-   "icon": "trend"
-  },
-  {
-   "id": "iban",
-   "title": "İban Çözümleme",
-   "desc": "Iban Hangi Bankaya Ait.",
-   "icon": "bank"
-  }
- ]
 }

@@ -7,7 +7,6 @@ PB.pages.home = {
     const OZ = 31.1034768, skel = '<span class="skel"></span>';
     const sec = (ic, hc, t, s = '') => `<div class="dsec"><span class="ico-b" style="--hc:${hc}">${PB.lu(ic)}</span><h2>${t}</h2><span class="s">${s}</span></div>`;
 
-    el.classList.add('home');
     el.innerHTML =
       sec('calendar-days', 'var(--h2)', 'Gün bilgisi') +
       `<div class="day"><div class="day-hero"><small>Yerel saat</small><div class="clk" id="clk">--:--:--</div><div class="dt" id="dt"></div><div class="hj" id="hj"></div></div>
@@ -18,7 +17,7 @@ PB.pages.home = {
           <div class="dcard" style="--hc:var(--h7);display:flex;align-items:center;gap:10px"><div><div class="dk">Yıl ilerlemesi</div><div class="dv" id="yp2">–</div></div><div class="ring" id="yr" style="--hc:var(--h7);--v:0"><b id="yp">0</b></div></div>
         </div></div>` +
       sec('banknote', 'var(--h8)', 'Döviz kurları', '<span id="fxT">Bağlanıyor…</span>') +
-      `<div class="fxg" id="fxg">${CUR.map(c => `<div class="dcard fxc" style="--hc:${c[4]}"><div class="top"><img class="fl" src="${PB.flag(c[1])}" alt="${c[0]}" loading="lazy" onerror="this.style.visibility='hidden'"><div><div class="cd">${c[0]} / TRY</div><div class="cn">${c[2]}</div></div></div><div class="val" id="v${c[0]}">${skel}</div><span class="chgp eq" id="c${c[0]}">–</span></div>`).join('')}</div>` +
+      `<div class="fxg" id="fxg">${CUR.map(c => `<div class="dcard fxc" style="--hc:${c[4]}"><img class="fl" src="${PB.flag(c[1])}" alt="${c[0]}" loading="lazy" onerror="this.style.visibility='hidden'"><div class="fm"><div class="cd">${c[0]} / TRY</div><div class="cn">${c[2]}</div></div><div class="fv"><div class="val" id="v${c[0]}">${skel}</div><span class="chgp eq" id="c${c[0]}">–</span></div></div>`).join('')}</div>` +
       sec('gem', 'var(--h4)', 'Gram altın', '<span id="gT"></span>') +
       `<div class="gold"><div class="gold-hero"><div class="go"><span class="gi">${PB.lu('coins')}</span><div><small>24 ayar · 1 gram</small></div></div><div class="gv" id="g24">${skel}</div><div class="go" id="gons"></div></div>
         <div class="gg" id="gg"></div></div>
@@ -64,7 +63,7 @@ PB.pages.home = {
       $('#gT').textContent = 'Kaynak: ' + g.src;
       const rows = [['22 ayar gram', gr * 22 / 24, 'var(--h4)'], ['18 ayar gram', gr * 18 / 24, 'var(--h3)'], ['14 ayar gram', gr * 14 / 24, 'var(--h2)'], ['Gram altın ($)', g.v / OZ, 'var(--h8)'],
         ['Çeyrek altın', 1.754 * .916 * gr, 'var(--h1)'], ['Yarım altın', 3.508 * .916 * gr, 'var(--h7)'], ['Tam altın', 7.016 * .916 * gr, 'var(--h5)'], ['Cumhuriyet altını', 7.216 * .916 * gr, 'var(--h6)']];
-      $('#gg').innerHTML = rows.map(r => `<div class="dcard" style="--hc:${r[2]}"><div class="gl"><i></i>${r[0]}</div><div class="gp">${num(r[1], r[1] < 100 ? 2 : 0)} <small>${r[0].includes('$') ? '$' : '₺'}</small></div></div>`).join('');
+      $('#gg').innerHTML = rows.map(r => `<div class="dcard" style="--hc:${r[2]}"><div class="gl"><i></i>${r[0]}</div><div class="gp">${num(r[1], r[1] < 100 || r[0].includes('$') ? 2 : 0)} <small>${r[0].includes('$') ? '$' : '₺'}</small></div></div>`).join('');
     };
     tick(); paint();
     PB.every(tick, 1000);
