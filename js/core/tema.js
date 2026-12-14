@@ -8,16 +8,14 @@ const PB_VARSAYILAN_TEMA = 'kis';
   'use strict';
   /* c: logo ve düğme geçişi (3 renk) · p: vurgu · bg: zemin · sus: arkada süzülen süsler */
   const T = {
-    mavi:    { ad: 'Mavi',        c: ['#0ea5e9', '#2563eb', '#4f46e5'], p: '#2563eb', bg: '#f7faff' },
-    gold:    { ad: 'Gold',        c: ['#c8961e', '#a87410', '#7c5309'], p: '#96690c', bg: '#fbf7ec' },
-    pembe:   { ad: 'Pembe Gradyan', c: ['#ff5c9d', '#e11d74', '#a83ee8'], p: '#d61f6f', bg: '#fff4f9' },
-    koyu:    { ad: 'Koyu',        c: ['#3b82f6', '#6366f1', '#8b5cf6'], p: '#7aa2ff', bg: '#0f1424', koyu: true },
+    mavi:    { ad: 'Derin Mavi',        c: ['#0ea5e9', '#2563eb', '#4f46e5'], p: '#2563eb', bg: '#f7faff' },
+    gold:    { ad: 'Altın Sarısı',        c: ['#c8961e', '#a87410', '#7c5309'], p: '#96690c', bg: '#fbf7ec' },
+    koyu:    { ad: 'Koyu Tema',        c: ['#3b82f6', '#6366f1', '#8b5cf6'], p: '#7aa2ff', bg: '#0f1424', koyu: true },
     yilbasi: { ad: 'Yılbaşı',     c: ['#d62839', '#a4161a', '#146b3a'], p: '#b91c2c', bg: '#f8f5f0', sus: ['❄️', '🎄', '🎁', '❄️', '⭐'] },
-    yaz:     { ad: 'Yaz',         c: ['#f59e0b', '#f4621f', '#e0457b'], p: '#d9530f', bg: '#fff8ec', sus: ['☀️', '🌴', '🍉', '🐚'] },
-    kis:     { ad: 'Kış',         c: ['#4ba3d1', '#2f6f9f', '#33507d'], p: '#2a6590', bg: '#eef6fb', sus: ['❄️'] },
-    yesil:   { ad: 'Yeşil',       c: ['#22c55e', '#0f9d58', '#0d7c70'], p: '#0b8048', bg: '#f3fbf5' },
+    yaz:     { ad: 'Yaz Güneşi',         c: ['#f59e0b', '#f4621f', '#e0457b'], p: '#d9530f', bg: '#fff8ec', sus: ['☀️', '🌴', '🍉', '🐚'] },
+    kis:     { ad: 'Kış Günü',         c: ['#4ba3d1', '#2f6f9f', '#33507d'], p: '#2a6590', bg: '#eef6fb', sus: ['❄️'] },
     orman:   { ad: 'Orman',       c: ['#4d7c2f', '#2f5d34', '#1f4a45'], p: '#35652f', bg: '#eef2e6', sus: ['🍃', '🌲', '🍂'] },
-    cicekli: { ad: 'Çiçekli',     c: ['#f472b6', '#c0569f', '#7c6ad6'], p: '#b4438c', bg: '#fff7fb', sus: ['🌸', '🌼', '🌷', '🌺'] }
+    cicekli: { ad: 'Çiçekler',     c: ['#f472b6', '#c0569f', '#7c6ad6'], p: '#b4438c', bg: '#fff7fb', sus: ['🌸', '🌼', '🌷', '🌺'] }
   };
   const root = document.documentElement;
   const ilk = T[PB_VARSAYILAN_TEMA] ? PB_VARSAYILAN_TEMA : 'kis';
