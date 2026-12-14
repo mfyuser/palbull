@@ -1,7 +1,7 @@
 /* PALBull TEMALARI: renklerin tamamı bu dosyada. */
 
 /* ▼▼▼ VARSAYILAN TEMAYI BURADAN DEĞİŞTİRİN ▼▼▼ */
-const PB_VARSAYILAN_TEMA = 'mavi';
+const PB_VARSAYILAN_TEMA = 'yilbasi';
 /* Seçenekler: mavi, gold, pembe, koyu, yilbasi, yaz, kis, yesil, orman, cicekli */
 
 (function () {
