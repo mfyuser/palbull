@@ -66,15 +66,6 @@ PB.pages.kademe4 = {
     };
 
     const kod = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36).toUpperCase().padStart(7, '0'); };
-    const barkod = s => {
-      let x = 0, out = '';
-      for (let i = 0; i < 46; i++) {
-        const w = 1 + ((s.charCodeAt(i % s.length) + i * 7) % 3);
-        if (i % 2 === 0) out += `<rect x="${x}" y="0" width="${w}" height="30"/>`;
-        x += w;
-      }
-      return `<svg viewBox="0 0 ${x} 30" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">${out}</svg>`;
-    };
 
     function fiyatKutulari(il, rows) {
       const yillar = [...new Set(rows.map(x => x.yil))];
@@ -100,9 +91,6 @@ PB.pages.kademe4 = {
       const eksik = [...new Set(r.rows.filter(x => !x.fiyat).map(x => `${AYLAR[x.ay]} ${x.yil}`))];
       const no = 'PB-' + kod(`${g.il}${$('#ilk').value}${$('#son').value}${g.toplam.toFixed(3)}${d}`);
       const aralik = `${tarih(g.ilkT)} – ${tarih(g.sonT)}`;
-      const ozet = `PALBull tahmini fatura\n${no}\nİl: ${g.il}\nDönem: ${aralik}\nTüketim: ${n3(tuk)} sm3\nTutar: ${tl(per)}`;
-      let qr = '';
-      try { qr = PB.qr.svg(PB.qr.make(ozet, 'M'), { fg: '#111827', bg: '#ffffff', margin: 1, size: 92 }); } catch (e) {}
 
       const meta = [
         ['user', 'Abone tipi', st.kul === 'merkezi' ? `Merkezi · ${d} daire` : 'Bireysel'],
@@ -134,7 +122,6 @@ PB.pages.kademe4 = {
             ${eksik.length ? `<div class="warn"><span>Birim fiyat tanımsız</span><b>${eksik.join(', ')}</b></div>` : ''}
           </div>
           <div class="inv-pay"><span>${icon('wallet', 20)}Ödenecek tutar${d > 1 ? ' · daire başı' : ''}</span><b><em id="tot">0,00</em><small>TL</small></b></div>
-          <footer class="inv-foot"><div class="inv-bc">${barkod(no)}<small>${no}</small></div><div class="inv-qr">${qr}</div></footer>
         </article></div>` + aylar + K.gosterge(r, d);
 
       sayac($('#tot'), per);

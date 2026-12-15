@@ -32,12 +32,6 @@
 .inv-pay b{font:800 clamp(28px,4vw,40px)/1 Sora,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .inv-pay em{font-style:normal}
 .inv-pay small{font-size:.4em;font-weight:700;margin-left:6px;opacity:.85}
-.inv-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-top:18px;padding-top:16px;border-top:2px dashed var(--line)}
-.inv-bc{flex:1;min-width:0;color:var(--tx)}
-.inv-bc svg{display:block;width:100%;max-width:300px;height:38px;opacity:.85}
-.inv-bc small{display:block;margin-top:6px;font:600 10.5px 'JetBrains Mono',ui-monospace,Consolas,monospace;letter-spacing:.2em;color:var(--mut)}
-.inv-qr{padding:5px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line);line-height:0;flex-shrink:0}
-.inv-qr svg{width:84px;height:84px}
 
 .pt-y{display:flex;justify-content:space-between;align-items:baseline;margin:2px 0 10px;font-size:12px;color:var(--mut)}
 .pt-y b{color:var(--tx);font:800 13px Sora,sans-serif}

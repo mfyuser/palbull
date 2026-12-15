@@ -1,7 +1,6 @@
 (function () {
   const { $, AYLAR, num, icon } = PB;
   const VARIANTS = {
-    kademe2:  { sm3: true,  pay: false },
     payolcer: { sm3: true,  pay: true }
   };
   const cfg = () => PB.data.config.kademe;
