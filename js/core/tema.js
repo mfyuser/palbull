@@ -1,4 +1,4 @@
-const PB_VARSAYILAN_TEMA = 'kis';
+const PB_VARSAYILAN_TEMA = 'yilbasi';
 
 (function () {
   'use strict';
