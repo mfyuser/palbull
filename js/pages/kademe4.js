@@ -89,7 +89,6 @@ PB.pages.kademe4 = {
       const d = g.daire, r = K.donem(g.il, g.ilkT, g.sonT, g.toplam, d), per = r.tutar / d, tuk = g.toplam / d;
       const ek = r.rows.filter(x => x.ikinci).reduce((a, x) => { const p = PB.price(g.il, x.yil, x.ay); return a + x.ayTuk * (p.k2 - p.k1); }, 0) / d;
       const eksik = [...new Set(r.rows.filter(x => !x.fiyat).map(x => `${AYLAR[x.ay]} ${x.yil}`))];
-      const no = 'PB-' + kod(`${g.il}${$('#ilk').value}${$('#son').value}${g.toplam.toFixed(3)}${d}`);
       const aralik = `${tarih(g.ilkT)} – ${tarih(g.sonT)}`;
 
       const meta = [
@@ -112,7 +111,7 @@ PB.pages.kademe4 = {
 
       $('#out').innerHTML =
         `<div class="inv-w"><article class="inv">
-          <header class="inv-top"><div class="inv-brand"><span class="emb">PALBull</span><div><b>Tahmini Doğalgaz Faturası</b><small>Kademeli tarife dökümü</small></div></div><div class="inv-no"><small>Belge no</small><b>${no}</b></div></header>
+          <header class="inv-top"><div class="inv-brand"><span class="emb">PALBull</span><div><b>Tahmini Doğalgaz Faturası</b><small>Kademeli tarife dökümü</small></div></div></header>
           <div class="inv-meta">${meta}</div>
           <div class="inv-lines"><div class="inv-th"><span>Dönem</span><span>Kademe</span><span>Miktar</span><span>Birim fiyat</span><span>Tutar</span></div>${lines}</div>
           <div class="inv-sum">
