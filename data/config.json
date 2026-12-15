@@ -43,13 +43,13 @@
     {
       "id": "kademe3",
       "title": "Kademeli Tarife Hesaplama",
-      "desc": "Yeni.",
+      "desc": " ",
       "icon": "gauge"
     },
     {
       "id": "kademe4",
       "title": "Kademeli Tarife Hesaplama",
-      "desc": "3. Versiyon",
+      "desc": "Güncel Arayüz",
       "icon": "barcode",
       "etiket": "Yeni"
     },
