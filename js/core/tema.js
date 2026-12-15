@@ -14,7 +14,7 @@ const PB_VARSAYILAN_TEMA = 'yilbasi';
     cicekli: { ad: 'Çiçekler',     c: ['#f472b6', '#c0569f', '#7c6ad6'], p: '#b4438c', bg: '#fff7fb', sus: ['🌸', '🌼', '🌷', '🌺'] }
   };
   const root = document.documentElement;
-  const ilk = T[PB_VARSAYILAN_TEMA] ? PB_VARSAYILAN_TEMA : 'kis';
+  const ilk = T[PB_VARSAYILAN_TEMA] ? PB_VARSAYILAN_TEMA : 'yilbasi';
   let secili = ilk;
 
   try {
