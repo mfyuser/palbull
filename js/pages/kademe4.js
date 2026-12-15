@@ -73,9 +73,9 @@ PB.pages.kademe4 = {
         const lim = PB.limit(il, y), kul = new Map(rows.filter(x => x.yil === y).map(x => [x.ay, x.ikinci]));
         return `<div class="pt-y"><b>${y} tarifesi</b><span>${il}</span></div><div class="pt-g">${AYLAR.map((a, i) => {
           const p = PB.price(il, y, i), on = kul.has(i), cls = on ? (kul.get(i) ? 't2' : 't1') : '';
-          return `<div class="pt ${cls}"><b>${a.slice(0, 3)}${on ? `<i>${icon(kul.get(i) ? 'alert' : 'check', 12, 2.4)}</i>` : ''}</b><span class="k1">${p.k1 ? p.k1.toFixed(2) : '—'}</span><span class="k2">${p.k2 ? p.k2.toFixed(2) : '—'}</span><small>${lim.gunluk[i]} / gün</small></div>`;
+          return `<div class="pt ${cls}"><b>${a.slice(0, 3)}${on ? `<i>${icon(kul.get(i) ? 'alert' : 'check', 12, 2.4)}</i>` : ''}</b><span class="k1">${p.k1 ? p.k1.toFixed(2) : '—'}</span><span class="k2">${p.k2 ? p.k2.toFixed(2) : '—'}</span><small>Günlük ${lim.gunluk[i]}</small><small>Aylık ${lim.aylik[i]}</small></div>`;
         }).join('')}</div>`;
-      }).join('') + `<div class="legend"><span><i style="background:var(--ok)"></i>1. kademe birim fiyatı (TL/m³)</span><span><i style="background:var(--bad)"></i>2. kademe birim fiyatı (TL/m³)</span><span>Alt satır: günlük kademe limiti (m³)</span></div>`;
+      }).join('') + `<div class="legend"><span><i style="background:var(--ok)"></i>1. kademe birim fiyatı (TL/m³)</span><span><i style="background:var(--bad)"></i>2. kademe birim fiyatı (TL/m³)</span><span>Alt satırlar: günlük ve aylık kademe limiti (m³)</span></div>`;
     }
 
     function render() {
