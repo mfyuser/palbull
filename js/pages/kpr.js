@@ -1,4 +1,3 @@
-/* KPR: Excel raporunu tarayıcıda okur (dosya sunucuya gönderilmez). xlsx ve Chart.js yalnızca bu sayfada yüklenir. */
 (function () {
   const XLSX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
   const CHART_URL = 'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';
@@ -8,7 +7,6 @@
                diger: { t: 'Diğer', ic: 'layers', c: 'var(--h6)', ozet: 'Diğer Özet' } };
   const ORDER = ['mh', 'acil', 'diger'];
 
-  /* Oturum boyunca bellekte kalır: başka sayfaya gidip dönünce dosya yeniden yüklenmez */
   const S = { rows: [], hepsi: null, name: '', filter: 'all' };
   let ch1, ch2;
 
@@ -33,7 +31,6 @@
     return d * 86400 + p[0] * 3600 + p[1] * 60 + p[2];
   }
 
-  /* a: sayfanın satır dizisi (başlık satırı ilk satır) */
   function parse(a, name) {
     const h = (a[0] || []).map(norm), ix = k => h.indexOf(k);
     const I = { q: ix('kuyruk'), g: ix('gelen aramalar'), c: ix('cevaplanmış'), k: ix('kaçan'), kg: ix('kaçan geri dönüş'), sl: ix('servis seviyesi'),
@@ -47,7 +44,7 @@
     a.slice(1).forEach(r => {
       const q = String(r[I.q] || '').trim(); if (!q) return;
       if (norm(q) === 'hepsi') { hepsi = rec(r); return; }
-      if (n(r[I.g]) === 0) return;               // gelen araması 0 olan kuyruklar dışlanır
+      if (n(r[I.g]) === 0) return;
       const o = rec(r); o.grp = q.includes('187') ? 'acil' : MH.includes(norm(q)) ? 'mh' : 'diger'; rows.push(o);
     });
     if (!rows.length) throw new Error('Dosyada çağrı verisi olan kuyruk bulunamadı.');
@@ -138,7 +135,6 @@
       $('groups').innerHTML = card('all', 'Genel Ortalama', S.rows.length + ' kuyruk · tüm veriler', 'chart', 'var(--p)', all) +
         ORDER.map(k => { const g = S.rows.filter(r => r.grp === k); return g.length ? card(k, GR[k].t, g.length + ' kuyruk', GR[k].ic, GR[k].c, agg(g)) : ''; }).join('');
 
-      /* Tablo: gruplar halinde, her grubun altında özet satırı; en altta genel toplam */
       let body = '';
       ORDER.filter(k => S.filter === 'all' || S.filter === k).forEach(k => {
         const g = S.rows.filter(r => r.grp === k).sort((a, b) => b.g - a.g); if (!g.length) return;
@@ -180,7 +176,7 @@
     PB.on(window, 'pb-theme', () => { if (!$('dash').hidden && window.Chart) render(); });
     PB.cleanup(() => { ch1 && ch1.destroy(); ch2 && ch2.destroy(); ch1 = ch2 = null; });
     Promise.all([PB.script(XLSX_URL), PB.script(CHART_URL)]).then(() => { if (S.rows.length) show(); }).catch(() => {});
-    PB.kpr = { parse, agg, sec, S, demo(a, name) { parse(a, name); show(); } };      // test kancası
+    PB.kpr = { parse, agg, sec, S, demo(a, name) { parse(a, name); show(); } };
   }
 
   PB.pages.kpr = { mount };

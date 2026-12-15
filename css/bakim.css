@@ -1,4 +1,3 @@
-/* Bakım ekranı: renkler base.css temasından gelir (kırmızı / mavi) */
 html.bakim-bekle body{visibility:hidden}
 body.bakim{display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:24px;overflow:auto;
   background:var(--grad);background-size:160% 160%;animation:bk-flow 12s ease-in-out infinite alternate}

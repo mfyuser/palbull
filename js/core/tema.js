@@ -1,12 +1,8 @@
-/* PALBull TEMALARI: renklerin tamamı bu dosyada. */
-
-/* ▼▼▼ VARSAYILAN TEMAYI BURADAN DEĞİŞTİRİN ▼▼▼ */
 const PB_VARSAYILAN_TEMA = 'kis';
-/* Seçenekler: mavi, gold, pembe, koyu, yilbasi, yaz, kis, yesil, orman, cicekli */
 
 (function () {
   'use strict';
-  /* c: logo ve düğme geçişi (3 renk) · p: vurgu · bg: zemin · sus: arkada süzülen süsler */
+
   const T = {
     mavi:    { ad: 'Derin Mavi',        c: ['#0ea5e9', '#2563eb', '#4f46e5'], p: '#2563eb', bg: '#f7faff' },
     gold:    { ad: 'Altın Sarısı',        c: ['#c8961e', '#a87410', '#7c5309'], p: '#96690c', bg: '#fbf7ec' },
@@ -20,7 +16,7 @@ const PB_VARSAYILAN_TEMA = 'kis';
   const root = document.documentElement;
   const ilk = T[PB_VARSAYILAN_TEMA] ? PB_VARSAYILAN_TEMA : 'kis';
   let secili = ilk;
-  /* Varsayılanı değiştirirseniz herkes yeni temayı görür; sonra isteyen yine kendi temasını seçebilir. */
+
   try {
     const k = JSON.parse(localStorage.getItem('pb-tema'));
     if (k && k.v === ilk && T[k.t]) secili = k.t;
@@ -63,7 +59,8 @@ const PB_VARSAYILAN_TEMA = 'kis';
       '--ok': koyu ? '#4ade80' : '#0e9f55', '--okbg': koyu ? '#123324' : '#e2f7ea',
       '--bad': koyu ? '#ff7a8f' : '#d1203f', '--badbg': koyu ? '#3b1822' : '#fde7ec',
       '--warn': koyu ? '#fbbf5a' : '#935606', '--warnbg': koyu ? '#3a2c12' : '#fff2d3',
-      '--f1': a, '--f2': c, '--f3': b
+      '--f1': a, '--f2': c, '--f3': b,
+      '--h1': a, '--h2': mix(a, 50, b), '--h3': b, '--h4': mix(b, 50, c), '--h5': c, '--h6': mix(c, 55, a), '--h7': mix(a, 65, c), '--h8': mix(b, 70, a)
     };
     for (const k in v) root.style.setProperty(k, v[k]);
     root.style.colorScheme = koyu ? 'dark' : 'light';
@@ -79,7 +76,6 @@ const PB_VARSAYILAN_TEMA = 'kis';
     dispatchEvent(new Event('pb-theme'));
   }
 
-  /* Üst çubuk ve yan menü düğmeleri tema listesini açar */
   function bagla() {
     const kutu = document.createElement('div');
     kutu.className = 'temalar'; kutu.hidden = true;

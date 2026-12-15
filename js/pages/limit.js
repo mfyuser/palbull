@@ -1,8 +1,6 @@
-/* Kademe limit tablosu: il + yıl seçimine göre aylık/günlük limitler, aylar arası fark (%), il karşılaştırması.
-   Veri: data/limits.json (limitler) ve data/prices.json (birim fiyatlar) */
 PB.pages.limit = {
   mount(el) {
-    const { $, AYLAR, num } = PB;
+    const { $, AYLAR, num, icon } = PB;
     const iller = Object.keys(PB.data.limits);
     const yillar = [...new Set([
       ...Object.values(PB.data.prices).flatMap(o => Object.keys(o)),
@@ -19,11 +17,14 @@ PB.pages.limit = {
 
     el.innerHTML =
       `<div class="stack">
-        <section class="panel"><div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));align-items:end">
-          <div class="field"><label>İl</label><select id="il">${iller.map(i => `<option>${i}</option>`).join('')}</select></div>
-          <div class="field"><label>Yıl</label><select id="yil">${yillar.map(y => `<option>${y}</option>`).join('')}</select></div>
-          <div class="field"><label>Görünüm</label><div class="tabs" id="mod"><button data-m="aylik" class="act">Aylık</button><button data-m="gunluk">Günlük</button></div></div>
-        </div></section>
+        <section class="calc bar">
+          <div class="calc-h"><span class="ci">${icon('flame', 18)}</span><div><b>Limit parametreleri</b><small>İl, yıl ve görünüm</small></div></div>
+          <div class="calc-b">
+            <div class="f"><label>${icon('pin', 13)}İl</label><select id="il">${iller.map(i => `<option>${i}</option>`).join('')}</select></div>
+            <div class="f"><label>${icon('calendar', 13)}Yıl</label><select id="yil">${yillar.map(y => `<option>${y}</option>`).join('')}</select></div>
+            <div class="f"><label>${icon('chart', 13)}Görünüm</label><div class="seg" id="mod"><button data-m="aylik" class="on">Aylık</button><button data-m="gunluk">Günlük</button></div></div>
+          </div>
+        </section>
         <section class="kpis" id="kpis"></section>
         <section class="panel"><div class="panel-h"><h2 id="gt"></h2><span id="gs"></span></div>
           <div class="bars" id="bars"></div>
@@ -47,11 +48,11 @@ PB.pages.limit = {
       const gunToplam = AYLAR.reduce((a, _, i) => a + gun(yil, i), 0);
 
       $('#kpis').innerHTML = [
-        ['var(--p)', 'Yıllık toplam aylık limit', num(topAy) + ' m³', gunToplam + ' günlük yıl'],
-        ['var(--gold)', `En yüksek ${g ? 'günlük' : 'aylık'} limit`, num(mx) + ' ' + br, AYLAR[imx]],
-        ['var(--teal)', `En düşük ${g ? 'günlük' : 'aylık'} limit`, num(mn) + ' ' + br, AYLAR[imn]],
-        ['var(--slate)', 'Ortalama günlük limit', num(ortGn) + ' m³/gün', `En yüksek / en düşük: ${mn ? num(mx / mn, 1) : '—'} kat`]
-      ].map(k => `<div class="kpi" style="--c:${k[0]}"><div class="top"><span class="lb">${k[1]}</span></div><div class="num" style="font-size:22px">${k[2]}</div><small>${k[3]}</small></div>`).join('');
+        ['var(--p)', 'Yıllık toplam aylık limit', num(topAy) + ' m³', gunToplam + ' günlük yıl', 'calendar'],
+        ['var(--gold)', `En yüksek ${g ? 'günlük' : 'aylık'} limit`, num(mx) + ' ' + br, AYLAR[imx], 'trend'],
+        ['var(--teal)', `En düşük ${g ? 'günlük' : 'aylık'} limit`, num(mn) + ' ' + br, AYLAR[imn], 'trenddown'],
+        ['var(--slate)', 'Ortalama günlük limit', num(ortGn) + ' m³/gün', `En yüksek / en düşük: ${mn ? num(mx / mn, 1) : '—'} kat`, 'gauge']
+      ].map(k => `<div class="kpi" style="--c:${k[0]}"><div class="top"><span class="lb">${k[1]}</span><span class="ic">${icon(k[4], 18)}</span></div><div class="num" style="font-size:22px">${k[2]}</div><small>${k[3]}</small></div>`).join('');
 
       $('#gt').textContent = `${il} · ${yil} ${g ? 'günlük' : 'aylık'} kademe limitleri`;
       $('#gs').textContent = br;
@@ -84,7 +85,7 @@ PB.pages.limit = {
     $('#yil').value = st.yil; $('#yil').onchange = e => { st.yil = e.target.value; draw(); };
     $('#mod').onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
-      st.mod = b.dataset.m; PB.$$('#mod button').forEach(x => x.classList.toggle('act', x === b)); draw();
+      st.mod = b.dataset.m; PB.$$('#mod button').forEach(x => x.classList.toggle('on', x === b)); draw();
     };
     $('#hb').onclick = e => { const r = e.target.closest('tr'); if (r) { st.il = r.dataset.il; $('#il').value = st.il; draw(); } };
     draw();

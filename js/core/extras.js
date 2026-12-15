@@ -1,4 +1,3 @@
-/* Duyuru penceresi (data/duyuru.json) ve son 10 hesap geçmişi (tarayıcıda saklanır) */
 (function () {
   const { $, num } = PB;
   const KEY_H = 'pb-history', KEY_D = 'pb-duyuru', MAX = 10;
@@ -13,7 +12,6 @@
   };
   const meta = id => PB.meta(id);
 
-  /* ---------------- Son hesaplar ---------------- */
   let pending = null, timer = 0, drawerOpen = false;
   const commit = () => {
     if (!pending) return;
@@ -26,7 +24,7 @@
     if (drawerOpen) drawer();
   };
   PB.history = {
-    /* Sayfalar geçerli bir sonuç oluştuğunda çağırır; kullanıcı yazmayı bırakınca (2 sn) kaydedilir */
+
     note(e) { pending = e; clearTimeout(timer); timer = setTimeout(commit, 2000); },
     list: () => read(KEY_H, [])
   };
@@ -77,7 +75,6 @@
     };
   }
 
-  /* ---------------- Duyurular ---------------- */
   let active = [];
   const hidden = () => read(KEY_D, { gizli: [], bugun: { tarih: '', ids: [] } });
   function showAnnounce(all) {
@@ -111,7 +108,7 @@
     b.className = 'tbtn'; b.id = 'bellBtn'; b.setAttribute('aria-label', 'Duyurular'); b.innerHTML = IC.bell + `<i class="bdg">${active.length}</i>`;
     b.onclick = () => showAnnounce(true);
     $('#theme').before(b);
-    let tries = 0;                                   // açılış ekranı kapanınca göster
+    let tries = 0;
     const wait = setInterval(() => { if (!$('#intro') || ++tries > 30) { clearInterval(wait); showAnnounce(false); } }, 300);
   }
 

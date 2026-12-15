@@ -1,8 +1,3 @@
-/* Bakım modu: data/bakim.json içinde "aktif": true yapılınca TÜM sayfalar (kayıtlı bağlantılar dahil)
-   bakım ekranını gösterir. Her html dosyasının <head> kısmına bu dosya eklenir; başka kod değişmez.
-   - Dosya okunamazsa site normal açılır (bakım yüzünden site yanlışlıkla kapanmaz).
-   - Bakım ekranı dakikada bir kontrol eder; "aktif": false olunca sayfa kendiliğinden açılır.
-   - Tasarımı denemek için: index.html?bakim-onizle  (aktif false olsa bile ekranı gösterir) */
 (function () {
   'use strict';
   const script = document.currentScript, root = document.documentElement;
@@ -14,7 +9,7 @@
     not: ''
   };
 
-  root.classList.add('bakim-bekle'); /* karar verilene kadar sayfa gizli kalır (içerik göz kırpmaz) */
+  root.classList.add('bakim-bekle');
   const goster = () => root.classList.remove('bakim-bekle');
   const yukle = () => fetch(jsonUrl(), { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)));
   const hazir = fn => document.body ? fn() : addEventListener('DOMContentLoaded', fn, { once: true });
@@ -40,7 +35,6 @@
     document.getElementById('bkR').onclick = () => location.reload();
   }
 
-  /* app.js açılışta bunu bekler: true ise uygulama hiç başlatılmaz */
   window.PB_BAKIM = new Promise(resolve => {
     let bitti = false;
     const bitir = v => { if (bitti) return false; bitti = true; clearTimeout(zaman); resolve(v); return true; };

@@ -1,9 +1,6 @@
-/* Kademeli tarife: üç sayfa (kademe, kademe2, payolcer) tek hesap motorunu paylaşır.
-   Sayfa farkları yalnızca VARIANTS içinde. Fiyatlar data/prices.json, limitler data/limits.json */
 (function () {
-  const { $, AYLAR, num } = PB;
+  const { $, AYLAR, num, icon } = PB;
   const VARIANTS = {
-    kademe:   { sm3: false, pay: false },
     kademe2:  { sm3: true,  pay: false },
     payolcer: { sm3: true,  pay: true }
   };
@@ -11,7 +8,6 @@
   const f3 = v => v.toFixed(cfg().ondalik);
   const c3 = v => f3(v).replace('.', ',');
 
-  /* Toplam tüketimi (sm³) günlere/aylara böler; kademe kontrolü "bolen" (daire sayısı) başınadır. */
   function donem(il, ilkT, sonT, toplam, bolen) {
     const gun = Math.round((sonT - ilkT) / 864e5) + 1;
     const gToplam = toplam / gun, gDaire = gToplam / bolen;
@@ -29,7 +25,6 @@
     return { gun, gToplam, gDaire, rows, tutar };
   }
 
-  /* Müşteriye gönderilecek bilgilendirme notu (V3 sayfası da kullanır). tuk: tüketim cümlelerini içeren metin */
   function bilgiNotu(r, ilkT, sonT, tuk) {
     const ilkStr = ilkT.toLocaleDateString('tr-TR'), sonStr = sonT.toLocaleDateString('tr-TR');
     return `Sayın Müşterimiz;
@@ -52,34 +47,32 @@ Aylık ve günlük kademe limitlerine ve sm3 satış fiyatlarına web sayfamızd
     const tuketim = (kcal, sm3) => Number(sm3) > 0 ? Number(sm3) : Number(kcal) > 0 ? Number(kcal) / katsayi : 0;
 
     el.innerHTML =
-      `<div class="stack">
-        <div class="split">
-          <section class="panel"><h2>Hesaplama</h2>
-            <div class="fields">
-              <div class="field"><label>Kullanım Tipi</label><select id="kul"><option value="bireysel">Bireysel</option><option value="merkezi">Merkezi</option></select></div>
-              <div class="field" id="daireW" hidden><label>Daire Sayısı</label><input id="daire" type="number" min="1" step="1" value="1"></div>
-              <div class="field"><label>İl</label><select id="il">${iller.map(i => `<option>${i}</option>`).join('')}</select></div>
-              <div class="field"><label>İlk Okuma Tarihi</label><input id="ilk" type="date"></div>
-              <div class="field"><label>Son Okuma Tarihi</label><input id="son" type="date"></div>
-              <div class="field"><label>Tüketim (kcal)</label><input id="kcal" type="number" step="any" placeholder="Örn: 1616,191"></div>
-              ${v.sm3 ? '<div class="field"><label>Düzeltilmiş Tüketim (sm³)</label><input id="sm3" type="number" step="any" placeholder="Örn: 151,89"></div>' : ''}
-            </div>
-            <div class="btns"><button class="btn pri" id="go">Hesapla</button>${v.pay ? '<button class="btn" id="pay" hidden>Pay ölçer için daire bazlı hesapla</button>' : ''}</div>
-            <div id="msg"></div>
-          </section>
-          <div class="stack">
-            <section class="panel"><h2>Hesaplama Sonuçları</h2><div id="out"><p class="empty">Formu doldurup "Hesapla" düğmesine tıklayınız.</p></div></section>
-            <section class="panel"><h2>Bilgilendirme Notu</h2><textarea id="nt"></textarea></section>
+      `<div class="wrk">
+        <aside class="calc">
+          <div class="calc-h"><span class="ci">${icon('steps2', 18)}</span><div><b>Hesaplama</b><small>Kademeli tarife</small></div></div>
+          <div class="calc-b">
+            <div class="f w"><label>${icon('building', 13)}Kullanım Tipi</label><select id="kul"><option value="bireysel">Bireysel</option><option value="merkezi">Merkezi</option></select></div>
+            <div class="f w" id="daireW" hidden><label>${icon('users', 13)}Daire Sayısı</label><input id="daire" type="number" min="1" step="1" value="1"></div>
+            <div class="f w"><label>${icon('pin', 13)}İl</label><select id="il">${iller.map(i => `<option>${i}</option>`).join('')}</select></div>
+            <div class="f"><label>${icon('calendar', 13)}İlk Okuma</label><input id="ilk" type="date"></div>
+            <div class="f"><label>${icon('calendar', 13)}Son Okuma</label><input id="son" type="date"></div>
+            <div class="f w"><label>${icon('flame', 13)}Tüketim (kcal)</label><input id="kcal" type="number" step="any"></div>
+            ${v.sm3 ? `<div class="f w"><label>${icon('meter', 13)}Düzeltilmiş Tüketim (sm³)</label><input id="sm3" type="number" step="any"></div>` : ''}
+            <div id="msg" class="w"></div>
           </div>
+          <div class="calc-f"><button class="btn pri" id="go">${icon('calculator', 15)}Hesapla</button>${v.pay ? `<button class="btn" id="pay" hidden>${icon('users', 15)}Pay ölçer</button>` : ''}</div>
+        </aside>
+        <div class="wrk-out">
+          <section class="panel"><h2>Hesaplama Sonuçları</h2><div id="out"><p class="empty">Formu doldurup "Hesapla" düğmesine tıklayınız.</p></div></section>
+          <section class="panel"><h2>Bilgilendirme Notu</h2><textarea id="nt"></textarea></section>
+          <section class="panel"><div class="panel-h"><h2>İl Bazlı Aylık Kademe Detayları</h2><span id="yil"></span></div><div class="months" id="mo"></div></section>
         </div>
-        <section class="panel"><div class="panel-h"><h2>İl Bazlı Aylık Kademe Detayları</h2><span id="yil"></span></div><div class="months" id="mo"></div></section>
       </div>
       ${v.pay ? `<div class="modal-bg" id="mbg" hidden><div class="modal">
         <div class="modal-h"><h3>Pay Ölçer - Daire Bazlı Kademe Hesabı</h3><button class="btn" id="mx">Kapat</button></div>
         <div class="modal-b"><div class="hint" id="pinfo"></div><div class="scroll" id="pin"></div><div class="hint" id="ptot"></div>
         <div><button class="btn pri" id="pgo">Hesapla</button></div><div id="pout"></div></div></div></div>` : ''}`;
 
-    /* ---- aylık özet kutuları ---- */
     function aylar() {
       const il = $('#il').value, ilk = PB.parseDate($('#ilk').value);
       const yil = ilk ? ilk.getFullYear() : new Date().getFullYear();
@@ -90,7 +83,6 @@ Aylık ve günlük kademe limitlerine ve sm3 satış fiyatlarına web sayfamızd
       }).join('');
     }
 
-    /* ---- form davranışı ---- */
     const merkezi = () => $('#kul').value === 'merkezi';
     $('#kul').onchange = () => { $('#daireW').hidden = !merkezi(); if (!merkezi()) $('#daire').value = 1; if (v.pay) $('#pay').hidden = true; };
     $('#il').onchange = aylar; $('#ilk').onchange = aylar;
@@ -99,12 +91,11 @@ Aylık ve günlük kademe limitlerine ve sm3 satış fiyatlarına web sayfamızd
       $('#sm3').oninput = () => { if ($('#sm3').value !== '') $('#kcal').value = ''; };
     }
 
-    /* ---- ana hesap ---- */
     $('#go').onclick = () => {
       const il = $('#il').value, ilkT = PB.parseDate($('#ilk').value);
       const sonT = PB.parseDate($('#son').value);
       if (!ilkT || !sonT) return PB.alert($('#msg'), 'Lütfen geçerli tarihleri giriniz.');
-      sonT.setDate(sonT.getDate() - 1);   // son okuma günü kapsam dışıdır
+      sonT.setDate(sonT.getDate() - 1);
       if (sonT < ilkT) return PB.alert($('#msg'), 'Son okuma tarihi, ilk okuma tarihinden sonra olmalıdır.');
       const toplam = tuketim($('#kcal').value, v.sm3 ? $('#sm3').value : 0);
       if (toplam <= 0) return PB.alert($('#msg'), v.sm3 ? 'Lütfen tüketim miktarını (kcal) veya düzeltilmiş tüketimi (sm³) giriniz.' : 'Lütfen geçerli bir tüketim miktarı (kcal) giriniz.');
@@ -114,7 +105,7 @@ Aylık ve günlük kademe limitlerine ve sm3 satış fiyatlarına web sayfamızd
         if (!Number.isInteger(daire) || daire < 1) return PB.alert($('#msg'), 'Geçerli bir daire sayısı giriniz.');
       }
       const r = donem(il, ilkT, sonT, toplam, daire);
-      const toplamMod = v.pay && daire > 1;       // pay ölçer: bina toplamı; diğerleri: daire başı
+      const toplamMod = v.pay && daire > 1;
       const sc = v.pay ? 1 : 1 / daire;
       const daireBasi = toplam / daire;
       const eksik = r.rows.filter(x => !x.fiyat).map(x => `${AYLAR[x.ay]} ${x.yil}`);
@@ -134,7 +125,6 @@ Aylık ve günlük kademe limitlerine ve sm3 satış fiyatlarına web sayfamızd
          <div class="scroll"><table class="tbl"><thead><tr><th>Ay</th><th>Gün</th><th>Aylık Kullanım${toplamMod ? ' (Toplam)' : ''}</th><th>Günlük Ort.${toplamMod ? ' (Daire)' : ''}</th><th>Limit</th><th>Kademe</th><th>Fatura</th></tr></thead><tbody>${satirlar}</tbody></table></div>
          <div class="total">Toplam Tahmini Fatura${toplamMod ? ` (${daire} Daire)` : ''}: ${num(r.tutar * sc)} TL</div>`;
 
-      /* bilgilendirme notu */
       const tuk = toplamMod
         ? `Toplam tüketiminiz: ${c3(toplam)} sm3'tür. Daire sayısı: ${daire}.\nKademe tespiti için toplam tüketiminiz daire sayısına bölünür.\n${c3(toplam)} sm3 / ${daire} daire = ${c3(daireBasi)} sm3 (Daire Başına Tüketim)\nGünlük kullanımın tespiti için daire başına tüketim faturanızdaki gün sayısına bölünür.\n${c3(daireBasi)} sm3 / ${r.gun} gün = ${c3(r.gDaire)} sm3 (Daire Başına Günlük Ortalama Kullanım)`
         : `Toplam tüketiminiz: ${c3(daireBasi)} sm3'tür.\nGünlük kullanımınızın tespiti için kullanımınız faturanızdaki gün sayısına bölünür.\n${c3(daireBasi)} sm3 / ${r.gun} gün = ${c3(r.gDaire)} sm3 (Günlük Ortalama Kullanımınız)`;
@@ -157,7 +147,6 @@ Aylık ve günlük kademe limitlerine ve sm3 satış fiyatlarına web sayfamızd
     }
   }
 
-  /* ---- Pay ölçer: her daire kendi tüketimiyle ayrı kademelendirilir ---- */
   function payOlcer(el, st, tuketim) {
     const bg = $('#mbg'), close = () => bg.hidden = true;
     $('#mx').onclick = close;
@@ -213,6 +202,24 @@ Aylık ve günlük kademe limitlerine ve sm3 satış fiyatlarına web sayfamızd
     };
   }
 
-  PB.kademe = { donem, bilgiNotu, tuketim: (kcal, sm3) => Number(sm3) > 0 ? Number(sm3) : Number(kcal) > 0 ? Number(kcal) / cfg().katsayi : 0, f3, c3 };
+  const n3 = v => num(v, 3);
+  const tlf = v => num(v) + ' TL';
+
+  function gosterge(r, d) {
+    const gDaire = r.gDaire;
+    const tl = `<div class="tl">${r.rows.map(x => `<div class="${x.ikinci ? 't2' : 't1'}" style="flex:${x.g}" title="${AYLAR[x.ay]} ${x.yil}: ${x.g} gün">${AYLAR[x.ay].slice(0, 3)}<b>${num(x.tutar / d, 0)} ₺</b></div>`).join('')}</div>`;
+    const gauges = r.rows.map(x => {
+      const sc = Math.max(x.limit, gDaire) * 1.25, marj = x.limit - gDaire, kul = x.limit ? gDaire / x.limit * 100 : 0;
+      return `<div class="gr ${x.ikinci ? 't2' : ''}">
+        <div class="m"><b>${AYLAR[x.ay]}</b><span>${x.g} gün · ${x.yil}</span></div>
+        <div class="gauge"><div class="track"><div class="fillb ${x.ikinci ? 't2' : 't1'}" style="width:${gDaire / sc * 100}%"></div><div class="mark" style="left:${x.limit / sc * 100}%"></div></div>
+          <div class="gnote"><span>Limit ${n3(x.limit)} · ort. ${n3(gDaire)} sm³/gün · %${num(kul, 0)}</span>
+          ${x.ikinci ? `<span class="no">${PB.k2()} ▲ ${n3(-marj)} m³/gün aşım</span>` : `<span class="ok">▼ ${n3(marj)} m³/gün marj · 1. kademe</span>`}</div></div>
+        <div class="money">${tlf(x.tutar / d)}<small>${n3(x.ayTuk / d)} m³ · ${x.fiyat ? num(x.fiyat, 4) + ' TL/m³' : 'fiyat yok'}</small></div></div>`;
+    }).join('');
+    return `<section class="panel"><div class="panel-h"><h2>Ay ay kademe göstergesi</h2><span>Çubuk günlük ortalamanızı, çizgi günlük kademe limitini gösterir</span></div>${tl}${gauges}</section>`;
+  }
+
+  PB.kademe = { donem, bilgiNotu, gosterge, tuketim: (kcal, sm3) => Number(sm3) > 0 ? Number(sm3) : Number(kcal) > 0 ? Number(kcal) / cfg().katsayi : 0, f3, c3 };
   Object.keys(VARIANTS).forEach(id => PB.pages[id] = { mount: el => mount(el, VARIANTS[id], id) });
 })();

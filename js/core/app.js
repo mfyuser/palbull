@@ -1,4 +1,3 @@
-/* Uygulama kabuğu: menü, yönlendirme (#/sayfa), kayarak sayfa geçişi, tema (js/core/tema.js), arama, kur servisi */
 (function () {
   const { $, $$, icon } = PB;
   const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -8,25 +7,38 @@
   };
   const HOME = { id: 'home', title: 'Gösterge Paneli', desc: '', icon: 'dash' };
   const mobile = () => innerWidth <= 1000;
+  const body = document.body;
 
-  /* Başlık/ikon kaynağı: gösterge paneli + data/config.json modülleri */
   PB.meta = id => id === 'home' ? HOME : PB.data.config.modules.find(m => m.id === id);
   const pageOf = id => PB.pages[id];
   const hue = i => `--hc:var(--h${i % 8 + 1})`;
 
-  /* ---- Menü ---- */
   function buildNav() {
     const mods = PB.data.config.modules;
     const dup = t => mods.filter(m => m.title === t).length > 1;
+    const row = (m, i) => `<div class="nav-row"><a class="nav-item" href="#/${m.id}" data-id="${m.id}"><span class="ni" style="${hue(i)}">${icon(m.icon, 17)}</span><span class="nt">${m.title}${dup(m.title) && m.desc ? `<small>${m.desc.length < 24 ? m.desc : ''}</small>` : ''}</span></a>${PB.tag(m)}<button class="fav" data-fav="${m.id}" aria-label="Favorilere ekle">${icon('star', 16)}</button></div>`;
     $('#nav').innerHTML =
       `<div class="nav-sec">MENÜ</div>
-       <a class="nav-item" href="#/" data-id="home"><span class="ni" style="${hue(0)}">${icon('dash', 17)}</span><span class="nt">Gösterge Paneli</span></a>
-       <div class="nav-sec">MODÜLLER</div>
-       ${mods.map((m, i) => `<a class="nav-item" href="#/${m.id}" data-id="${m.id}"><span class="ni" style="${hue(i + 1)}">${icon(m.icon, 17)}</span><span class="nt">${m.title}${dup(m.title) && m.desc ? `<small>${m.desc.length < 24 ? m.desc : ''}</small>` : ''}</span>${PB.tag(m)}</a>`).join('')}`;
+       <div class="nav-row"><a class="nav-item" href="#/" data-id="home"><span class="ni" style="${hue(0)}">${icon('dash', 17)}</span><span class="nt">Gösterge Paneli</span></a></div>
+       <div class="nav-sec">MODÜLLER</div>${mods.map((m, i) => row(m, i + 1)).join('')}`;
+    paintFav();
+  }
+  function paintFav() {
+    $$('#nav .fav').forEach(b => {
+      const on = PB.fav.has(b.dataset.fav);
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+      b.setAttribute('aria-label', on ? 'Favorilerden çıkar' : 'Favorilere ekle');
+    });
   }
   PB.order = () => ['home', ...PB.data.config.modules.map(m => m.id)];
 
-  /* ---- Yönlendirme + kayarak geçiş ---- */
+  const syncNav = id => {
+    const dock = id === 'home' && !mobile();
+    body.classList.toggle('dock', dock);
+    if (!dock) body.classList.remove('nav-open');
+  };
+
   let prev = null, token = 0, outAnim = null;
   function route() {
     const id = location.hash.replace(/^#\/?/, '').split('?')[0] || 'home';
@@ -34,17 +46,17 @@
     if (!meta || !page) { location.replace('#/'); return; }
     const v = $('#view'), ord = PB.order(), dir = prev === null ? 1 : (ord.indexOf(id) >= ord.indexOf(prev) ? 1 : -1);
     const tk = ++token;
+    syncNav(id);
     const enter = () => {
       PB.runCleanups();
       outAnim && outAnim.cancel();
       document.title = (id === 'home' ? '' : meta.title + ' · ') + 'PALBull';
       v.dataset.page = id;
-      v.innerHTML = `<div class="head"><div><h1>${meta.title}${PB.tag(meta)}</h1><p id="pdesc">${meta.desc || ''}</p></div><div class="actions" id="pact"></div></div><div id="pbody"></div>`;
+      v.innerHTML = `<div class="head"><div class="head-t"><span class="head-i">${icon(meta.icon, 24)}</span><div><h1>${meta.title}${PB.tag(meta)}</h1><p id="pdesc">${meta.desc || ''}</p></div></div><div class="actions" id="pact"></div></div><div id="pbody"></div>`;
       try { page.mount($('#pbody'), id); }
       catch (e) { console.error(e); $('#pbody').innerHTML = `<div class="alert">Sayfa yüklenemedi: ${e.message}</div>`; }
       $$('#nav [data-id]').forEach(a => a.classList.toggle('active', a.dataset.id === id));
       scrollTo(0, 0);
-      if (mobile()) document.body.classList.remove('collapsed');
       v.classList.add('enter'); setTimeout(() => v.classList.remove('enter'), 1100);
       if (!reduced && prev !== null) v.animate([{ opacity: 0, transform: `translateX(${dir * 70}px) scale(.985)` }, { opacity: 1, transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.22,1,.36,1)' });
       prev = id;
@@ -54,7 +66,6 @@
     outAnim.finished.then(() => tk === token && enter()).catch(() => {});
   }
 
-  /* ---- Arama ---- */
   function initSearch() {
     const q = $('#q'), box = $('#results');
     const items = () => [HOME, ...PB.data.config.modules];
@@ -79,12 +90,13 @@
     document.addEventListener('click', e => { if (!e.target.closest('.search')) close(); });
   }
 
-  /* ---- Kur + altın servisi ---- */
   const hhmm = () => new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-  const sane = o => o > 500 && o < 50000;
-  async function ons(rates) {                       // 1) kur servisinin XAU değeri 2) gold-api.com 3) xaus.com
-    if (rates.XAU > 0 && sane(1 / rates.XAU)) return { v: 1 / rates.XAU, src: 'ExchangeRate-API' };
-    const tries = [['https://api.gold-api.com/price/XAU', d => d.price, 'gold-api.com'], ['https://xaus.com/api/v1/spot', d => d.spot_usd_oz, 'xaus.com']];
+  const METAL = { XAU: [500, 50000], XAG: [5, 2000] };
+  async function ons(rates, sym) {
+    const [lo, hi] = METAL[sym], sane = o => o > lo && o < hi;
+    if (rates[sym] > 0 && sane(1 / rates[sym])) return { v: 1 / rates[sym], src: 'ExchangeRate-API' };
+    const tries = [[`https://api.gold-api.com/price/${sym}`, d => d.price, 'gold-api.com']];
+    if (sym === 'XAU') tries.push(['https://xaus.com/api/v1/spot', d => d.spot_usd_oz, 'xaus.com']);
     for (const [u, pick, src] of tries) { try { const v = +pick(await (await fetch(u)).json()); if (sane(v)) return { v, src }; } catch (e) {} }
     return null;
   }
@@ -92,7 +104,8 @@
   PB.fetchRates = async () => {
     try {
       const d = await (await fetch(PB.data.config.fx.url)).json(), r = d.rates;
-      PB.fx = { usd: r.TRY, eur: r.TRY / r.EUR, parity: 1 / r.EUR, time: hhmm(), rates: r, gold: await ons(r) };
+      const [gold, silver] = await Promise.all([ons(r, 'XAU'), ons(r, 'XAG')]);
+      PB.fx = { usd: r.TRY, eur: r.TRY / r.EUR, parity: 1 / r.EUR, time: hhmm(), rates: r, gold, silver };
       $('#dot').classList.remove('off'); $('#stS').textContent = 'Çevrimiçi · ' + PB.fx.time;
     } catch (e) {
       console.error('Döviz kurları alınamadı:', e);
@@ -102,18 +115,27 @@
     dispatchEvent(new Event('pb-fx'));
   };
 
-  /* ---- Başlat ---- */
   async function boot() {
-    if (window.PB_BAKIM && await window.PB_BAKIM) return;   // bakım modu açıksa uygulama başlatılmaz
+    if (window.PB_BAKIM && await window.PB_BAKIM) return;
     try { await PB.loadData(); }
     catch (e) {
       $('#view').innerHTML = `<div class="alert"><b>Site açılamadı:</b> ${e.message}${e instanceof TypeError ? '<br>Sayfayı bir web sunucusu üzerinden açın (dosyaya çift tıklamak yeterli değildir).' : ''}</div>`;
       return;
     }
     buildNav(); PB_TEMA.bagla(); initSearch();
-    $('#burger').onclick = () => document.body.classList.toggle('collapsed');
-    $('#scrim').onclick = () => document.body.classList.remove('collapsed');
-    if (mobile()) document.body.classList.remove('collapsed');
+    $('#burger').onclick = () => body.classList.toggle('nav-open');
+    $('#scrim').onclick = () => body.classList.remove('nav-open');
+    $('#nav').addEventListener('click', e => {
+      const f = e.target.closest('.fav');
+      if (f) {
+        e.preventDefault();
+        if (!PB.fav.toggle(f.dataset.fav)) { f.classList.add('shake'); setTimeout(() => f.classList.remove('shake'), 400); }
+        return;
+      }
+      if (e.target.closest('.nav-item')) { if (!body.classList.contains('dock')) body.classList.remove('nav-open'); }
+    });
+    addEventListener('pb-fav', paintFav);
+    addEventListener('resize', () => syncNav(location.hash.replace(/^#\/?/, '').split('?')[0] || 'home'));
     addEventListener('hashchange', route);
     PB.reload = () => { prev = null; route(); };
     route();

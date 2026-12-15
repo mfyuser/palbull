@@ -1,35 +1,36 @@
 PB.pages.zam = {
   mount(el) {
-    const { $, AYLAR, num } = PB;
+    const { $, AYLAR, num, icon } = PB;
     const prices = PB.data.prices;
     const firmalar = Object.keys(prices);
     const yillar = [...new Set(firmalar.flatMap(f => Object.keys(prices[f])))].sort();
     const tl = v => v.toFixed(4) + ' TL';
     const yuzde = v => (v >= 0 ? '+' : '') + '%' + v.toFixed(2);
     const oran = (fark, taban) => taban === 0 ? 0 : fark / taban * 100;
-    const kpi = (c, lb, id) =>
-      `<div class="kpi" style="--c:${c}"><div class="top"><span class="lb">${lb}</span></div><div class="num" id="${id}">—</div><small id="${id}S"></small><small id="${id}V"></small></div>`;
+    const kpi = (c, lb, id, ic) =>
+      `<div class="kpi" style="--c:${c}"><div class="top"><span class="lb">${lb}</span><span class="ic">${icon(ic, 18)}</span></div><div class="num" id="${id}">—</div><small id="${id}S"></small><small id="${id}V"></small></div>`;
 
     el.innerHTML =
       `<div class="stack">
-        <section class="panel"><h2>Parametre ve Dönem Seçimi</h2>
-          <div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
-            <div class="field"><label>Şirket / İl</label><select id="firma">${firmalar.map(f => `<option>${f}</option>`).join('')}</select></div>
-            <div class="field"><label>Başlangıç Yılı</label><select id="y1">${yillar.map(y => `<option>${y}</option>`).join('')}</select></div>
-            <div class="field"><label>Başlangıç Ayı</label><select id="m1">${AYLAR.map((a, i) => `<option value="${i + 1}">${i + 1} - ${a}</option>`).join('')}</select></div>
-            <div class="field"><label>Bitiş Yılı</label><select id="y2">${yillar.map(y => `<option>${y}</option>`).join('')}</select></div>
-            <div class="field"><label>Bitiş Ayı</label><select id="m2">${AYLAR.map((a, i) => `<option value="${i + 1}">${i + 1} - ${a}</option>`).join('')}</select></div>
+        <section class="calc bar">
+          <div class="calc-h"><span class="ci">${icon('trend', 18)}</span><div><b>Zam analizi</b><small>Şirket ve dönem seçimi</small></div></div>
+          <div class="calc-b">
+            <div class="f"><label>${icon('building', 13)}Şirket / İl</label><select id="firma">${firmalar.map(f => `<option>${f}</option>`).join('')}</select></div>
+            <div class="f"><label>${icon('calendar', 13)}Başlangıç yılı</label><select id="y1">${yillar.map(y => `<option>${y}</option>`).join('')}</select></div>
+            <div class="f"><label>${icon('calendar', 13)}Başlangıç ayı</label><select id="m1">${AYLAR.map((a, i) => `<option value="${i + 1}">${i + 1} - ${a}</option>`).join('')}</select></div>
+            <div class="f"><label>${icon('calendar', 13)}Bitiş yılı</label><select id="y2">${yillar.map(y => `<option>${y}</option>`).join('')}</select></div>
+            <div class="f"><label>${icon('calendar', 13)}Bitiş ayı</label><select id="m2">${AYLAR.map((a, i) => `<option value="${i + 1}">${i + 1} - ${a}</option>`).join('')}</select></div>
+            <p class="hint w">Genel alış fiyatında ÖTV+KDV+SKB hariçtir; zam oranı bu şekilde ölçülmelidir.</p>
+            <div id="msg" class="w"></div>
           </div>
-          <p class="hint" style="margin-top:12px">Genel alış fiyatında ÖTV+KDV+SKB hariçtir; zam oranı bu şekilde ölçülmelidir.</p>
-          <div id="msg"></div>
         </section>
         <section class="kpis">
-          ${kpi('var(--p)', 'Kademe 1 Zam Oranı', 'k1')}
-          ${kpi('var(--p2)', 'Kademe 2 Zam Oranı', 'k2')}
-          ${kpi('var(--gold)', 'Başlangıç K1/K2 Farkı', 'b1')}
-          ${kpi('var(--teal)', 'Bitiş K1/K2 Farkı', 'b2')}
+          ${kpi('var(--p)', 'Kademe 1 Zam Oranı', 'k1', 'trend')}
+          ${kpi('var(--p2)', 'Kademe 2 Zam Oranı', 'k2', 'trend')}
+          ${kpi('var(--gold)', 'Başlangıç K1/K2 Farkı', 'b1', 'scale')}
+          ${kpi('var(--teal)', 'Bitiş K1/K2 Farkı', 'b2', 'scale')}
         </section>
-        <div class="split even">
+        <div class="cols2">
           <section class="panel"><h2>Kademe Geçiş Analizi</h2>
             <div class="stats">
               <div class="stat"><span>K1 toplam değişim</span><b id="d1"></b></div>
@@ -83,7 +84,7 @@ PB.pages.zam = {
       }).join('');
     }
     ['firma', 'y1', 'm1', 'y2', 'm2'].forEach(id => $('#' + id).onchange = hesapla);
-    const son = kayitlar($('#firma').value).filter(x => x.k1 > 0).pop();   // varsayılan bitiş: fiyatı girilmiş son ay
+    const son = kayitlar($('#firma').value).filter(x => x.k1 > 0).pop();
     if (son) { $('#y2').value = son.yil; $('#m2').value = son.ay; }
     hesapla();
   }

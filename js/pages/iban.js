@@ -1,11 +1,6 @@
-/* IBAN çözümleme: tüm işlem tarayıcıda yapılır, girilen IBAN hiçbir yere gönderilmez veya kaydedilmez.
-   Banka ve ülke tabloları data/banks.json içindedir (düzenlenebilir). */
 PB.pages.iban = {
   async mount(el) {
     const { $, icon } = PB;
-    if (!document.querySelector('link[href="css/iban.css"]')) {          // stil dosyası yalnızca bu sayfada yüklenir
-      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/iban.css'; document.head.appendChild(l);
-    }
     el.innerHTML = '<div class="empty">Yükleniyor…</div>';
     try {
       if (!PB.data.iban) {
@@ -16,10 +11,9 @@ PB.pages.iban = {
     } catch (e) { el.innerHTML = `<div class="alert">${e.message}</div>`; return; }
     const D = PB.data.iban;
 
-    /* ---------- hesap fonksiyonları ---------- */
     const temiz = s => String(s || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
     const biçim = t => t.replace(/(.{4})(?=.)/g, '$1 ');
-    const mod97 = s => {                              // ISO 7064 mod 97-10
+    const mod97 = s => {
       let rem = 0;
       for (const ch of s.slice(4) + s.slice(0, 4)) {
         const v = ch >= 'A' ? ch.charCodeAt(0) - 55 : +ch;
@@ -58,31 +52,29 @@ PB.pages.iban = {
 
     const kopya = async (btn, text) => {
       try { await navigator.clipboard.writeText(text); } catch (_) { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
-      const o = btn.textContent; btn.textContent = 'Kopyalandı ✓'; setTimeout(() => btn.textContent = o, 1500);
+      const o = btn.innerHTML; btn.innerHTML = icon('check', 14) + 'Kopyalandı'; setTimeout(() => btn.innerHTML = o, 1500);
     };
 
-    /* ---------- iskelet ---------- */
     el.innerHTML =
       `<div class="stack">
-        <div class="tabs" id="tabs" style="align-self:flex-start"><button data-t="coz" class="act">Çözümle</button><button data-t="toplu">Toplu çözümle</button><button data-t="yeni">IBAN oluştur</button></div>
+        <div class="tabs" id="tabs"><button data-t="coz" class="act">${icon('search', 15)}Çözümle</button><button data-t="toplu">${icon('list', 15)}Toplu çözümle</button><button data-t="yeni">${icon('plus', 15)}IBAN oluştur</button></div>
         <div id="v"></div></div>`;
     const sekmeler = { coz, toplu, yeni };
     $('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; PB.$$('#tabs button').forEach(x => x.classList.toggle('act', x === b)); sekmeler[b.dataset.t](); };
 
-    /* ---------- 1) tek IBAN ---------- */
     function coz() {
       $('#v').innerHTML =
-        `<div class="stack"><section class="panel"><div class="ib-in"><input id="in" inputmode="text" autocomplete="off" spellcheck="false" placeholder="TR00 0000 0000 0000 0000 0000 00" maxlength="40" aria-label="IBAN">
-          <button class="btn" id="ornek">Örnek</button><button class="btn" id="temiz">Temizle</button></div>
-          <p class="ib-hint">Boşluklu, boşluksuz, küçük harfli yapıştırabilirsiniz. Girdiğiniz IBAN yalnızca bu cihazda işlenir, hiçbir yere gönderilmez ve kaydedilmez.</p></section>
+        `<div class="stack"><section class="calc bar">
+          <div class="calc-h"><span class="ci">${icon('bank', 18)}</span><div><b>IBAN</b><small>Yalnızca bu cihazda işlenir</small></div><div class="calc-x"><button id="temiz" aria-label="Temizle" title="Temizle">${icon('trash', 16)}</button></div></div>
+          <div class="calc-b"><div class="f w ib-in"><input id="in" inputmode="text" autocomplete="off" spellcheck="false" placeholder="TR00 0000 0000 0000 0000 0000 00" maxlength="40" aria-label="IBAN"></div></div></section>
           <div id="res"></div></div>`;
       const inp = $('#in');
       const goster = () => {
         const r = analiz(inp.value), d = durum(r), res = $('#res');
-        if (!d) { res.innerHTML = `<section class="panel k3-empty"><div class="ic">${icon('bank', 36, 1.6)}</div><b>Bir IBAN girin</b><span>Banka, geçerlilik ve hesap bilgisi anında çözümlenir.</span></section>`; return; }
+        if (!d) { res.innerHTML = `<section class="panel empty-s"><div class="ic">${icon('bank', 34, 1.6)}</div><b>Bir IBAN girin</b><span>Banka, geçerlilik ve hesap bilgisi anında çözümlenir.</span></section>`; return; }
         const ik = { ok: '✓', bad: '✕', warn: '!' }[d[0]];
         let h = `<div class="stack"><div class="ib-banner ${d[0]}"><span class="ic">${ik}</span><div><b>${d[1]}</b><span>${d[2] || ''}${r.not ? ' ' + r.not : ''}</span></div></div>`;
-        h += '<div class="split even"><div class="stack">';
+        h += '<div class="cols2"><div class="stack">';
         if (r.cc === 'TR' && r.bk) {
           const b = r.banka;
           h += b ? `<div class="ib-bank"><small>Banka</small><h3>${b.kisa}</h3><p>${b.ad}</p><div class="pl"><span>${b.tur}</span><span>IBAN banka kodu ${r.bk}</span><span>EFT kodu ${r.bk.slice(1)}</span></div></div>`
@@ -90,7 +82,7 @@ PB.pages.iban = {
         } else if (r.gecerli) h += `<div class="ib-bank none"><small>Ülke</small><h3>${r.ulke}</h3><p>Yurt dışı IBAN'larda banka çözümlenmez, yalnızca doğrulanır.</p></div>`;
         h += `<section class="panel"><h2>Doğrulama</h2>${r.k.map(x => `<div class="chk ${x.durum}"><i>${{ ok: '✓', bad: '✕', warn: '!', na: '–' }[x.durum]}</i><div><b>${x.ad}</b><span>${x.detay}</span></div></div>`).join('')}</section></div>`;
         h += `<div class="stack"><section class="panel"><h2>IBAN</h2><div class="ib-out">${biçim(r.t)}</div>
-          <div class="btns" style="margin:0 0 14px"><button class="btn pri" id="k1">IBAN'ı kopyala</button>${r.banka ? '<button class="btn" id="k2">IBAN + banka kopyala</button>' : ''}</div>`;
+          <div class="btns" style="margin:0 0 14px"><button class="btn pri" id="k1">${icon('copy', 15)}IBAN'ı kopyala</button>${r.banka ? `<button class="btn" id="k2">${icon('copy', 15)}IBAN + banka</button>` : ''}</div>`;
         if (r.gecerli && r.cc === 'TR') {
           h += `<div class="parts"><div class="part c1"><code>TR</code><span>Ülke</span></div><div class="part c2"><code>${r.t.slice(2, 4)}</code><span>Kontrol</span></div><div class="part c3"><code>${r.bk}</code><span>Banka kodu</span></div><div class="part c5"><code>${r.rez}</code><span>Rezerv</span></div><div class="part c4 grow"><code>${r.hesap}</code><span>Hesap numarası (16 hane)</span></div></div>`;
         }
@@ -99,23 +91,21 @@ PB.pages.iban = {
         $('#k1').onclick = e => kopya(e.currentTarget, biçim(r.t));
         if ($('#k2')) $('#k2').onclick = e => kopya(e.currentTarget, `${biçim(r.t)} - ${r.banka.kisa}`);
       };
-      inp.oninput = () => {                                   // yazarken 4'lü gruplar, imleç yerinde kalır
+      inp.oninput = () => {
         const pos = inp.selectionStart, önce = temiz(inp.value.slice(0, pos)).length;
         inp.value = biçim(temiz(inp.value).slice(0, 34));
         let c = 0, i = 0; for (; i < inp.value.length && c < önce; i++) if (inp.value[i] !== ' ') c++;
         inp.setSelectionRange(i, i); goster();
       };
-      $('#ornek').onclick = () => { inp.value = biçim(olustur('00064', '0000000000000001')); goster(); };
       $('#temiz').onclick = () => { inp.value = ''; goster(); inp.focus(); };
       goster(); inp.focus();
     }
 
-    /* ---------- 2) toplu ---------- */
     function toplu() {
       $('#v').innerHTML =
         `<div class="stack"><section class="panel"><h2>IBAN listesi</h2>
           <textarea id="ta" class="ib-area" spellcheck="false" placeholder="Her satıra bir IBAN yazın veya Excel'den yapıştırın.\nAd Soyad ve IBAN aynı satırdaysa (sekme, ; veya , ile ayrılmış) IBAN otomatik bulunur."></textarea>
-          <div class="btns"><button class="btn pri" id="go">Çözümle</button><button class="btn" id="cl">Temizle</button></div><p class="ib-hint">En fazla 500 satır. Veriler yalnızca bu cihazda işlenir.</p></section><div id="tr"></div></div>`;
+          <div class="btns"><button class="btn pri" id="go">${icon('search', 15)}Çözümle</button><button class="btn" id="cl">${icon('trash', 15)}Temizle</button></div><p class="ib-hint">En fazla 500 satır. Veriler yalnızca bu cihazda işlenir.</p></section><div id="tr"></div></div>`;
       $('#cl').onclick = () => { $('#ta').value = ''; $('#tr').innerHTML = ''; };
       $('#go').onclick = () => {
         const satirlar = $('#ta').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 500);
@@ -126,10 +116,10 @@ PB.pages.iban = {
           return { i: i + 1, r, d, iban: biçim(r.t), banka: r.banka ? r.banka.kisa : r.gecerli && r.cc !== 'TR' ? r.ulke : '', hesap: r.gecerli && r.cc === 'TR' ? r.hesap : '', not: d ? (d[0] === 'ok' ? '' : d[2] || '') : '' };
         });
         const say = k => rows.filter(x => x.d && x.d[0] === k).length;
-        const kp = (c, lb, v) => `<div class="kpi" style="--c:${c}"><div class="top"><span class="lb">${lb}</span></div><div class="num">${v}</div></div>`;
+        const kp = (c, lb, v, ic) => `<div class="kpi" style="--c:${c}"><div class="top"><span class="lb">${lb}</span><span class="ic">${icon(ic, 18)}</span></div><div class="num">${v}</div></div>`;
         $('#tr').innerHTML =
-          `<div class="stack"><section class="kpis">${kp('var(--p)', 'Toplam', rows.length)}${kp('var(--ok)', 'Geçerli', say('ok'))}${kp('var(--bad)', 'Geçersiz', say('bad'))}${kp('var(--gold)', 'Banka tanımsız', say('warn'))}</section>
-          <section class="panel"><div class="panel-h"><h2>Sonuçlar</h2><div class="actions"><button class="btn" id="kx">Excel'e kopyala</button><button class="btn pri" id="dl">CSV indir</button></div></div>
+          `<div class="stack"><section class="kpis">${kp('var(--p)', 'Toplam', rows.length, 'list')}${kp('var(--ok)', 'Geçerli', say('ok'), 'check')}${kp('var(--bad)', 'Geçersiz', say('bad'), 'alert')}${kp('var(--gold)', 'Banka tanımsız', say('warn'), 'bank')}</section>
+          <section class="panel"><div class="panel-h"><h2>Sonuçlar</h2><div class="actions"><button class="btn" id="kx">${icon('copy', 15)}Excel'e kopyala</button><button class="btn pri" id="dl">${icon('download', 15)}CSV indir</button></div></div>
           <div class="scroll tall"><table class="tbl"><thead><tr><th>#</th><th class="l">IBAN</th><th>Durum</th><th class="l">Banka</th><th class="l">Hesap no</th><th class="l">Açıklama</th></tr></thead><tbody>
           ${rows.map(x => `<tr><td>${x.i}</td><td class="l mono">${x.iban || '—'}</td><td><span class="st ${x.d ? x.d[0] : 'bad'}">${x.d ? (x.d[0] === 'ok' ? 'Geçerli' : x.d[0] === 'warn' ? 'Banka tanımsız' : 'Geçersiz') : 'Boş'}</span></td><td class="l">${x.banka}</td><td class="l mono">${x.hesap}</td><td class="l" style="white-space:normal;color:var(--mut);font-size:12px">${x.not}</td></tr>`).join('')}
           </tbody></table></div></section></div>`;
@@ -145,22 +135,22 @@ PB.pages.iban = {
       };
     }
 
-    /* ---------- 3) IBAN oluştur ---------- */
     function yeni() {
       const gruplar = {};
       Object.entries(D.bankalar).forEach(([k, b]) => (gruplar[b.tur] = gruplar[b.tur] || []).push([k, b]));
       $('#v').innerHTML =
-        `<div class="split"><section class="panel"><h2>Bilgiler</h2>
-          <div class="fields" style="grid-template-columns:1fr"><div class="field"><label>Banka</label><select id="bk">${Object.entries(gruplar).map(([t, l]) => `<optgroup label="${t}">${l.map(([k, b]) => `<option value="${k}">${b.kisa} (${k.slice(1)})</option>`).join('')}</optgroup>`).join('')}</select></div>
-          <div class="field"><label>Hesap numarası (en fazla 16 hane)</label><input id="hn" inputmode="numeric" maxlength="16" placeholder="Örn: 0000000000000001"></div></div>
-          <p class="ib-hint">Hesap numarasının başına gerekirse sıfır eklenir. Bu araç yalnızca kontrol hanesini hesaplar; müşterinin gerçek IBAN'ı için bankanın verdiği IBAN esas alınmalıdır.</p></section>
-          <section class="panel"><h2>Sonuç</h2><div id="yo"><p class="empty">Banka seçip hesap numarasını girin.</p></div></section></div>`;
+        `<div class="wrk">
+          <aside class="calc"><div class="calc-h"><span class="ci">${icon('plus', 18)}</span><div><b>IBAN oluştur</b><small>Kontrol hanesi hesaplanır</small></div></div>
+            <div class="calc-b"><div class="f w"><label>${icon('bank', 13)}Banka</label><select id="bk">${Object.entries(gruplar).map(([t, l]) => `<optgroup label="${t}">${l.map(([k, b]) => `<option value="${k}">${b.kisa} (${k.slice(1)})</option>`).join('')}</optgroup>`).join('')}</select></div>
+              <div class="f w"><label>${icon('key', 13)}Hesap numarası (en fazla 16 hane)</label><input id="hn" inputmode="numeric" maxlength="16"></div>
+              <p class="ib-hint w">Hesap numarasının başına gerekirse sıfır eklenir. Bu araç yalnızca kontrol hanesini hesaplar; gerçek IBAN için bankanın verdiği IBAN esas alınmalıdır.</p></div></aside>
+          <div class="wrk-out"><section class="panel"><h2>Sonuç</h2><div id="yo"><p class="empty">Banka seçip hesap numarasını girin.</p></div></section></div></div>`;
       const hesapla = () => {
         const hn = $('#hn').value.replace(/\D/g, ''); $('#hn').value = hn;
         if (!hn) return $('#yo').innerHTML = '<p class="empty">Banka seçip hesap numarasını girin.</p>';
         const iban = olustur($('#bk').value, hn), r = analiz(iban);
         $('#yo').innerHTML = `<div class="ib-out">${biçim(iban)}</div><div class="ib-banner ${r.gecerli ? 'ok' : 'bad'}"><span class="ic">${r.gecerli ? '✓' : '✕'}</span><div><b>${r.gecerli ? 'Kontrol hanesi doğrulandı' : 'Doğrulama başarısız'}</b><span>${r.banka ? r.banka.ad : ''}</span></div></div>
-          <div class="btns"><button class="btn pri" id="yk">IBAN'ı kopyala</button></div>`;
+          <div class="btns"><button class="btn pri" id="yk">${icon('copy', 15)}IBAN'ı kopyala</button></div>`;
         $('#yk').onclick = e => kopya(e.currentTarget, biçim(iban));
       };
       $('#bk').onchange = hesapla; $('#hn').oninput = hesapla;
