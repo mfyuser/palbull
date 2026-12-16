@@ -1,6 +1,6 @@
 {
- "aktif": false,
+ "aktif": aktif,
  "baslik": " ",
- "mesaj": "Geçici olarak hizmet veremiyoruz. Lütfen daha sonra tekrar deneyin.",
- "not": "Tahmini Devreye Alma 16:00"
+ "mesaj": "Geliştirme sürecinde geçici olarak hizmet veremiyoruz. Lütfen daha sonra tekrar deneyin.",
+ "not": "Tahmini Devreye Alma 08:00"
 }
