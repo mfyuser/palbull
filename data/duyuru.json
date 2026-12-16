@@ -24,6 +24,30 @@
    "metin": "Sağ üstteki geçmiş butonuna tıklayarak son 10 hesaplamanı görebilirsin Aynı hesaba tekrar dönebilirsin.",
    "baslangic": "2026-11-27",
    "bitis": "2027-12-31"
+  },
+  {
+   "id": "2026-tema",
+   "tur": "yeni",
+   "baslik": "8 Yeni Tema Yayında",
+   "metin": "Sağ üst tema panelinden yeni eklenen temalara ulaşabilirsiniz.",
+   "baslangic": "2026-11-27",
+   "bitis": "2027-12-31"
+  },
+  {
+   "id": "2026-qr",
+   "tur": "yeni",
+   "baslik": "QR Kod Üretici Yayında",
+   "metin": " ",
+   "baslangic": "2026-11-27",
+   "bitis": "2027-12-31"
+  },
+   {
+   "id": "2026-hata",
+   "tur": "yeni",
+   "baslik": "Hesapla Butonları Kaldırıldı Sen Yaz Anlık Hesaplasın.",
+   "metin": " ",
+   "baslangic": "2026-11-27",
+   "bitis": "2027-12-31"
   }
  ]
 }
