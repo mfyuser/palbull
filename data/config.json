@@ -47,9 +47,10 @@
       "title": "Kademeli Tarife Hesaplama",
       "desc": "Güncel Arayüz",
       "icon": "barcode",
-      "grup": "ana",
+      "grup": "diger",
       "aktif": true,
-      "etiket": "Yeni"
+      "mesaj": "Bu modül geçici olarak kapatıldı. Hizmete açıldığında burada tekrar kullanılabilir olacak.",
+      "test": true
     },
     {
       "id": "limit",
@@ -80,7 +81,7 @@
       "title": "Kademeli Tarife Hesaplama",
       "desc": " ",
       "icon": "gauge",
-      "grup": "diger",
+      "grup": "ana",
       "aktif": true
     },
     {
