@@ -45,7 +45,7 @@
     {
       "id": "kademe4",
       "title": "Kademeli Tarife Hesaplama",
-      "desc": "Güncel Arayüz",
+      "desc": "Aylık Tüketim",
       "icon": "barcode",
       "grup": "diger",
       "aktif": true,
@@ -115,7 +115,7 @@
     {
       "id": "kpr",
       "title": "KPR",
-      "desc": "Excel dosyasını yükleyin, özet raporu görün.",
+      "desc": "Özet raporu görün.",
       "icon": "headset",
       "grup": "diger",
       "aktif": true
