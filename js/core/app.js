@@ -2,6 +2,7 @@
   const { $, $$, icon } = PB;
   const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
   PB.tag = m => {
+    if (m.aktif === false) return '<span class="tag off">Hizmet dışı</span>';
     const t = m.etiket || (m.test ? 'Test' : '');
     return t ? `<span class="tag ${t.toLocaleLowerCase('tr') === 'yeni' ? 'yeni' : ''}">${t}</span>` : '';
   };
@@ -14,15 +15,35 @@
   const hue = i => `--hc:var(--h${i % 8 + 1})`;
 
   function buildNav() {
-    const mods = PB.data.config.modules;
+    const cfg = PB.data.config, mods = cfg.modules;
+    const gruplar = cfg.gruplar && cfg.gruplar.length ? cfg.gruplar : [{ id: 'ana', baslik: 'MODÜLLER' }];
     const dup = t => mods.filter(m => m.title === t).length > 1;
-    const row = (m, i) => `<div class="nav-row"><a class="nav-item" href="#/${m.id}" data-id="${m.id}"><span class="ni" style="${hue(i)}">${icon(m.icon, 17)}</span><span class="nt">${m.title}${dup(m.title) && m.desc ? `<small>${m.desc.length < 24 ? m.desc : ''}</small>` : ''}</span></a>${PB.tag(m)}<button class="fav" data-fav="${m.id}" aria-label="Favorilere ekle">${icon('star', 16)}</button></div>`;
+    let n = 0;
+    const row = m => {
+      const off = m.aktif === false;
+      return `<div class="nav-row${off ? ' off' : ''}"><a class="nav-item" href="#/${m.id}" data-id="${m.id}"><span class="ni" style="${hue(++n)}">${icon(off ? 'lock' : m.icon, 17)}</span><span class="nt">${m.title}${dup(m.title) && m.desc ? `<small>${m.desc.length < 24 ? m.desc : ''}</small>` : ''}</span></a>${PB.tag(m)}<button class="fav" data-fav="${m.id}" aria-label="Favorilere ekle">${icon('star', 16)}</button></div>`;
+    };
+    const grup = g => {
+      const list = mods.filter(m => (m.grup || gruplar[0].id) === g.id);
+      if (!list.length) return '';
+      const rows = list.map(row).join('');
+      if (!g.katlanir) return `<div class="nav-sec">${g.baslik}</div>${rows}`;
+      return `<button class="nav-sec nav-grp" type="button" data-grp="${g.id}" aria-expanded="false" aria-controls="grp-${g.id}"><span>${g.baslik}</span><em>${list.length}</em>${icon('chev', 14, 2.4)}</button><div class="nav-box" id="grp-${g.id}" inert><div class="nav-in">${rows}</div></div>`;
+    };
     $('#nav').innerHTML =
       `<div class="nav-sec">MENÜ</div>
        <div class="nav-row"><a class="nav-item" href="#/" data-id="home"><span class="ni" style="${hue(0)}">${icon('dash', 17)}</span><span class="nt">Gösterge Paneli</span></a></div>
-       <div class="nav-sec">MODÜLLER</div>${mods.map((m, i) => row(m, i + 1)).join('')}`;
+       ${gruplar.map(grup).join('')}`;
     paintFav();
   }
+  // Katlanır grubu aç/kapat (kapalıyken içerik görünmez ve tab ile erişilemez)
+  function setGrp(id, open) {
+    const b = $(`.nav-grp[data-grp="${id}"]`), box = $('#grp-' + id);
+    if (!b || !box) return;
+    b.setAttribute('aria-expanded', open); box.classList.toggle('open', open); box.inert = !open;
+  }
+  // Açık olan sayfa katlanır bir grubun içindeyse grubu kendiliğinden aç
+  const openGrpOf = id => { const a = $(`#nav .nav-box [data-id="${id}"]`); if (a) setGrp(a.closest('.nav-box').id.replace('grp-', ''), true); };
   function paintFav() {
     $$('#nav .fav').forEach(b => {
       const on = PB.fav.has(b.dataset.fav);
@@ -39,6 +60,10 @@
     if (!dock) body.classList.remove('nav-open');
   };
 
+  // Devre dışı modül ekranı: config.json'daki "mesaj" ve "not" alanları gösterilir
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const offScreen = m => `<section class="panel off-s"><div class="off-ic">${icon('lock', 34, 1.7)}</div><h2>Bu modül şu anda hizmet dışı</h2><p>${esc(m.mesaj) || 'Bu sayfa geçici olarak kapatıldı. Lütfen daha sonra tekrar deneyin.'}</p>${m.not ? `<div class="off-n">${icon('clock', 14)}${esc(m.not)}</div>` : ''}<a class="btn pri" href="#/">${icon('dash', 15)}Gösterge Paneline Dön</a></section>`;
+
   let prev = null, token = 0, outAnim = null;
   function route() {
     const id = location.hash.replace(/^#\/?/, '').split('?')[0] || 'home';
@@ -53,9 +78,13 @@
       document.title = (id === 'home' ? '' : meta.title + ' · ') + 'PALBull';
       v.dataset.page = id;
       v.innerHTML = `<div class="head"><div class="head-t"><span class="head-i">${icon(meta.icon, 24)}</span><div><h1>${meta.title}${PB.tag(meta)}</h1><p id="pdesc">${meta.desc || ''}</p></div></div><div class="actions" id="pact"></div></div><div id="pbody"></div>`;
-      try { page.mount($('#pbody'), id); }
-      catch (e) { console.error(e); $('#pbody').innerHTML = `<div class="alert">Sayfa yüklenemedi: ${e.message}</div>`; }
+      if (!PB.aktif(id)) $('#pbody').innerHTML = offScreen(meta);
+      else {
+        try { page.mount($('#pbody'), id); }
+        catch (e) { console.error(e); $('#pbody').innerHTML = `<div class="alert">Sayfa yüklenemedi: ${e.message}</div>`; }
+      }
       $$('#nav [data-id]').forEach(a => a.classList.toggle('active', a.dataset.id === id));
+      openGrpOf(id);
       scrollTo(0, 0);
       v.classList.add('enter'); setTimeout(() => v.classList.remove('enter'), 1100);
       if (!reduced && prev !== null) v.animate([{ opacity: 0, transform: `translateX(${dir * 70}px) scale(.985)` }, { opacity: 1, transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.22,1,.36,1)' });
@@ -76,7 +105,7 @@
     q.addEventListener('input', () => {
       const v = q.value.trim().toLocaleLowerCase('tr'); if (!v) return close();
       const hits = items().filter(m => m.title.toLocaleLowerCase('tr').includes(v)).slice(0, 14); sel = 0;
-      box.innerHTML = hits.length ? hits.map(h => `<a href="#/${h.id === 'home' ? '' : h.id}">${h.title}<small>${h.sub || (h.id === 'home' ? 'Sayfa' : 'PALBull')}</small></a>`).join('') : '<a style="color:var(--mut)">Sonuç bulunamadı</a>';
+      box.innerHTML = hits.length ? hits.map(h => `<a href="#/${h.id === 'home' ? '' : h.id}">${h.title}<small>${h.aktif === false ? 'Hizmet dışı' : h.sub || (h.id === 'home' ? 'Sayfa' : 'PALBull')}</small></a>`).join('') : '<a style="color:var(--mut)">Sonuç bulunamadı</a>';
       paint(); box.classList.add('open');
     });
     q.addEventListener('keydown', e => {
@@ -126,6 +155,8 @@
     $('#burger').onclick = () => body.classList.toggle('nav-open');
     $('#scrim').onclick = () => body.classList.remove('nav-open');
     $('#nav').addEventListener('click', e => {
+      const g = e.target.closest('.nav-grp');
+      if (g) { setGrp(g.dataset.grp, g.getAttribute('aria-expanded') !== 'true'); return; }
       const f = e.target.closest('.fav');
       if (f) {
         e.preventDefault();

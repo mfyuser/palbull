@@ -1,0 +1,34 @@
+/* Menü grupları ve devre dışı (hizmet dışı) modül görünümü */
+
+/* Katlanır grup başlığı */
+.nav-grp{width:100%;margin-top:6px;text-align:left;border-radius:12px;transition:background .2s,color .2s}
+.nav-grp:hover{background:var(--card2);color:var(--tx)}
+.nav-grp[aria-expanded="true"]{color:var(--pt)}
+.nav-grp span{white-space:nowrap}
+.nav-grp em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:0;padding:1px 7px;border-radius:99px;background:var(--pl);color:var(--pt)}
+.nav-grp .ico{order:1;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.nav-grp[aria-expanded="true"] .ico{transform:rotate(90deg)}
+
+/* Kapalıyken içerik hiç görünmez; tıklanınca yumuşakça açılır */
+.nav-box{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1),opacity .3s}
+.nav-box.open{grid-template-rows:1fr;opacity:1}
+.nav-in{min-height:0;overflow:hidden}
+
+/* Devre dışı modül: menüde soluk, kilit simgeli */
+.tag.off{background:var(--card2);color:var(--mut);border:1px solid var(--line)}
+.nav-row.off .nav-item{opacity:.62}
+.nav-row.off:has(.tag) .nav-item{padding-right:118px}
+.nav-row.off .nav-item .ni{background:var(--card2);color:var(--mut);box-shadow:none}
+.nav-row.off .nav-item.active{opacity:.92}
+.nav-row.off .nav-item.active .ni{background:rgba(255,255,255,.22);color:#fff}
+
+/* Devre dışı modül sayfası */
+.off-s{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;max-width:520px;margin:5vh auto 0;padding:44px 30px 38px}
+.off-ic{position:relative;width:84px;height:84px;border-radius:26px;display:grid;place-items:center;margin-bottom:6px;color:var(--mut);background:var(--card2);border:1px dashed color-mix(in srgb,var(--mut) 45%,var(--line))}
+.off-ic::after{content:'';position:absolute;inset:-9px;border-radius:32px;border:1px solid var(--line);animation:offPulse 2.6s ease-in-out infinite}
+.off-s h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.off-s>h2::before{display:none}
+.off-s p{max-width:38ch;color:var(--mut);font-size:13.5px;line-height:1.6}
+.off-n{display:inline-flex;align-items:center;gap:7px;margin:4px 0 6px;padding:8px 14px;border-radius:99px;background:var(--warnbg);color:var(--warn);font-size:12.5px;font-weight:600}
+.off-s .btn{margin-top:8px;height:42px;padding:0 20px}
+@keyframes offPulse{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.25;transform:scale(1.06)}}

@@ -38,65 +38,97 @@
       "id": "gecikme",
       "title": "Gecikme Bedeli Hesaplama",
       "desc": "Güncel Oran 3.2.",
-      "icon": "coins"
-    },
-    {
-      "id": "kademe3",
-      "title": "Kademeli Tarife Hesaplama",
-      "desc": " ",
-      "icon": "gauge"
+      "icon": "coins",
+      "grup": "ana",
+      "aktif": true
     },
     {
       "id": "kademe4",
       "title": "Kademeli Tarife Hesaplama",
       "desc": "Güncel Arayüz",
       "icon": "barcode",
+      "grup": "ana",
+      "aktif": true,
       "etiket": "Yeni"
+    },
+    {
+      "id": "limit",
+      "title": "Fiyat ve Kademe Tablosu",
+      "desc": "x.",
+      "icon": "flame",
+      "grup": "ana",
+      "aktif": true
+    },
+    {
+      "id": "zam",
+      "title": "Fiyat Oranı Hesaplama",
+      "desc": "Dönemler arası birim fiyat değişimi.",
+      "icon": "trend",
+      "grup": "ana",
+      "aktif": true
+    },
+    {
+      "id": "iban",
+      "title": "İban Çözümleme",
+      "desc": "Iban Hangi Bankaya Ait.",
+      "icon": "bank",
+      "grup": "ana",
+      "aktif": true
+    },
+    {
+      "id": "kademe3",
+      "title": "Kademeli Tarife Hesaplama",
+      "desc": " ",
+      "icon": "gauge",
+      "grup": "diger",
+      "aktif": true
     },
     {
       "id": "fatura",
       "title": "Tahmini Fatura Hesaplama",
       "desc": "m³ → sm³ · kWh · kcal dönüşümü, fatura gün sayısı ve kademe dönemleri.",
       "icon": "receipt",
+      "grup": "diger",
+      "aktif": true,
       "test": true
     },
     {
       "id": "payolcer",
       "title": "Kademeli Tarife Hesaplama + Pay Ölçer",
-      "desc": "Hizmet Dışı.",
-      "icon": "lock",
+      "desc": "Merkezi sistemde daire bazlı kademe ve pay hesabı.",
+      "icon": "users",
+      "grup": "diger",
+      "aktif": false,
+      "mesaj": "Bu modül geçici olarak kapatıldı. Hizmete açıldığında burada tekrar kullanılabilir olacak.",
       "test": true
-    },
-    {
-      "id": "limit",
-      "title": "Fiyat ve Kademe Tablosu",
-      "desc": "x.",
-      "icon": "flame"
-    },
-    {
-      "id": "zam",
-      "title": "Fiyat Oranı Hesaplama",
-      "desc": "Dönemler arası birim fiyat değişimi.",
-      "icon": "trend"
-    },
-    {
-      "id": "iban",
-      "title": "İban Çözümleme",
-      "desc": "Iban Hangi Bankaya Ait.",
-      "icon": "bank"
     },
     {
       "id": "qr",
       "title": "QR Kod Oluşturucu",
       "desc": "URL, Wi-Fi, konum, kişi ve daha fazlası için QR kod üretin.",
       "icon": "qr",
+      "grup": "diger",
+      "aktif": true,
       "etiket": "Yeni"
     },
     {
       "id": "kpr",
       "title": "KPR",
       "desc": "Excel dosyasını yükleyin, özet raporu görün.",
-      "icon": "headset"
+      "icon": "headset",
+      "grup": "diger",
+      "aktif": true
+    }
+  ],
+  "gruplar": [
+    {
+      "id": "ana",
+      "baslik": "MODÜLLER"
+    },
+    {
+      "id": "diger",
+      "baslik": "DİĞER MODÜLLER",
+      "katlanir": true
     }
   ]
 }

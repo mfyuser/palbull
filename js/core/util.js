@@ -146,6 +146,9 @@ PB.katsayi = (il, year, month0, basinc = '21') => {
 
 PB.flag = cc => `https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/1x1/${cc}.svg`;
 
+// Modül açık mı? data/config.json içinde "aktif": false yazılan modül devre dışıdır (yazılmazsa açıktır).
+PB.aktif = id => { const m = PB.meta && PB.meta(id); return !m || m.aktif !== false; };
+
 PB.k2 = (t = '2. KADEME') => `<span class="k2w"><i class="lg">PALBull</i>${t}</span>`;
 
 PB.toast = msg => {

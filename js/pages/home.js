@@ -36,7 +36,7 @@ PB.pages.home = {
       for (let i = 0; i < PB.fav.MAX; i++) {
         const m = PB.meta(ids[i]);
         slots.push(m
-          ? `<a class="fv-s" href="#/${m.id}" style="--i:${i}"><span class="fv-i">${icon(m.icon, 20)}</span><div class="fv-t"><b>${m.title}</b><small>${m.desc && m.desc.length < 28 ? m.desc : 'Hızlı erişim'}</small></div><button class="fv-x" data-fav="${m.id}" aria-label="Favoriden çıkar">${icon('star', 15)}</button></a>`
+          ? `<a class="fv-s" href="#/${m.id}" style="--i:${i}"><span class="fv-i">${icon(m.icon, 20)}</span><div class="fv-t"><b>${m.title}</b><small>${m.aktif === false ? 'Hizmet dışı' : m.desc && m.desc.length < 28 ? m.desc : 'Hızlı erişim'}</small></div><button class="fv-x" data-fav="${m.id}" aria-label="Favoriden çıkar">${icon('star', 15)}</button></a>`
           : `<div class="fv-s empty">${icon('star', 20)}<span>Menüdeki yıldızla favori ekleyin</span></div>`);
       }
       $('#fv').innerHTML = slots.join('');
