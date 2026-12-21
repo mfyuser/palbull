@@ -37,7 +37,7 @@
     {
       "id": "gecikme",
       "title": "Gecikme Bedeli Hesaplama",
-      "desc": "Güncel Oran 3.2.",
+      "desc": " ",
       "icon": "coins",
       "grup": "ana",
       "aktif": true
@@ -45,17 +45,17 @@
     {
       "id": "kademe4",
       "title": "Kademeli Tarife Hesaplama",
-      "desc": "Aylık Tüketim",
+      "desc": " ",
       "icon": "barcode",
       "grup": "diger",
-      "aktif": false,
+      "aktif": true,
       "mesaj": "Bu modül geçici olarak kapatıldı. Hizmete açıldığında burada tekrar kullanılabilir olacak.",
       "test": true
     },
     {
       "id": "limit",
       "title": "Fiyat ve Kademe Tablosu",
-      "desc": "x.",
+      "desc": " ",
       "icon": "flame",
       "grup": "ana",
       "aktif": true
