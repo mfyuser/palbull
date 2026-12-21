@@ -118,8 +118,10 @@ PB.loadData = async () => {
   Object.assign(PB.data, { config, prices, limits, katsayi });
 };
 
-PB.price = (il, year, month0) => {
-  const p = PB.data.prices[il]?.[year]?.[String(month0 + 1).padStart(2, '0')];
+// gun verilirse ve o güne özel fiyat ("gunler") varsa o kullanılır.
+PB.price = (il, year, month0, gun) => {
+  const a = PB.data.prices[il]?.[year]?.[String(month0 + 1).padStart(2, '0')];
+  const p = (gun && a?.gunler?.[String(gun).padStart(2, '0')]) || a;
   return { k1: p?.k1 || 0, k2: p?.k2 || 0 };
 };
 

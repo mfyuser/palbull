@@ -16,9 +16,12 @@
       const sonGun = new Date(yil, ay + 1, 0), bit = sonGun < sonT ? sonGun : sonT;
       const g = bit.getDate() - c.getDate() + 1, ayTuk = g * gToplam;
       const limit = PB.limit(il, yil).gunluk[ay], ikinci = gDaire > limit;
-      const p = PB.price(il, yil, ay), fiyat = ikinci ? p.k2 : p.k1;
-      rows.push({ ay, yil, g, ayTuk, limit, ikinci, fiyat, tutar: ayTuk * fiyat });
-      tutar += ayTuk * fiyat;
+      const p = PB.price(il, yil, ay), k = ikinci ? 'k2' : 'k1';
+      let fark = 0, fark1 = 0;
+      for (let n = c.getDate(); n <= bit.getDate(); n++) { const o = PB.price(il, yil, ay, n); fark += o[k] - p[k]; fark1 += o.k1 - p.k1; }
+      const t = ayTuk * p[k] + gToplam * fark, fiyat = fark ? t / ayTuk : p[k];
+      rows.push({ ay, yil, g, ayTuk, limit, ikinci, fiyat, tutar: t, tutarK1: ayTuk * p.k1 + gToplam * fark1 });
+      tutar += t;
       c = new Date(bit); c.setDate(c.getDate() + 1);
     }
     return { gun, gToplam, gDaire, rows, tutar };
@@ -204,7 +207,27 @@ Aylık ve günlük kademe limitlerine ve sm3 satış fiyatlarına web sayfamızd
   const n3 = v => num(v, 3);
   const tlf = v => num(v) + ' TL';
 
-  function gosterge(r, d) {
+  // Seçilen dönem + öncesindeki ve sonrasındaki KOMSU ay
+  const KOMSU = 2;
+  function aylikKutular(r, il) {
+    const ilk = r.rows[0], son = r.rows[r.rows.length - 1], kutu = [];
+    const fy = v => v ? num(v, 4) + ' TL' : '—';
+    const bitis = new Date(son.yil, son.ay + KOMSU, 1);
+    for (let t = new Date(ilk.yil, ilk.ay - KOMSU, 1); t <= bitis; t.setMonth(t.getMonth() + 1)) {
+      const y = t.getFullYear(), a = t.getMonth(), lim = PB.limit(il, y), p = PB.price(il, y, a);
+      const sec = r.rows.find(x => x.yil === y && x.ay === a);
+      const gunler = PB.data.prices[il]?.[y]?.[String(a + 1).padStart(2, '0')]?.gunler || {};
+      const ozel = Object.entries(gunler).map(([g, v]) => `<em>${g} ${AYLAR[a]}: K1 ${num(v.k1)} · K2 ${num(v.k2)}</em>`).join('');
+      kutu.push(`<div class="ak ${sec ? 'sec ' + (sec.ikinci ? 't2' : 't1') : ''}">
+        <b>${AYLAR[a]} ${y}</b><small>${sec ? `${sec.g} gün · ${sec.ikinci ? '2' : '1'}. kademe` : 'dönem dışı'}</small>
+        <dl><dt>Aylık limit</dt><dd>${num(lim.aylik[a])} m³</dd><dt>Günlük limit</dt><dd>${num(lim.gunluk[a])} m³</dd>
+        <dt>1. kademe</dt><dd>${fy(p.k1)}</dd><dt>2. kademe</dt><dd>${fy(p.k2)}</dd></dl>${ozel}</div>`);
+    }
+    return `<h3 class="ak-h">${il} aylık limit ve fiyatları</h3><div class="ak-g">${kutu.join('')}</div>`;
+  }
+
+  function gosterge(r, d, il) {
+    const ekKutu = il ? aylikKutular(r, il) : '';
     const gDaire = r.gDaire;
     const tl = `<div class="tl">${r.rows.map(x => `<div class="${x.ikinci ? 't2' : 't1'}" style="flex:${x.g}" title="${AYLAR[x.ay]} ${x.yil}: ${x.g} gün">${AYLAR[x.ay].slice(0, 3)}<b>${num(x.tutar / d, 0)} ₺</b></div>`).join('')}</div>`;
     const gauges = r.rows.map(x => {
@@ -216,7 +239,7 @@ Aylık ve günlük kademe limitlerine ve sm3 satış fiyatlarına web sayfamızd
           ${x.ikinci ? `<span class="no">${PB.k2()} ▲ ${n3(-marj)} m³/gün aşım</span>` : `<span class="ok">▼ ${n3(marj)} m³/gün marj · 1. kademe</span>`}</div></div>
         <div class="money">${tlf(x.tutar / d)}<small>${n3(x.ayTuk / d)} m³ · ${x.fiyat ? num(x.fiyat, 4) + ' TL/m³' : 'fiyat yok'}</small></div></div>`;
     }).join('');
-    return `<section class="panel"><div class="panel-h"><h2>Ay ay kademe göstergesi</h2><span>Çubuk günlük ortalamanızı, çizgi günlük kademe limitini gösterir</span></div>${tl}${gauges}</section>`;
+    return `<section class="panel"><div class="panel-h"><h2>Ay ay kademe göstergesi</h2><span>Çubuk günlük ortalamanızı, çizgi günlük kademe limitini gösterir</span></div>${tl}${gauges}${ekKutu}</section>`;
   }
 
   PB.kademe = { donem, bilgiNotu, gosterge, tuketim: (kcal, sm3) => Number(sm3) > 0 ? Number(sm3) : Number(kcal) > 0 ? Number(kcal) / cfg().katsayi : 0, f3, c3 };

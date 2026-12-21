@@ -49,3 +49,21 @@
 
 @media(max-width:1280px){.pt-g{grid-template-columns:repeat(4,1fr)}.inv-meta{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.inv{padding:20px 14px 26px}.inv-th{display:none}.inv-r{grid-template-columns:1fr auto;row-gap:4px}.inv-r .k{order:2;text-align:right}.inv-r .q,.inv-r .u{text-align:left;font-size:12px;color:var(--mut)}.inv-r .a{text-align:right;grid-column:2;grid-row:2}.inv-meta{grid-template-columns:1fr}.pt-g{grid-template-columns:repeat(3,1fr)}}
+
+/* Aylık limit / fiyat kutuları */
+.ak-h{font-size:13.5px;margin:20px 0 10px}
+.ak-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.ak{padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:11.5px}
+.ak>b{display:block;font-size:13.5px}.ak small{display:block;opacity:.75}
+.ak dl{display:grid;grid-template-columns:1fr auto;gap:4px 6px;margin:8px 0 0}
+.ak dt{opacity:.75}.ak dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.ak em{display:block;font-style:normal;font-size:10.5px;margin-top:6px;font-weight:600}
+.ak.sec{color:#fff;border-color:transparent;animation:akv 1.8s ease-in-out infinite}
+.ak.t1{background:linear-gradient(150deg,#166534,#0b3d20);--akc:#22c55e}
+.ak.t2{background:linear-gradient(150deg,#991b1b,#571010);--akc:#ef4444}
+@keyframes akv{0%,100%{box-shadow:0 0 0 0 var(--akc);transform:none}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--akc) 35%,transparent);transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.ak.sec{animation:none;box-shadow:0 0 0 3px var(--akc)}}
+.tot-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.gunbox{min-width:104px;padding:10px 18px;border-radius:18px;text-align:center;background:var(--bg);border:2px solid var(--line)}
+.gunbox b{display:block;font:800 42px/1 Sora,sans-serif;font-variant-numeric:tabular-nums}
+.gunbox span{font-size:12px;font-weight:700;color:var(--mut)}

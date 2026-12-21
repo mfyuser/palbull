@@ -77,18 +77,18 @@ PB.pages.kademe3 = {
 
       const d = g.daire, r = hesap(g), per = r.tutar / d, gun = r.gun;
       const tuk = g.toplam / d, gDaire = r.gDaire;
-      const ek = r.rows.filter(x => x.ikinci).reduce((a, x) => { const p = PB.price(g.il, x.yil, x.ay); return a + x.ayTuk * (p.k2 - p.k1); }, 0) / d;
-      const t1 = r.rows.filter(x => !x.ikinci).length, t2 = r.rows.length - t1;
+      const ek = r.rows.reduce((a, x) => a + x.tutar - x.tutarK1, 0) / d;
+      const t2 = r.rows.filter(x => x.ikinci).length;
+      const cokYil = new Set(r.rows.map(x => AYLAR[x.ay])).size < r.rows.length;
+      const ayAdi = x => `${AYLAR[x.ay]}${cokYil ? ' ' + x.yil : ''} ayı`;
       const eksik = [...new Set(r.rows.filter(x => !x.fiyat).map(x => `${AYLAR[x.ay]} ${x.yil}`))];
-      const enPahali = r.rows.reduce((a, b) => b.tutar > a.tutar ? b : a);
-
       const hero =
         `<section class="panel hero"><div>
           <span class="lb">Tahmini fatura${d > 1 ? ' · daire başı' : ''}</span>
-          <div class="tot"><span id="tot">0,00</span><small>TL</small></div>
-          <div class="sub">${g.il} · ${gun} gün · ${tarih(g.ilkT)} – ${tarih(g.sonT)}</div>
+          <div class="tot-row"><div class="tot"><span id="tot">0,00</span><small>TL</small></div><div class="gunbox"><b>${gun}</b><span>gün</span></div></div>
+          <div class="sub">${g.il} · ${tarih(g.ilkT)} – ${tarih(g.sonT)}</div>
           <div class="pills">
-            ${t1 ? `<span class="pill t1"><i></i>${t1} ay 1. kademe</span>` : ''}${t2 ? `<span class="pill t2">${PB.k2(t2 + ' ay 2. KADEME')}</span>` : ''}
+            ${r.rows.map(x => x.ikinci ? `<span class="pill t2">${PB.k2(ayAdi(x) + ' 2. KADEME')}</span>` : `<span class="pill t1"><i></i>${ayAdi(x)} 1. kademe</span>`).join('')}
             ${eksik.length ? `<span class="pill" style="background:var(--warnbg);color:var(--warn)">Fiyat tanımsız: ${eksik.join(', ')}</span>` : ''}
           </div></div>
           <div class="mini">
@@ -99,44 +99,15 @@ PB.pages.kademe3 = {
             ${d > 1 ? `<div style="grid-column:1/-1"><span>Bina toplamı (${d} daire)</span><b>${tl(r.tutar)}</b></div>` : ''}
           </div></section>`;
 
-      const aylik = K.gosterge(r, d);
+      const aylik = K.gosterge(r, d, g.il);
 
-      const gMin = Math.min(...r.rows.map(x => x.limit));
-      const sinir = gMin * gun, fark = sinir - tuk;
-      const tips = `<div class="tips">
-        <div class="tip ${t2 ? 'bad' : 'good'}"><span class="ti">${icon(t2 ? 'alert' : 'check', 17)}</span><div><b>1. kademede kalma sınırı</b>${t2
-          ? `Tüm dönemi 1. kademede geçirmek için günlük ortalama en çok ${n3(gMin)} sm³ olmalıydı (dönem toplamı ${n3(sinir)} sm³ ≈ ${num(sinir * katsayi, 0)} kcal). ${n3(-fark)} sm³ fazla tüketim var.`
-          : `Tüm dönem 1. kademede. Sınıra ${n3(fark)} sm³ (≈ ${num(fark * katsayi, 0)} kcal) kaldı; günlük en çok ${n3(gMin)} sm³ tüketilebilirdi.`}</div></div>
-        <div class="tip"><span class="ti">${icon('coins', 17)}</span><div><b>2. kademenin maliyeti</b>${ek > 0.005 ? `Tüketim tamamen 1. kademe fiyatından yapılsaydı fatura ${tl(ek)} daha az olurdu (%${num(per ? ek / per * 100 : 0, 1)}).` : 'Bu dönemde 2. kademe fiyatı uygulanmadı; ek maliyet yok.'}</div></div>
-        <div class="tip"><span class="ti">${icon('calendar', 17)}</span><div><b>En yüksek fatura dilimi</b>${AYLAR[enPahali.ay]} ${enPahali.yil}: ${tl(enPahali.tutar / d)} (${enPahali.g} gün${enPahali.ikinci ? ', 2. kademe' : ''}).</div></div>
-      </div>`;
-      const sim = `<div class="cols2">
-        <section class="panel"><h2>Ya tüketim değişirse?</h2>
+      const sim = `<section class="panel"><h2>Ya tüketim değişirse?</h2>
           <div class="sl-h"><span>Tüketim değişimi</span><b id="slv">%0</b></div>
           <input class="slider" id="sl" type="range" min="-50" max="50" step="5" value="0">
           <div class="sl-h"><span>-%50</span><span>+%50</span></div>
-          <div class="delta" id="dl"></div></section>
-        <section class="panel"><h2>Analiz</h2>${tips}</section></div>`;
+          <div class="delta" id="dl"></div></section>`;
 
-      const lst = iller.map(il => {
-        const q = hesap(g, il), eks = q.rows.some(x => !x.fiyat);
-        return { il, v: q.tutar / d, eks, t2: q.rows.filter(x => x.ikinci).length };
-      }).sort((a, b) => (a.eks - b.eks) || (a.v - b.v));
-      const ok = lst.filter(x => !x.eks), mx = Math.max(...ok.map(x => x.v), 1);
-      const cmp = `<section class="panel"><div class="panel-h"><h2>İl karşılaştırması</h2><span>Aynı tüketim ve tarihler için tahmini fatura · bir ile tıklayın</span></div>
-        ${lst.map((x, i) => `<div class="cmp ${x.il === g.il ? 'cur' : ''} ${!x.eks && x === ok[0] ? 'best' : ''}" data-il="${x.il}">
-          <span class="nm">${x.il}</span><div class="bg"><i style="width:${x.eks ? 0 : x.v / mx * 100}%"></i></div>
-          <span class="v">${x.eks ? '<span class="hint">fiyat yok</span>' : tl(x.v)}</span>
-          <span class="d" style="color:${x.v - per > 0 ? 'var(--bad)' : 'var(--ok)'}">${x.eks ? '—' : x.il === g.il ? (x.t2 ? x.t2 + ' ay K2' : 'K1') : (x.v - per > 0 ? '+' : '') + num(x.v - per, 0) + ' TL'}</span></div>`).join('')}
-        </section>`;
-
-      const tukMetin = d > 1
-        ? `Toplam tüketiminiz: ${K.c3(g.toplam)} sm3'tür. Daire sayısı: ${d}.\nKademe tespiti için toplam tüketiminiz daire sayısına bölünür.\n${K.c3(g.toplam)} sm3 / ${d} daire = ${K.c3(tuk)} sm3 (Daire Başına Tüketim)\nGünlük kullanımın tespiti için daire başına tüketim faturanızdaki gün sayısına bölünür.\n${K.c3(tuk)} sm3 / ${gun} gün = ${K.c3(gDaire)} sm3 (Daire Başına Günlük Ortalama Kullanım)`
-        : `Toplam tüketiminiz: ${K.c3(tuk)} sm3'tür.\nGünlük kullanımınızın tespiti için kullanımınız faturanızdaki gün sayısına bölünür.\n${K.c3(tuk)} sm3 / ${gun} gün = ${K.c3(gDaire)} sm3 (Günlük Ortalama Kullanımınız)`;
-      const not = `<section class="panel"><div class="note-h"><h2>Bilgilendirme notu</h2><button class="btn" id="kopya">${icon('copy', 14)}Kopyala</button></div><textarea id="nt" style="min-height:200px"></textarea></section>`;
-
-      $('#out').innerHTML = hero + aylik + sim + cmp + not;
-      $('#nt').value = K.bilgiNotu(r, g.ilkT, g.sonT, tukMetin);
+      $('#out').innerHTML = hero + aylik + sim;
       sayac($('#tot'), per);
       PB.history && PB.history.note({ page: 'kademe3',
         summary: `${g.il} · ${tarih(g.ilkT)} – ${tarih(PB.parseDate($('#son').value))} · ${n3(g.toplam)} sm³ · ${tl(per)}`,
@@ -145,18 +116,12 @@ PB.pages.kademe3 = {
       const sl = $('#sl');
       const sim_ = () => {
         const p = +sl.value, q = hesap(g, g.il, g.toplam * (1 + p / 100)), nv = q.tutar / d, df = nv - per;
-        const k2 = q.rows.filter(x => x.ikinci).length;
+        const ozet = q.rows.map(x => `${ayAdi(x)} ${x.ikinci ? 2 : 1}. kademe`).join(', ');
         $('#slv').textContent = (p > 0 ? '+' : '') + '%' + p;
-        $('#dl').innerHTML = `<b>${tl(nv)}</b><span class="chg ${df > 0.005 ? 'dn' : df < -0.005 ? 'up' : 'eq'}">${df > 0 ? '▲ +' : df < 0 ? '▼ ' : '• '}${num(df)} TL</span><span class="hint" style="width:100%">${n3(q.gDaire)} sm³/gün · ${k2 ? k2 + ' ay 2. kademe' : 'tüm aylar 1. kademe'}</span>`;
+        $('#dl').innerHTML = `<b>${tl(nv)}</b><span class="chg ${df > 0.005 ? 'dn' : df < -0.005 ? 'up' : 'eq'}">${df > 0 ? '▲ +' : df < 0 ? '▼ ' : '• '}${num(df)} TL</span><span class="hint" style="width:100%">${n3(q.gDaire)} sm³/gün · ${ozet}</span>`;
       };
       sl.oninput = sim_; sim_();
 
-      $('#kopya').onclick = async e => {
-        const b = e.currentTarget, t = $('#nt').value, h = b.innerHTML;
-        try { await navigator.clipboard.writeText(t); } catch (_) { $('#nt').select(); document.execCommand('copy'); }
-        b.innerHTML = icon('check', 14) + 'Kopyalandı'; setTimeout(() => b.innerHTML = h, 1600);
-      };
-      PB.$$('.cmp:not(.cur)').forEach(c => c.onclick = () => { $('#il').value = c.dataset.il; render(); });
     }
 
     PB.cleanup(() => cancelAnimationFrame(st.raf));
