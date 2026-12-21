@@ -28,6 +28,7 @@
         <div class="bk-track" aria-hidden="true"><span></span></div>
         <button class="bk-btn" id="bkR" type="button">Yeniden dene</button>
         <small>Bakım bitince bu sayfa kendiliğinden açılır.</small>
+        <footer class="yasal">Bu uygulamanın herhangi bir kurum veya kuruluşla resmî bağlantısı bulunmamaktadır. Sunulan bilgiler yalnızca bilgilendirme amaçlıdır. © 2026 PALBull.</footer>
       </main>`;
     document.getElementById('bkT').textContent = c.baslik;
     document.getElementById('bkM').textContent = c.mesaj;

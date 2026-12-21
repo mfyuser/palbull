@@ -17,7 +17,6 @@ PB.pages.kademe3 = {
             <div class="f w"><label>${icon('pin', 13)}İl</label><select id="il">${iller.map(i => `<option>${i}</option>`).join('')}</select></div>
             <div class="f"><label>${icon('calendar', 13)}İlk okuma</label><input id="ilk" type="date"></div>
             <div class="f"><label>${icon('calendar', 13)}Son okuma</label><input id="son" type="date"></div>
-            <div class="f w chips"><span>Hızlı:</span><button data-g="30">30 gün</button><button data-g="60">60 gün</button><button data-g="90">90 gün</button></div>
             <div class="f w"><label>${icon('flame', 13)}Tüketim birimi</label><div class="seg" id="birim"><button data-v="sm3" class="on">sm³</button><button data-v="kcal">kcal</button></div></div>
             <div class="f w"><input id="val" class="big" type="number" step="any" min="0" placeholder="0"><div class="cv-line" id="conv"></div></div>
             <div id="msg" class="w"></div>
@@ -36,10 +35,6 @@ PB.pages.kademe3 = {
     $('#dm').onclick = () => setDaire(st.daire - 1); $('#dp').onclick = () => setDaire(st.daire + 1);
     $('#daire').oninput = e => { if (e.target.value !== '') { st.daire = Math.max(1, Math.floor(e.target.value) || 1); render(); } };
     ['il', 'ilk', 'son', 'val'].forEach(id => $('#' + id).oninput = render);
-    PB.$$('.chips button').forEach(b => b.onclick = () => {
-      const ilk = PB.parseDate($('#ilk').value); if (!ilk) return PB.alert($('#msg'), '');
-      ilk.setDate(ilk.getDate() + +b.dataset.g); $('#son').value = iso(ilk); render();
-    });
     $('#temizle').onclick = () => { ['ilk', 'son', 'val'].forEach(i => $('#' + i).value = ''); render(); };
 
     function oku() {
@@ -101,26 +96,12 @@ PB.pages.kademe3 = {
 
       const aylik = K.gosterge(r, d, g.il);
 
-      const sim = `<section class="panel"><h2>Ya tüketim değişirse?</h2>
-          <div class="sl-h"><span>Tüketim değişimi</span><b id="slv">%0</b></div>
-          <input class="slider" id="sl" type="range" min="-50" max="50" step="5" value="0">
-          <div class="sl-h"><span>-%50</span><span>+%50</span></div>
-          <div class="delta" id="dl"></div></section>`;
-
-      $('#out').innerHTML = hero + aylik + sim;
+      $('#out').innerHTML = hero + aylik;
       sayac($('#tot'), per);
       PB.history && PB.history.note({ page: 'kademe3',
         summary: `${g.il} · ${tarih(g.ilkT)} – ${tarih(PB.parseDate($('#son').value))} · ${n3(g.toplam)} sm³ · ${tl(per)}`,
         inputs: { kul: st.kul, daire: st.daire, birim: st.birim, il: g.il, ilk: $('#ilk').value, son: $('#son').value, val: $('#val').value } });
 
-      const sl = $('#sl');
-      const sim_ = () => {
-        const p = +sl.value, q = hesap(g, g.il, g.toplam * (1 + p / 100)), nv = q.tutar / d, df = nv - per;
-        const ozet = q.rows.map(x => `${ayAdi(x)} ${x.ikinci ? 2 : 1}. kademe`).join(', ');
-        $('#slv').textContent = (p > 0 ? '+' : '') + '%' + p;
-        $('#dl').innerHTML = `<b>${tl(nv)}</b><span class="chg ${df > 0.005 ? 'dn' : df < -0.005 ? 'up' : 'eq'}">${df > 0 ? '▲ +' : df < 0 ? '▼ ' : '• '}${num(df)} TL</span><span class="hint" style="width:100%">${n3(q.gDaire)} sm³/gün · ${ozet}</span>`;
-      };
-      sl.oninput = sim_; sim_();
 
     }
 

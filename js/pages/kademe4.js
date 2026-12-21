@@ -68,7 +68,13 @@ PB.pages.kademe4 = {
       }
       const ikinci = tuk > limit + 1e-9;
       let tutar = 0, tutar1 = 0;
-      rows.forEach(x => { x.fiyat = ikinci ? x.p.k2 : x.p.k1; x.tutar = x.ayTuk * x.fiyat; tutar += x.tutar; tutar1 += x.ayTuk * x.p.k1; });
+      const k = ikinci ? 'k2' : 'k1';
+      rows.forEach(x => {
+        let fark = 0, fark1 = 0;
+        for (let n = x.bas.getDate(); n <= x.bit.getDate(); n++) { const o = PB.price(g.il, x.yil, x.ay, n); fark += o[k] - x.p[k]; fark1 += o.k1 - x.p.k1; }
+        x.tutar = x.ayTuk * x.p[k] + gToplam * fark; x.fiyat = fark ? x.tutar / x.ayTuk : x.p[k];
+        tutar += x.tutar; tutar1 += x.ayTuk * x.p.k1 + gToplam * fark1;
+      });
       return { gun: g.gun, d, tuk, gToplam, gDaire, rows, limit, ikinci, tutar, tutar1 };
     }
     PB.kademe4 = { hesapla };
@@ -123,17 +129,6 @@ PB.pages.kademe4 = {
         <div class="lb-pinl" style="left:${pT}%"></div>
         <div class="lb-lab lim ${hiza(pL)}" style="left:${pL}%">${n3(lim)} sm³<i>Toplam limit</i></div>
       </div>`;
-    }
-
-    function fiyatKutulari(il, rows, ikinci) {
-      const yillar = [...new Set(rows.map(x => x.yil))];
-      return yillar.map(y => {
-        const lim = PB.limit(il, y), kul = new Map(rows.filter(x => x.yil === y).map(x => [x.ay, x.g]));
-        return `<div class="pt-y"><b>${y} tarifesi</b><span>${il}</span></div><div class="pt-g">${AYLAR.map((a, i) => {
-          const p = PB.price(il, y, i), on = kul.has(i), cls = on ? (ikinci ? 't2' : 't1') : '';
-          return `<div class="pt ${cls}"><b>${a.slice(0, 3)}${on ? `<i>${icon(ikinci ? 'alert' : 'check', 12, 2.4)}</i>` : ''}</b><span class="k1">${p.k1 ? p.k1.toFixed(2) : '—'}</span><span class="k2">${p.k2 ? p.k2.toFixed(2) : '—'}</span><small>Günlük ${lim.gunluk[i]}</small><small>Aylık ${lim.aylik[i]}</small>${on ? `<small class="pt-g2">${kul.get(i)} gün</small>` : ''}</div>`;
-        }).join('')}</div>`;
-      }).join('') + `<div class="legend"><span><i style="background:var(--ok)"></i>1. kademe birim fiyatı (TL/m³)</span><span><i style="background:var(--bad)"></i>2. kademe birim fiyatı (TL/m³)</span><span>Alt satırlar: günlük ve aylık kademe limiti (m³)</span></div>`;
     }
 
     /* ---------- ana çizim ---------- */
@@ -228,7 +223,7 @@ PB.pages.kademe4 = {
             </div>
           </div></div></section>`;
 
-      const aylar = `<section class="panel"><div class="panel-h"><h2>Ay fiyatları ve limitler</h2><span>Dönemde kullanılan aylar vurgulanır</span></div>${fiyatKutulari(g.il, r.rows, r.ikinci)}</section>`;
+      const aylar = `<section class="panel">${PB.kademe.aylikKutular({ rows: r.rows.map(x => ({ ...x, ikinci: r.ikinci })) }, g.il)}</section>`;
 
       $('#out').innerHTML = hero + nota + gosterge + tablo + aylar;
       sayac($('#tot'), per);

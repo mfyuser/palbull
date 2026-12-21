@@ -64,6 +64,15 @@
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const offScreen = m => `<section class="panel off-s"><div class="off-ic">${icon('lock', 34, 1.7)}</div><h2>Bu modül şu anda hizmet dışı</h2><p>${esc(m.mesaj) || 'Bu sayfa geçici olarak kapatıldı. Lütfen daha sonra tekrar deneyin.'}</p>${m.not ? `<div class="off-n">${icon('clock', 14)}${esc(m.not)}</div>` : ''}<a class="btn pri" href="#/">${icon('dash', 15)}Gösterge Paneline Dön</a></section>`;
 
+  function testUyari() {
+    const d = document.createElement('dialog');
+    d.className = 'test-dlg';
+    d.innerHTML = `${icon('alert', 34)}<h3>Test aşaması</h3><p>Bu modül test aşamasındadır, verilerde hata olabilir.</p><form method="dialog"><button class="btn pri">Anladım</button></form>`;
+    d.addEventListener('close', () => d.remove());
+    document.body.appendChild(d); d.showModal();
+    PB.cleanup(() => d.remove());
+  }
+
   let prev = null, token = 0, outAnim = null;
   function route() {
     const id = location.hash.replace(/^#\/?/, '').split('?')[0] || 'home';
@@ -80,6 +89,7 @@
       v.innerHTML = `<div class="head"><div class="head-t"><span class="head-i">${icon(meta.icon, 24)}</span><div><h1>${meta.title}${PB.tag(meta)}</h1><p id="pdesc">${meta.desc || ''}</p></div></div><div class="actions" id="pact"></div></div><div id="pbody"></div>`;
       if (!PB.aktif(id)) $('#pbody').innerHTML = offScreen(meta);
       else {
+        if (meta.test || /test/i.test(meta.etiket || '')) testUyari();
         try { page.mount($('#pbody'), id); }
         catch (e) { console.error(e); $('#pbody').innerHTML = `<div class="alert">Sayfa yüklenemedi: ${e.message}</div>`; }
       }
@@ -105,7 +115,7 @@
     q.addEventListener('input', () => {
       const v = q.value.trim().toLocaleLowerCase('tr'); if (!v) return close();
       const hits = items().filter(m => m.title.toLocaleLowerCase('tr').includes(v)).slice(0, 14); sel = 0;
-      box.innerHTML = hits.length ? hits.map(h => `<a href="#/${h.id === 'home' ? '' : h.id}">${h.title}<small>${h.aktif === false ? 'Hizmet dışı' : h.sub || (h.id === 'home' ? 'Sayfa' : 'PALBull')}</small></a>`).join('') : '<a style="color:var(--mut)">Sonuç bulunamadı</a>';
+      box.innerHTML = hits.length ? hits.map(h => `<a ${h.aktif === false ? 'class="off" ' : ''}href="#/${h.id === 'home' ? '' : h.id}">${h.title}<small>${h.aktif === false ? 'Hizmet dışı' : h.sub || (h.id === 'home' ? 'Sayfa' : 'PALBull')}</small></a>`).join('') : '<a style="color:var(--mut)">Sonuç bulunamadı</a>';
       paint(); box.classList.add('open');
     });
     q.addEventListener('keydown', e => {

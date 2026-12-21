@@ -48,7 +48,7 @@
       "desc": "Aylık Tüketim",
       "icon": "barcode",
       "grup": "diger",
-      "aktif": true,
+      "aktif": false,
       "mesaj": "Bu modül geçici olarak kapatıldı. Hizmete açıldığında burada tekrar kullanılabilir olacak.",
       "test": true
     },

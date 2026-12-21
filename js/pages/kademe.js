@@ -242,6 +242,6 @@ Aylık ve günlük kademe limitlerine ve sm3 satış fiyatlarına web sayfamızd
     return `<section class="panel"><div class="panel-h"><h2>Ay ay kademe göstergesi</h2><span>Çubuk günlük ortalamanızı, çizgi günlük kademe limitini gösterir</span></div>${tl}${gauges}${ekKutu}</section>`;
   }
 
-  PB.kademe = { donem, bilgiNotu, gosterge, tuketim: (kcal, sm3) => Number(sm3) > 0 ? Number(sm3) : Number(kcal) > 0 ? Number(kcal) / cfg().katsayi : 0, f3, c3 };
+  PB.kademe = { aylikKutular, donem, bilgiNotu, gosterge, tuketim: (kcal, sm3) => Number(sm3) > 0 ? Number(sm3) : Number(kcal) > 0 ? Number(kcal) / cfg().katsayi : 0, f3, c3 };
   Object.keys(VARIANTS).forEach(id => PB.pages[id] = { mount: el => mount(el, VARIANTS[id], id) });
 })();
