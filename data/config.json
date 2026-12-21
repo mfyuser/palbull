@@ -90,7 +90,7 @@
       "desc": "m³ → sm³ · kWh · kcal dönüşümü, fatura gün sayısı ve kademe dönemleri.",
       "icon": "receipt",
       "grup": "diger",
-      "aktif": true,
+      "aktif": false,
       "test": true
     },
     {
